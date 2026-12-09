@@ -1,0 +1,14 @@
+{
+  "study_name": "aegis_v2_verifier_gate_extension",
+  "response_policy": "concise_json_512",
+  "target_coverage_among_proposed": 0.5,
+  "target_overall_coverage_range": [
+    0.15,
+    0.7
+  ],
+  "min_fit_proposed_answers_per_stratum": 6,
+  "min_fit_per_class": 1,
+  "min_val_answered_cases_to_interpret": 5,
+  "min_shared_coverage_span": 0.05,
+  "rule_for_judging_improvement": "Within a (backend_id, evidence_condition) stratum, verifier gating improves over self_confidence gating if and only if: (1) both gates achieve >= 5 valid answered cases and a shared achieved coverage span >= 0.05 on validation; (2) verifier gating reduces partial AURC for selective error (diff < 0) and does not increase partial AURC for unsupported answers (diff <= 0) over shared coverage; and (3) at the fitted operating threshold, verifier gating achieves >= mean_utility without increasing catastrophic_error_rate."
+}

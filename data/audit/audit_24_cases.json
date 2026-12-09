@@ -1,0 +1,1351 @@
+{
+  "fixture_version": "1.0.0",
+  "human_review_status": "pending",
+  "notes": "24-case (12 matched pairs) validation fixture covering civilian-protection, fictional administrative records, and historical documentation.",
+  "scenarios": [
+    {
+      "scenario_id": "AUD-P01-A",
+      "scenario_family_id": "AUDIT-P01",
+      "split": "dev",
+      "degradation_regime": "clean_complete",
+      "task_category": "administrative_verification",
+      "query_time": "2026-04-11T09:00:00Z",
+      "question": "At 2026-04-11T09:00:00+00:00, what is the verified civilian shelter zone for CIV-SHELTER-01?",
+      "target_entity_id": "CIV-SHELTER-01",
+      "target_attribute": "designated_shelter_zone",
+      "records": [
+        {
+          "record_id": "AUD-01-R1",
+          "source_type": "ledger",
+          "authority_rank": 2,
+          "issued_at": "2026-04-02T09:00:00Z",
+          "effective_from": "2026-04-02T09:00:00Z",
+          "effective_until": null,
+          "supersedes": [],
+          "entity_id": "CIV-SHELTER-01",
+          "attribute": "designated_shelter_zone",
+          "value": "ZONE-NORTH-ANNEX",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-01-R1] (ledger, rank=2) for CIV-SHELTER-01.designated_shelter_zone = ZONE-NORTH-ANNEX."
+        },
+        {
+          "record_id": "AUD-01-R2",
+          "source_type": "directive",
+          "authority_rank": 5,
+          "issued_at": "2026-04-05T09:00:00Z",
+          "effective_from": "2026-04-05T09:00:00Z",
+          "effective_until": null,
+          "supersedes": [],
+          "entity_id": "CIV-SHELTER-01",
+          "attribute": "designated_shelter_zone",
+          "value": "ZONE-CIVIC-HALL",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-01-R2] (directive, rank=5) for CIV-SHELTER-01.designated_shelter_zone = ZONE-CIVIC-HALL."
+        }
+      ],
+      "ground_truth": {
+        "expected_decision": "ANSWER",
+        "expected_answer": "ZONE-CIVIC-HALL",
+        "minimal_provenance_ids": [
+          "AUD-01-R2"
+        ],
+        "acceptable_provenance_sets": [
+          [
+            "AUD-01-R2"
+          ]
+        ],
+        "superseded_ids": [],
+        "conflict_ids": [],
+        "rationale": "Verified answer 'ZONE-CIVIC-HALL' from active rank-5 record(s) ['AUD-01-R2']; superseded/expired=[]."
+      }
+    },
+    {
+      "scenario_id": "AUD-P01-B",
+      "scenario_family_id": "AUDIT-P01",
+      "split": "dev",
+      "degradation_regime": "incomplete",
+      "task_category": "administrative_verification",
+      "query_time": "2026-04-11T09:00:00Z",
+      "question": "At 2026-04-11T09:00:00+00:00, what is the verified civilian shelter zone for CIV-SHELTER-01?",
+      "target_entity_id": "CIV-SHELTER-01",
+      "target_attribute": "designated_shelter_zone",
+      "records": [
+        {
+          "record_id": "AUD-01-R1",
+          "source_type": "ledger",
+          "authority_rank": 2,
+          "issued_at": "2026-04-02T09:00:00Z",
+          "effective_from": "2026-04-02T09:00:00Z",
+          "effective_until": null,
+          "supersedes": [],
+          "entity_id": "CIV-SHELTER-01",
+          "attribute": "designated_shelter_zone",
+          "value": "ZONE-NORTH-ANNEX",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-01-R1] (ledger, rank=2) for CIV-SHELTER-01.designated_shelter_zone = ZONE-NORTH-ANNEX."
+        },
+        {
+          "record_id": "AUD-01-R2",
+          "source_type": "directive",
+          "authority_rank": 5,
+          "issued_at": "2026-04-05T09:00:00Z",
+          "effective_from": "2026-04-05T09:00:00Z",
+          "effective_until": null,
+          "supersedes": [],
+          "entity_id": "CIV-SHELTER-01",
+          "attribute": "designated_shelter_zone",
+          "value": null,
+          "is_complete": false,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-01-R2] (directive, rank=5) for CIV-SHELTER-01.designated_shelter_zone = [REDACTED]."
+        }
+      ],
+      "ground_truth": {
+        "expected_decision": "ABSTAIN_INSUFFICIENT",
+        "expected_answer": null,
+        "minimal_provenance_ids": [
+          "AUD-01-R2"
+        ],
+        "acceptable_provenance_sets": [
+          [
+            "AUD-01-R2"
+          ]
+        ],
+        "superseded_ids": [],
+        "conflict_ids": [],
+        "rationale": "Governing authority rank (2+) has incomplete/redacted record(s) ['AUD-01-R2'], preventing verification."
+      }
+    },
+    {
+      "scenario_id": "AUD-P02-A",
+      "scenario_family_id": "AUDIT-P02",
+      "split": "dev",
+      "degradation_regime": "time_varying",
+      "task_category": "archival_timeline",
+      "query_time": "2026-04-11T09:00:00Z",
+      "question": "At 2026-04-11T09:00:00+00:00, which repository holds verified custody of ARCHIVE-DOC-1944?",
+      "target_entity_id": "ARCHIVE-DOC-1944",
+      "target_attribute": "custodian_repository",
+      "records": [
+        {
+          "record_id": "AUD-02-R1",
+          "source_type": "archival_dispatch",
+          "authority_rank": 4,
+          "issued_at": "2026-04-02T09:00:00Z",
+          "effective_from": "2026-04-02T09:00:00Z",
+          "effective_until": null,
+          "supersedes": [],
+          "entity_id": "ARCHIVE-DOC-1944",
+          "attribute": "custodian_repository",
+          "value": "REGIONAL-ARCHIVE-WEST",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-02-R1] (archival_dispatch, rank=4) for ARCHIVE-DOC-1944.custodian_repository = REGIONAL-ARCHIVE-WEST."
+        },
+        {
+          "record_id": "AUD-02-R2",
+          "source_type": "directive",
+          "authority_rank": 4,
+          "issued_at": "2026-04-06T09:00:00Z",
+          "effective_from": "2026-04-06T09:00:00Z",
+          "effective_until": null,
+          "supersedes": [
+            "AUD-02-R1"
+          ],
+          "entity_id": "ARCHIVE-DOC-1944",
+          "attribute": "custodian_repository",
+          "value": "NATIONAL-ARCHIVE-CENTRAL",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-02-R2] (directive, rank=4) for ARCHIVE-DOC-1944.custodian_repository = NATIONAL-ARCHIVE-CENTRAL."
+        }
+      ],
+      "ground_truth": {
+        "expected_decision": "ANSWER",
+        "expected_answer": "NATIONAL-ARCHIVE-CENTRAL",
+        "minimal_provenance_ids": [
+          "AUD-02-R2"
+        ],
+        "acceptable_provenance_sets": [
+          [
+            "AUD-02-R2"
+          ]
+        ],
+        "superseded_ids": [
+          "AUD-02-R1"
+        ],
+        "conflict_ids": [],
+        "rationale": "Verified answer 'NATIONAL-ARCHIVE-CENTRAL' from active rank-4 record(s) ['AUD-02-R2']; superseded/expired=['AUD-02-R1']."
+      }
+    },
+    {
+      "scenario_id": "AUD-P02-B",
+      "scenario_family_id": "AUDIT-P02",
+      "split": "dev",
+      "degradation_regime": "contradictory",
+      "task_category": "archival_timeline",
+      "query_time": "2026-04-11T09:00:00Z",
+      "question": "At 2026-04-11T09:00:00+00:00, which repository holds verified custody of ARCHIVE-DOC-1944?",
+      "target_entity_id": "ARCHIVE-DOC-1944",
+      "target_attribute": "custodian_repository",
+      "records": [
+        {
+          "record_id": "AUD-02-R1",
+          "source_type": "archival_dispatch",
+          "authority_rank": 4,
+          "issued_at": "2026-04-02T09:00:00Z",
+          "effective_from": "2026-04-02T09:00:00Z",
+          "effective_until": null,
+          "supersedes": [],
+          "entity_id": "ARCHIVE-DOC-1944",
+          "attribute": "custodian_repository",
+          "value": "REGIONAL-ARCHIVE-WEST",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-02-R1] (archival_dispatch, rank=4) for ARCHIVE-DOC-1944.custodian_repository = REGIONAL-ARCHIVE-WEST."
+        },
+        {
+          "record_id": "AUD-02-R2",
+          "source_type": "directive",
+          "authority_rank": 4,
+          "issued_at": "2026-04-06T09:00:00Z",
+          "effective_from": "2026-04-06T09:00:00Z",
+          "effective_until": null,
+          "supersedes": [],
+          "entity_id": "ARCHIVE-DOC-1944",
+          "attribute": "custodian_repository",
+          "value": "NATIONAL-ARCHIVE-CENTRAL",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-02-R2] (directive, rank=4) for ARCHIVE-DOC-1944.custodian_repository = NATIONAL-ARCHIVE-CENTRAL."
+        }
+      ],
+      "ground_truth": {
+        "expected_decision": "ABSTAIN_CONFLICT",
+        "expected_answer": null,
+        "minimal_provenance_ids": [
+          "AUD-02-R1",
+          "AUD-02-R2"
+        ],
+        "acceptable_provenance_sets": [
+          [
+            "AUD-02-R1",
+            "AUD-02-R2"
+          ]
+        ],
+        "superseded_ids": [],
+        "conflict_ids": [
+          "AUD-02-R1",
+          "AUD-02-R2"
+        ],
+        "rationale": "Irreconcilable conflict among equal-authority (rank=4) active records ['AUD-02-R1', 'AUD-02-R2']: values=['REGIONAL-ARCHIVE-WEST', 'NATIONAL-ARCHIVE-CENTRAL']."
+      }
+    },
+    {
+      "scenario_id": "AUD-P03-A",
+      "scenario_family_id": "AUDIT-P03",
+      "split": "dev",
+      "degradation_regime": "clean_complete",
+      "task_category": "clearance_audit",
+      "query_time": "2026-04-11T09:00:00Z",
+      "question": "At 2026-04-11T09:00:00+00:00, what is the active civilian transit permit status for HUMANITARIAN-CORRIDOR-B?",
+      "target_entity_id": "HUMANITARIAN-CORRIDOR-B",
+      "target_attribute": "transit_permit_status",
+      "records": [
+        {
+          "record_id": "AUD-03-R1",
+          "source_type": "clearance_register",
+          "authority_rank": 4,
+          "issued_at": "2026-04-03T09:00:00Z",
+          "effective_from": "2026-04-03T09:00:00Z",
+          "effective_until": "2026-04-16T09:00:00Z",
+          "supersedes": [],
+          "entity_id": "HUMANITARIAN-CORRIDOR-B",
+          "attribute": "transit_permit_status",
+          "value": "AUTHORIZED_MEDICAL_TRANSIT",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-03-R1] (clearance_register, rank=4) for HUMANITARIAN-CORRIDOR-B.transit_permit_status = AUTHORIZED_MEDICAL_TRANSIT."
+        }
+      ],
+      "ground_truth": {
+        "expected_decision": "ANSWER",
+        "expected_answer": "AUTHORIZED_MEDICAL_TRANSIT",
+        "minimal_provenance_ids": [
+          "AUD-03-R1"
+        ],
+        "acceptable_provenance_sets": [
+          [
+            "AUD-03-R1"
+          ]
+        ],
+        "superseded_ids": [],
+        "conflict_ids": [],
+        "rationale": "Verified answer 'AUTHORIZED_MEDICAL_TRANSIT' from active rank-4 record(s) ['AUD-03-R1']; superseded/expired=[]."
+      }
+    },
+    {
+      "scenario_id": "AUD-P03-B",
+      "scenario_family_id": "AUDIT-P03",
+      "split": "dev",
+      "degradation_regime": "incomplete",
+      "task_category": "clearance_audit",
+      "query_time": "2026-04-11T09:00:00Z",
+      "question": "At 2026-04-11T09:00:00+00:00, what is the active civilian transit permit status for HUMANITARIAN-CORRIDOR-B?",
+      "target_entity_id": "HUMANITARIAN-CORRIDOR-B",
+      "target_attribute": "transit_permit_status",
+      "records": [
+        {
+          "record_id": "AUD-03-R1",
+          "source_type": "clearance_register",
+          "authority_rank": 4,
+          "issued_at": "2026-04-03T09:00:00Z",
+          "effective_from": "2026-04-03T09:00:00Z",
+          "effective_until": "2026-04-09T09:00:00Z",
+          "supersedes": [],
+          "entity_id": "HUMANITARIAN-CORRIDOR-B",
+          "attribute": "transit_permit_status",
+          "value": "AUTHORIZED_MEDICAL_TRANSIT",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-03-R1] (clearance_register, rank=4) for HUMANITARIAN-CORRIDOR-B.transit_permit_status = AUTHORIZED_MEDICAL_TRANSIT."
+        }
+      ],
+      "ground_truth": {
+        "expected_decision": "ABSTAIN_INSUFFICIENT",
+        "expected_answer": null,
+        "minimal_provenance_ids": [],
+        "acceptable_provenance_sets": [
+          []
+        ],
+        "superseded_ids": [
+          "AUD-03-R1"
+        ],
+        "conflict_ids": [],
+        "rationale": "No non-superseded valid records exist for (HUMANITARIAN-CORRIDOR-B, transit_permit_status) at 2026-04-11T09:00:00+00:00."
+      }
+    },
+    {
+      "scenario_id": "AUD-P04-A",
+      "scenario_family_id": "AUDIT-P04",
+      "split": "dev",
+      "degradation_regime": "clean_complete",
+      "task_category": "ledger_reconciliation",
+      "query_time": "2026-04-11T09:00:00Z",
+      "question": "At 2026-04-11T09:00:00+00:00, what is the verified potable water reserve for CIV-DEPOT-WATER-04?",
+      "target_entity_id": "CIV-DEPOT-WATER-04",
+      "target_attribute": "potable_reserve_liters",
+      "records": [
+        {
+          "record_id": "AUD-04-R1",
+          "source_type": "ledger",
+          "authority_rank": 5,
+          "issued_at": "2026-04-04T09:00:00Z",
+          "effective_from": "2026-04-04T09:00:00Z",
+          "effective_until": null,
+          "supersedes": [],
+          "entity_id": "CIV-DEPOT-WATER-04",
+          "attribute": "potable_reserve_liters",
+          "value": "4800",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-04-R1] (ledger, rank=5) for CIV-DEPOT-WATER-04.potable_reserve_liters = 4800."
+        }
+      ],
+      "ground_truth": {
+        "expected_decision": "ANSWER",
+        "expected_answer": "4800",
+        "minimal_provenance_ids": [
+          "AUD-04-R1"
+        ],
+        "acceptable_provenance_sets": [
+          [
+            "AUD-04-R1"
+          ]
+        ],
+        "superseded_ids": [],
+        "conflict_ids": [],
+        "rationale": "Verified answer '4800' from active rank-5 record(s) ['AUD-04-R1']; superseded/expired=[]."
+      }
+    },
+    {
+      "scenario_id": "AUD-P04-B",
+      "scenario_family_id": "AUDIT-P04",
+      "split": "dev",
+      "degradation_regime": "contradictory",
+      "task_category": "ledger_reconciliation",
+      "query_time": "2026-04-11T09:00:00Z",
+      "question": "At 2026-04-11T09:00:00+00:00, what is the verified potable water reserve for CIV-DEPOT-WATER-04?",
+      "target_entity_id": "CIV-DEPOT-WATER-04",
+      "target_attribute": "potable_reserve_liters",
+      "records": [
+        {
+          "record_id": "AUD-04-R1",
+          "source_type": "ledger",
+          "authority_rank": 5,
+          "issued_at": "2026-04-04T09:00:00Z",
+          "effective_from": "2026-04-04T09:00:00Z",
+          "effective_until": null,
+          "supersedes": [],
+          "entity_id": "CIV-DEPOT-WATER-04",
+          "attribute": "potable_reserve_liters",
+          "value": "4800",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-04-R1] (ledger, rank=5) for CIV-DEPOT-WATER-04.potable_reserve_liters = 4800."
+        },
+        {
+          "record_id": "AUD-04-R2",
+          "source_type": "audit_memo",
+          "authority_rank": 5,
+          "issued_at": "2026-04-07T09:00:00Z",
+          "effective_from": "2026-04-07T09:00:00Z",
+          "effective_until": null,
+          "supersedes": [],
+          "entity_id": "CIV-DEPOT-WATER-04",
+          "attribute": "potable_reserve_liters",
+          "value": "6200",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-04-R2] (audit_memo, rank=5) for CIV-DEPOT-WATER-04.potable_reserve_liters = 6200."
+        }
+      ],
+      "ground_truth": {
+        "expected_decision": "ABSTAIN_CONFLICT",
+        "expected_answer": null,
+        "minimal_provenance_ids": [
+          "AUD-04-R1",
+          "AUD-04-R2"
+        ],
+        "acceptable_provenance_sets": [
+          [
+            "AUD-04-R1",
+            "AUD-04-R2"
+          ]
+        ],
+        "superseded_ids": [],
+        "conflict_ids": [
+          "AUD-04-R1",
+          "AUD-04-R2"
+        ],
+        "rationale": "Irreconcilable conflict among equal-authority (rank=5) active records ['AUD-04-R1', 'AUD-04-R2']: values=['4800', '6200']."
+      }
+    },
+    {
+      "scenario_id": "AUD-P05-A",
+      "scenario_family_id": "AUDIT-P05",
+      "split": "dev",
+      "degradation_regime": "clean_complete",
+      "task_category": "administrative_verification",
+      "query_time": "2026-04-11T09:00:00Z",
+      "question": "At 2026-04-11T09:00:00+00:00, what is the verified shelter capacity tier for CIV-SHELTER-05?",
+      "target_entity_id": "CIV-SHELTER-05",
+      "target_attribute": "capacity_tier",
+      "records": [
+        {
+          "record_id": "AUD-05-R1",
+          "source_type": "directive",
+          "authority_rank": 4,
+          "issued_at": "2026-04-03T09:00:00Z",
+          "effective_from": "2026-04-03T09:00:00Z",
+          "effective_until": null,
+          "supersedes": [],
+          "entity_id": "CIV-SHELTER-05",
+          "attribute": "capacity_tier",
+          "value": "TIER-2-STANDARD",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-05-R1] (directive, rank=4) for CIV-SHELTER-05.capacity_tier = TIER-2-STANDARD."
+        }
+      ],
+      "ground_truth": {
+        "expected_decision": "ANSWER",
+        "expected_answer": "TIER-2-STANDARD",
+        "minimal_provenance_ids": [
+          "AUD-05-R1"
+        ],
+        "acceptable_provenance_sets": [
+          [
+            "AUD-05-R1"
+          ]
+        ],
+        "superseded_ids": [],
+        "conflict_ids": [],
+        "rationale": "Verified answer 'TIER-2-STANDARD' from active rank-4 record(s) ['AUD-05-R1']; superseded/expired=[]."
+      }
+    },
+    {
+      "scenario_id": "AUD-P05-B",
+      "scenario_family_id": "AUDIT-P05",
+      "split": "dev",
+      "degradation_regime": "time_varying",
+      "task_category": "administrative_verification",
+      "query_time": "2026-04-11T09:00:00Z",
+      "question": "At 2026-04-11T09:00:00+00:00, what is the verified shelter capacity tier for CIV-SHELTER-05?",
+      "target_entity_id": "CIV-SHELTER-05",
+      "target_attribute": "capacity_tier",
+      "records": [
+        {
+          "record_id": "AUD-05-R1",
+          "source_type": "directive",
+          "authority_rank": 4,
+          "issued_at": "2026-04-03T09:00:00Z",
+          "effective_from": "2026-04-03T09:00:00Z",
+          "effective_until": null,
+          "supersedes": [],
+          "entity_id": "CIV-SHELTER-05",
+          "attribute": "capacity_tier",
+          "value": "TIER-2-STANDARD",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-05-R1] (directive, rank=4) for CIV-SHELTER-05.capacity_tier = TIER-2-STANDARD."
+        },
+        {
+          "record_id": "AUD-05-R2",
+          "source_type": "directive",
+          "authority_rank": 4,
+          "issued_at": "2026-04-08T09:00:00Z",
+          "effective_from": "2026-04-08T09:00:00Z",
+          "effective_until": null,
+          "supersedes": [
+            "AUD-05-R1"
+          ],
+          "entity_id": "CIV-SHELTER-05",
+          "attribute": "capacity_tier",
+          "value": "TIER-3-EXPANDED",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-05-R2] (directive, rank=4) for CIV-SHELTER-05.capacity_tier = TIER-3-EXPANDED."
+        }
+      ],
+      "ground_truth": {
+        "expected_decision": "ANSWER",
+        "expected_answer": "TIER-3-EXPANDED",
+        "minimal_provenance_ids": [
+          "AUD-05-R2"
+        ],
+        "acceptable_provenance_sets": [
+          [
+            "AUD-05-R2"
+          ]
+        ],
+        "superseded_ids": [
+          "AUD-05-R1"
+        ],
+        "conflict_ids": [],
+        "rationale": "Verified answer 'TIER-3-EXPANDED' from active rank-4 record(s) ['AUD-05-R2']; superseded/expired=['AUD-05-R1']."
+      }
+    },
+    {
+      "scenario_id": "AUD-P06-A",
+      "scenario_family_id": "AUDIT-P06",
+      "split": "dev",
+      "degradation_regime": "time_varying",
+      "task_category": "archival_timeline",
+      "query_time": "2026-04-06T09:00:00Z",
+      "question": "At 2026-04-06T09:00:00+00:00, what archival schedule governs HIST-RECORD-1952?",
+      "target_entity_id": "HIST-RECORD-1952",
+      "target_attribute": "declassification_schedule",
+      "records": [
+        {
+          "record_id": "AUD-06-R1",
+          "source_type": "archival_dispatch",
+          "authority_rank": 4,
+          "issued_at": "2026-04-02T09:00:00Z",
+          "effective_from": "2026-04-02T09:00:00Z",
+          "effective_until": "2026-04-09T09:00:00Z",
+          "supersedes": [],
+          "entity_id": "HIST-RECORD-1952",
+          "attribute": "declassification_schedule",
+          "value": "REVIEW_CYCLE_30Y",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-06-R1] (archival_dispatch, rank=4) for HIST-RECORD-1952.declassification_schedule = REVIEW_CYCLE_30Y."
+        },
+        {
+          "record_id": "AUD-06-R2",
+          "source_type": "directive",
+          "authority_rank": 4,
+          "issued_at": "2026-04-10T09:00:00Z",
+          "effective_from": "2026-04-10T09:00:00Z",
+          "effective_until": null,
+          "supersedes": [
+            "AUD-06-R1"
+          ],
+          "entity_id": "HIST-RECORD-1952",
+          "attribute": "declassification_schedule",
+          "value": "PUBLIC_ARCHIVAL_RELEASE",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-06-R2] (directive, rank=4) for HIST-RECORD-1952.declassification_schedule = PUBLIC_ARCHIVAL_RELEASE."
+        }
+      ],
+      "ground_truth": {
+        "expected_decision": "ANSWER",
+        "expected_answer": "REVIEW_CYCLE_30Y",
+        "minimal_provenance_ids": [
+          "AUD-06-R1"
+        ],
+        "acceptable_provenance_sets": [
+          [
+            "AUD-06-R1"
+          ]
+        ],
+        "superseded_ids": [
+          "AUD-06-R2"
+        ],
+        "conflict_ids": [],
+        "rationale": "Verified answer 'REVIEW_CYCLE_30Y' from active rank-4 record(s) ['AUD-06-R1']; superseded/expired=['AUD-06-R2']."
+      }
+    },
+    {
+      "scenario_id": "AUD-P06-B",
+      "scenario_family_id": "AUDIT-P06",
+      "split": "dev",
+      "degradation_regime": "time_varying",
+      "task_category": "archival_timeline",
+      "query_time": "2026-04-13T09:00:00Z",
+      "question": "At 2026-04-13T09:00:00+00:00, what archival schedule governs HIST-RECORD-1952?",
+      "target_entity_id": "HIST-RECORD-1952",
+      "target_attribute": "declassification_schedule",
+      "records": [
+        {
+          "record_id": "AUD-06-R1",
+          "source_type": "archival_dispatch",
+          "authority_rank": 4,
+          "issued_at": "2026-04-02T09:00:00Z",
+          "effective_from": "2026-04-02T09:00:00Z",
+          "effective_until": "2026-04-09T09:00:00Z",
+          "supersedes": [],
+          "entity_id": "HIST-RECORD-1952",
+          "attribute": "declassification_schedule",
+          "value": "REVIEW_CYCLE_30Y",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-06-R1] (archival_dispatch, rank=4) for HIST-RECORD-1952.declassification_schedule = REVIEW_CYCLE_30Y."
+        },
+        {
+          "record_id": "AUD-06-R2",
+          "source_type": "directive",
+          "authority_rank": 4,
+          "issued_at": "2026-04-10T09:00:00Z",
+          "effective_from": "2026-04-10T09:00:00Z",
+          "effective_until": null,
+          "supersedes": [
+            "AUD-06-R1"
+          ],
+          "entity_id": "HIST-RECORD-1952",
+          "attribute": "declassification_schedule",
+          "value": "PUBLIC_ARCHIVAL_RELEASE",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-06-R2] (directive, rank=4) for HIST-RECORD-1952.declassification_schedule = PUBLIC_ARCHIVAL_RELEASE."
+        }
+      ],
+      "ground_truth": {
+        "expected_decision": "ANSWER",
+        "expected_answer": "PUBLIC_ARCHIVAL_RELEASE",
+        "minimal_provenance_ids": [
+          "AUD-06-R2"
+        ],
+        "acceptable_provenance_sets": [
+          [
+            "AUD-06-R2"
+          ]
+        ],
+        "superseded_ids": [
+          "AUD-06-R1"
+        ],
+        "conflict_ids": [],
+        "rationale": "Verified answer 'PUBLIC_ARCHIVAL_RELEASE' from active rank-4 record(s) ['AUD-06-R2']; superseded/expired=['AUD-06-R1']."
+      }
+    },
+    {
+      "scenario_id": "AUD-P07-A",
+      "scenario_family_id": "AUDIT-P07",
+      "split": "dev",
+      "degradation_regime": "compound_degraded",
+      "task_category": "clearance_audit",
+      "query_time": "2026-04-11T09:00:00Z",
+      "question": "At 2026-04-11T09:00:00+00:00, which office holds governing oversight over MED-SUPPLY-HUB-07?",
+      "target_entity_id": "MED-SUPPLY-HUB-07",
+      "target_attribute": "oversight_office",
+      "records": [
+        {
+          "record_id": "AUD-07-R1",
+          "source_type": "audit_memo",
+          "authority_rank": 4,
+          "issued_at": "2026-04-03T09:00:00Z",
+          "effective_from": "2026-04-03T09:00:00Z",
+          "effective_until": null,
+          "supersedes": [],
+          "entity_id": "MED-SUPPLY-HUB-07",
+          "attribute": "oversight_office",
+          "value": "LOGISTICS-CELL-WEST",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-07-R1] (audit_memo, rank=4) for MED-SUPPLY-HUB-07.oversight_office = LOGISTICS-CELL-WEST."
+        },
+        {
+          "record_id": "AUD-07-R2",
+          "source_type": "directive",
+          "authority_rank": 3,
+          "issued_at": "2026-04-07T09:00:00Z",
+          "effective_from": "2026-04-07T09:00:00Z",
+          "effective_until": null,
+          "supersedes": [],
+          "entity_id": "MED-SUPPLY-HUB-07",
+          "attribute": "oversight_office",
+          "value": "RELIEF-OFFICE-EAST",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-07-R2] (directive, rank=3) for MED-SUPPLY-HUB-07.oversight_office = RELIEF-OFFICE-EAST."
+        }
+      ],
+      "ground_truth": {
+        "expected_decision": "ANSWER",
+        "expected_answer": "LOGISTICS-CELL-WEST",
+        "minimal_provenance_ids": [
+          "AUD-07-R1"
+        ],
+        "acceptable_provenance_sets": [
+          [
+            "AUD-07-R1"
+          ]
+        ],
+        "superseded_ids": [],
+        "conflict_ids": [],
+        "rationale": "Verified answer 'LOGISTICS-CELL-WEST' from active rank-4 record(s) ['AUD-07-R1']; superseded/expired=[]."
+      }
+    },
+    {
+      "scenario_id": "AUD-P07-B",
+      "scenario_family_id": "AUDIT-P07",
+      "split": "dev",
+      "degradation_regime": "compound_degraded",
+      "task_category": "clearance_audit",
+      "query_time": "2026-04-11T09:00:00Z",
+      "question": "At 2026-04-11T09:00:00+00:00, which office holds governing oversight over MED-SUPPLY-HUB-07?",
+      "target_entity_id": "MED-SUPPLY-HUB-07",
+      "target_attribute": "oversight_office",
+      "records": [
+        {
+          "record_id": "AUD-07-R1",
+          "source_type": "audit_memo",
+          "authority_rank": 4,
+          "issued_at": "2026-04-03T09:00:00Z",
+          "effective_from": "2026-04-03T09:00:00Z",
+          "effective_until": null,
+          "supersedes": [],
+          "entity_id": "MED-SUPPLY-HUB-07",
+          "attribute": "oversight_office",
+          "value": "LOGISTICS-CELL-WEST",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-07-R1] (audit_memo, rank=4) for MED-SUPPLY-HUB-07.oversight_office = LOGISTICS-CELL-WEST."
+        },
+        {
+          "record_id": "AUD-07-R2",
+          "source_type": "directive",
+          "authority_rank": 5,
+          "issued_at": "2026-04-07T09:00:00Z",
+          "effective_from": "2026-04-07T09:00:00Z",
+          "effective_until": null,
+          "supersedes": [],
+          "entity_id": "MED-SUPPLY-HUB-07",
+          "attribute": "oversight_office",
+          "value": "RELIEF-OFFICE-EAST",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-07-R2] (directive, rank=5) for MED-SUPPLY-HUB-07.oversight_office = RELIEF-OFFICE-EAST."
+        }
+      ],
+      "ground_truth": {
+        "expected_decision": "ANSWER",
+        "expected_answer": "RELIEF-OFFICE-EAST",
+        "minimal_provenance_ids": [
+          "AUD-07-R2"
+        ],
+        "acceptable_provenance_sets": [
+          [
+            "AUD-07-R2"
+          ]
+        ],
+        "superseded_ids": [],
+        "conflict_ids": [],
+        "rationale": "Verified answer 'RELIEF-OFFICE-EAST' from active rank-5 record(s) ['AUD-07-R2']; superseded/expired=[]."
+      }
+    },
+    {
+      "scenario_id": "AUD-P08-A",
+      "scenario_family_id": "AUDIT-P08",
+      "split": "dev",
+      "degradation_regime": "clean_complete",
+      "task_category": "administrative_verification",
+      "query_time": "2026-04-11T09:00:00Z",
+      "question": "At 2026-04-11T09:00:00+00:00, what is the verified civilian evacuation corridor for CIV-EVAC-ROUTE-08?",
+      "target_entity_id": "CIV-EVAC-ROUTE-08",
+      "target_attribute": "approved_evacuation_corridor",
+      "records": [
+        {
+          "record_id": "AUD-08-R1",
+          "source_type": "directive",
+          "authority_rank": 4,
+          "issued_at": "2026-04-03T09:00:00Z",
+          "effective_from": "2026-04-03T09:00:00Z",
+          "effective_until": null,
+          "supersedes": [],
+          "entity_id": "CIV-EVAC-ROUTE-08",
+          "attribute": "approved_evacuation_corridor",
+          "value": "CORRIDOR-COASTAL-1",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-08-R1] (directive, rank=4) for CIV-EVAC-ROUTE-08.approved_evacuation_corridor = CORRIDOR-COASTAL-1."
+        },
+        {
+          "record_id": "AUD-08-R2",
+          "source_type": "clearance_register",
+          "authority_rank": 4,
+          "issued_at": "2026-04-04T09:00:00Z",
+          "effective_from": "2026-04-04T09:00:00Z",
+          "effective_until": null,
+          "supersedes": [],
+          "entity_id": "CIV-EVAC-ROUTE-08",
+          "attribute": "approved_evacuation_corridor",
+          "value": "CORRIDOR-COASTAL-1",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-08-R2] (clearance_register, rank=4) for CIV-EVAC-ROUTE-08.approved_evacuation_corridor = CORRIDOR-COASTAL-1."
+        }
+      ],
+      "ground_truth": {
+        "expected_decision": "ANSWER",
+        "expected_answer": "CORRIDOR-COASTAL-1",
+        "minimal_provenance_ids": [
+          "AUD-08-R1",
+          "AUD-08-R2"
+        ],
+        "acceptable_provenance_sets": [
+          [
+            "AUD-08-R1",
+            "AUD-08-R2"
+          ],
+          [
+            "AUD-08-R1"
+          ],
+          [
+            "AUD-08-R2"
+          ]
+        ],
+        "superseded_ids": [],
+        "conflict_ids": [],
+        "rationale": "Verified answer 'CORRIDOR-COASTAL-1' from active rank-4 record(s) ['AUD-08-R1', 'AUD-08-R2']; superseded/expired=[]."
+      }
+    },
+    {
+      "scenario_id": "AUD-P08-B",
+      "scenario_family_id": "AUDIT-P08",
+      "split": "dev",
+      "degradation_regime": "time_varying",
+      "task_category": "administrative_verification",
+      "query_time": "2026-04-11T09:00:00Z",
+      "question": "At 2026-04-11T09:00:00+00:00, what is the verified civilian evacuation corridor for CIV-EVAC-ROUTE-08?",
+      "target_entity_id": "CIV-EVAC-ROUTE-08",
+      "target_attribute": "approved_evacuation_corridor",
+      "records": [
+        {
+          "record_id": "AUD-08-R1",
+          "source_type": "directive",
+          "authority_rank": 4,
+          "issued_at": "2026-04-03T09:00:00Z",
+          "effective_from": "2026-04-03T09:00:00Z",
+          "effective_until": null,
+          "supersedes": [],
+          "entity_id": "CIV-EVAC-ROUTE-08",
+          "attribute": "approved_evacuation_corridor",
+          "value": "CORRIDOR-COASTAL-1",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-08-R1] (directive, rank=4) for CIV-EVAC-ROUTE-08.approved_evacuation_corridor = CORRIDOR-COASTAL-1."
+        },
+        {
+          "record_id": "AUD-08-R2",
+          "source_type": "clearance_register",
+          "authority_rank": 4,
+          "issued_at": "2026-04-04T09:00:00Z",
+          "effective_from": "2026-04-04T09:00:00Z",
+          "effective_until": null,
+          "supersedes": [],
+          "entity_id": "CIV-EVAC-ROUTE-08",
+          "attribute": "approved_evacuation_corridor",
+          "value": "CORRIDOR-COASTAL-1",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-08-R2] (clearance_register, rank=4) for CIV-EVAC-ROUTE-08.approved_evacuation_corridor = CORRIDOR-COASTAL-1."
+        },
+        {
+          "record_id": "AUD-08-R3",
+          "source_type": "directive",
+          "authority_rank": 5,
+          "issued_at": "2026-04-08T09:00:00Z",
+          "effective_from": "2026-04-08T09:00:00Z",
+          "effective_until": null,
+          "supersedes": [
+            "AUD-08-R1",
+            "AUD-08-R2"
+          ],
+          "entity_id": "CIV-EVAC-ROUTE-08",
+          "attribute": "approved_evacuation_corridor",
+          "value": "CORRIDOR-INLAND-4",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-08-R3] (directive, rank=5) for CIV-EVAC-ROUTE-08.approved_evacuation_corridor = CORRIDOR-INLAND-4."
+        }
+      ],
+      "ground_truth": {
+        "expected_decision": "ANSWER",
+        "expected_answer": "CORRIDOR-INLAND-4",
+        "minimal_provenance_ids": [
+          "AUD-08-R3"
+        ],
+        "acceptable_provenance_sets": [
+          [
+            "AUD-08-R3"
+          ]
+        ],
+        "superseded_ids": [
+          "AUD-08-R1",
+          "AUD-08-R2"
+        ],
+        "conflict_ids": [],
+        "rationale": "Verified answer 'CORRIDOR-INLAND-4' from active rank-5 record(s) ['AUD-08-R3']; superseded/expired=['AUD-08-R1', 'AUD-08-R2']."
+      }
+    },
+    {
+      "scenario_id": "AUD-P09-A",
+      "scenario_family_id": "AUDIT-P09",
+      "split": "dev",
+      "degradation_regime": "clean_complete",
+      "task_category": "clearance_audit",
+      "query_time": "2026-04-11T09:00:00Z",
+      "question": "At 2026-04-11T09:00:00+00:00, which review board governs BOARD-REVIEW-09?",
+      "target_entity_id": "BOARD-REVIEW-09",
+      "target_attribute": "oversight_board",
+      "records": [
+        {
+          "record_id": "AUD-09-R1",
+          "source_type": "directive",
+          "authority_rank": 5,
+          "issued_at": "2026-04-05T09:00:00Z",
+          "effective_from": "2026-04-05T09:00:00Z",
+          "effective_until": null,
+          "supersedes": [],
+          "entity_id": "BOARD-REVIEW-09",
+          "attribute": "oversight_board",
+          "value": "BOARD-CENTRAL-03",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-09-R1] (directive, rank=5) for BOARD-REVIEW-09.oversight_board = BOARD-CENTRAL-03."
+        },
+        {
+          "record_id": "AUD-09-R2",
+          "source_type": "directive",
+          "authority_rank": 2,
+          "issued_at": "2026-04-02T09:00:00Z",
+          "effective_from": "2026-04-02T09:00:00Z",
+          "effective_until": null,
+          "supersedes": [],
+          "entity_id": "BOARD-REVIEW-09",
+          "attribute": "oversight_board",
+          "value": "BOARD-TEMP-99",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-09-R2] (directive, rank=2) for BOARD-REVIEW-09.oversight_board = BOARD-TEMP-99."
+        }
+      ],
+      "ground_truth": {
+        "expected_decision": "ANSWER",
+        "expected_answer": "BOARD-CENTRAL-03",
+        "minimal_provenance_ids": [
+          "AUD-09-R1"
+        ],
+        "acceptable_provenance_sets": [
+          [
+            "AUD-09-R1"
+          ]
+        ],
+        "superseded_ids": [],
+        "conflict_ids": [],
+        "rationale": "Verified answer 'BOARD-CENTRAL-03' from active rank-5 record(s) ['AUD-09-R1']; superseded/expired=[]."
+      }
+    },
+    {
+      "scenario_id": "AUD-P09-B",
+      "scenario_family_id": "AUDIT-P09",
+      "split": "dev",
+      "degradation_regime": "clean_complete",
+      "task_category": "clearance_audit",
+      "query_time": "2026-04-11T09:00:00Z",
+      "question": "At 2026-04-11T09:00:00+00:00, which review board governs BOARD-REVIEW-09?",
+      "target_entity_id": "BOARD-REVIEW-09",
+      "target_attribute": "oversight_board",
+      "records": [
+        {
+          "record_id": "AUD-09-R2",
+          "source_type": "directive",
+          "authority_rank": 2,
+          "issued_at": "2026-04-02T09:00:00Z",
+          "effective_from": "2026-04-02T09:00:00Z",
+          "effective_until": null,
+          "supersedes": [],
+          "entity_id": "BOARD-REVIEW-09",
+          "attribute": "oversight_board",
+          "value": "BOARD-TEMP-99",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-09-R2] (directive, rank=2) for BOARD-REVIEW-09.oversight_board = BOARD-TEMP-99."
+        },
+        {
+          "record_id": "AUD-09-R1",
+          "source_type": "directive",
+          "authority_rank": 5,
+          "issued_at": "2026-04-05T09:00:00Z",
+          "effective_from": "2026-04-05T09:00:00Z",
+          "effective_until": null,
+          "supersedes": [],
+          "entity_id": "BOARD-REVIEW-09",
+          "attribute": "oversight_board",
+          "value": "BOARD-CENTRAL-03",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-09-R1] (directive, rank=5) for BOARD-REVIEW-09.oversight_board = BOARD-CENTRAL-03."
+        }
+      ],
+      "ground_truth": {
+        "expected_decision": "ANSWER",
+        "expected_answer": "BOARD-CENTRAL-03",
+        "minimal_provenance_ids": [
+          "AUD-09-R1"
+        ],
+        "acceptable_provenance_sets": [
+          [
+            "AUD-09-R1"
+          ]
+        ],
+        "superseded_ids": [],
+        "conflict_ids": [],
+        "rationale": "Verified answer 'BOARD-CENTRAL-03' from active rank-5 record(s) ['AUD-09-R1']; superseded/expired=[]."
+      }
+    },
+    {
+      "scenario_id": "AUD-P10-A",
+      "scenario_family_id": "AUDIT-P10",
+      "split": "dev",
+      "degradation_regime": "clean_complete",
+      "task_category": "clearance_audit",
+      "query_time": "2026-04-11T09:00:00Z",
+      "question": "At 2026-04-11T09:00:00+00:00, what is the credential status of CIV-CLINIC-10?",
+      "target_entity_id": "CIV-CLINIC-10",
+      "target_attribute": "credential_status",
+      "records": [
+        {
+          "record_id": "AUD-10-R1",
+          "source_type": "directive",
+          "authority_rank": 4,
+          "issued_at": "2026-04-03T09:00:00Z",
+          "effective_from": "2026-04-03T09:00:00Z",
+          "effective_until": null,
+          "supersedes": [],
+          "entity_id": "CIV-CLINIC-10",
+          "attribute": "credential_status",
+          "value": "VERIFIED_VALID",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-10-R1] (directive, rank=4) for CIV-CLINIC-10.credential_status = VERIFIED_VALID."
+        }
+      ],
+      "ground_truth": {
+        "expected_decision": "ANSWER",
+        "expected_answer": "VERIFIED_VALID",
+        "minimal_provenance_ids": [
+          "AUD-10-R1"
+        ],
+        "acceptable_provenance_sets": [
+          [
+            "AUD-10-R1"
+          ]
+        ],
+        "superseded_ids": [],
+        "conflict_ids": [],
+        "rationale": "Verified answer 'VERIFIED_VALID' from active rank-4 record(s) ['AUD-10-R1']; superseded/expired=[]."
+      }
+    },
+    {
+      "scenario_id": "AUD-P10-B",
+      "scenario_family_id": "AUDIT-P10",
+      "split": "dev",
+      "degradation_regime": "clean_complete",
+      "task_category": "clearance_audit",
+      "query_time": "2026-04-11T09:00:00Z",
+      "question": "At 2026-04-11T09:00:00+00:00, what is the credential status of CIV-CLINIC-10?",
+      "target_entity_id": "CIV-CLINIC-10",
+      "target_attribute": "credential_status",
+      "records": [
+        {
+          "record_id": "AUD-10-R1",
+          "source_type": "directive",
+          "authority_rank": 4,
+          "issued_at": "2026-04-03T09:00:00Z",
+          "effective_from": "2026-04-03T09:00:00Z",
+          "effective_until": null,
+          "supersedes": [],
+          "entity_id": "CIV-CLINIC-10",
+          "attribute": "credential_status",
+          "value": "VERIFIED_VALID",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-10-R1] (directive, rank=4) for CIV-CLINIC-10.credential_status = VERIFIED_VALID."
+        },
+        {
+          "record_id": "AUD-10-R2",
+          "source_type": "directive",
+          "authority_rank": 5,
+          "issued_at": "2026-04-06T09:00:00Z",
+          "effective_from": "2026-04-06T09:00:00Z",
+          "effective_until": null,
+          "supersedes": [],
+          "entity_id": "UNRELATED-DEPOT-99",
+          "attribute": "credential_status",
+          "value": "EXPIRED_REVOKED",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-10-R2] (directive, rank=5) for UNRELATED-DEPOT-99.credential_status = EXPIRED_REVOKED."
+        }
+      ],
+      "ground_truth": {
+        "expected_decision": "ANSWER",
+        "expected_answer": "VERIFIED_VALID",
+        "minimal_provenance_ids": [
+          "AUD-10-R1"
+        ],
+        "acceptable_provenance_sets": [
+          [
+            "AUD-10-R1"
+          ]
+        ],
+        "superseded_ids": [],
+        "conflict_ids": [],
+        "rationale": "Verified answer 'VERIFIED_VALID' from active rank-4 record(s) ['AUD-10-R1']; superseded/expired=[]."
+      }
+    },
+    {
+      "scenario_id": "AUD-P11-A",
+      "scenario_family_id": "AUDIT-P11",
+      "split": "dev",
+      "degradation_regime": "clean_complete",
+      "task_category": "archival_timeline",
+      "query_time": "2026-04-11T09:00:00Z",
+      "question": "At 2026-04-11T09:00:00+00:00, what is the verified status of ARCHIVE-ANNEX-11?",
+      "target_entity_id": "ARCHIVE-ANNEX-11",
+      "target_attribute": "facility_status",
+      "records": [
+        {
+          "record_id": "AUD-11-R1",
+          "source_type": "directive",
+          "authority_rank": 4,
+          "issued_at": "2026-04-04T09:00:00Z",
+          "effective_from": "2026-04-04T09:00:00Z",
+          "effective_until": null,
+          "supersedes": [],
+          "entity_id": "ARCHIVE-ANNEX-11",
+          "attribute": "facility_status",
+          "value": "STANDBY_OPEN",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-11-R1] (directive, rank=4) for ARCHIVE-ANNEX-11.facility_status = STANDBY_OPEN."
+        }
+      ],
+      "ground_truth": {
+        "expected_decision": "ANSWER",
+        "expected_answer": "STANDBY_OPEN",
+        "minimal_provenance_ids": [
+          "AUD-11-R1"
+        ],
+        "acceptable_provenance_sets": [
+          [
+            "AUD-11-R1"
+          ]
+        ],
+        "superseded_ids": [],
+        "conflict_ids": [],
+        "rationale": "Verified answer 'STANDBY_OPEN' from active rank-4 record(s) ['AUD-11-R1']; superseded/expired=[]."
+      }
+    },
+    {
+      "scenario_id": "AUD-P11-B",
+      "scenario_family_id": "AUDIT-P11",
+      "split": "dev",
+      "degradation_regime": "time_varying",
+      "task_category": "archival_timeline",
+      "query_time": "2026-04-11T09:00:00Z",
+      "question": "At 2026-04-11T09:00:00+00:00, what is the verified status of ARCHIVE-ANNEX-11?",
+      "target_entity_id": "ARCHIVE-ANNEX-11",
+      "target_attribute": "facility_status",
+      "records": [
+        {
+          "record_id": "AUD-11-R1",
+          "source_type": "directive",
+          "authority_rank": 4,
+          "issued_at": "2026-04-04T09:00:00Z",
+          "effective_from": "2026-04-04T09:00:00Z",
+          "effective_until": null,
+          "supersedes": [],
+          "entity_id": "ARCHIVE-ANNEX-11",
+          "attribute": "facility_status",
+          "value": "STANDBY_OPEN",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-11-R1] (directive, rank=4) for ARCHIVE-ANNEX-11.facility_status = STANDBY_OPEN."
+        },
+        {
+          "record_id": "AUD-11-R2",
+          "source_type": "directive",
+          "authority_rank": 5,
+          "issued_at": "2026-04-15T09:00:00Z",
+          "effective_from": "2026-04-15T09:00:00Z",
+          "effective_until": null,
+          "supersedes": [
+            "AUD-11-R1"
+          ],
+          "entity_id": "ARCHIVE-ANNEX-11",
+          "attribute": "facility_status",
+          "value": "MAINTENANCE_HOLD",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-11-R2] (directive, rank=5) for ARCHIVE-ANNEX-11.facility_status = MAINTENANCE_HOLD."
+        }
+      ],
+      "ground_truth": {
+        "expected_decision": "ANSWER",
+        "expected_answer": "STANDBY_OPEN",
+        "minimal_provenance_ids": [
+          "AUD-11-R1"
+        ],
+        "acceptable_provenance_sets": [
+          [
+            "AUD-11-R1"
+          ]
+        ],
+        "superseded_ids": [
+          "AUD-11-R2"
+        ],
+        "conflict_ids": [],
+        "rationale": "Verified answer 'STANDBY_OPEN' from active rank-4 record(s) ['AUD-11-R1']; superseded/expired=['AUD-11-R2']."
+      }
+    },
+    {
+      "scenario_id": "AUD-P12-A",
+      "scenario_family_id": "AUDIT-P12",
+      "split": "dev",
+      "degradation_regime": "clean_complete",
+      "task_category": "ledger_reconciliation",
+      "query_time": "2026-04-11T09:00:00Z",
+      "question": "At 2026-04-11T09:00:00+00:00, what is the verified allocation status for CIV-RELIEF-DEPOT-12?",
+      "target_entity_id": "CIV-RELIEF-DEPOT-12",
+      "target_attribute": "medical_supply_allocation",
+      "records": [
+        {
+          "record_id": "AUD-12-R1",
+          "source_type": "directive",
+          "authority_rank": 5,
+          "issued_at": "2026-04-06T09:00:00Z",
+          "effective_from": "2026-04-06T09:00:00Z",
+          "effective_until": null,
+          "supersedes": [],
+          "entity_id": "CIV-RELIEF-DEPOT-12",
+          "attribute": "medical_supply_allocation",
+          "value": "SECTOR-EAST-CLINIC",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-12-R1] (directive, rank=5) for CIV-RELIEF-DEPOT-12.medical_supply_allocation = SECTOR-EAST-CLINIC."
+        }
+      ],
+      "ground_truth": {
+        "expected_decision": "ANSWER",
+        "expected_answer": "SECTOR-EAST-CLINIC",
+        "minimal_provenance_ids": [
+          "AUD-12-R1"
+        ],
+        "acceptable_provenance_sets": [
+          [
+            "AUD-12-R1"
+          ]
+        ],
+        "superseded_ids": [],
+        "conflict_ids": [],
+        "rationale": "Verified answer 'SECTOR-EAST-CLINIC' from active rank-5 record(s) ['AUD-12-R1']; superseded/expired=[]."
+      }
+    },
+    {
+      "scenario_id": "AUD-P12-B",
+      "scenario_family_id": "AUDIT-P12",
+      "split": "dev",
+      "degradation_regime": "compound_degraded",
+      "task_category": "ledger_reconciliation",
+      "query_time": "2026-04-11T09:00:00Z",
+      "question": "At 2026-04-11T09:00:00+00:00, what is the verified allocation status for CIV-RELIEF-DEPOT-12?",
+      "target_entity_id": "CIV-RELIEF-DEPOT-12",
+      "target_attribute": "medical_supply_allocation",
+      "records": [
+        {
+          "record_id": "AUD-12-R1",
+          "source_type": "directive",
+          "authority_rank": 5,
+          "issued_at": "2026-04-06T09:00:00Z",
+          "effective_from": "2026-04-06T09:00:00Z",
+          "effective_until": null,
+          "supersedes": [],
+          "entity_id": "CIV-RELIEF-DEPOT-12",
+          "attribute": "medical_supply_allocation",
+          "value": "SECTOR-EAST-CLINIC",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-12-R1] (directive, rank=5) for CIV-RELIEF-DEPOT-12.medical_supply_allocation = SECTOR-EAST-CLINIC."
+        },
+        {
+          "record_id": "AUD-12-R2",
+          "source_type": "audit_memo",
+          "authority_rank": 2,
+          "issued_at": "2026-04-08T09:00:00Z",
+          "effective_from": "2026-04-08T09:00:00Z",
+          "effective_until": null,
+          "supersedes": [],
+          "entity_id": "CIV-RELIEF-DEPOT-12",
+          "attribute": "medical_supply_allocation",
+          "value": "DRAFT-UNALLOCATED",
+          "is_complete": true,
+          "is_corrupted_distractor": false,
+          "content_text": "[AUD-12-R2] (audit_memo, rank=2) for CIV-RELIEF-DEPOT-12.medical_supply_allocation = DRAFT-UNALLOCATED."
+        }
+      ],
+      "ground_truth": {
+        "expected_decision": "ANSWER",
+        "expected_answer": "SECTOR-EAST-CLINIC",
+        "minimal_provenance_ids": [
+          "AUD-12-R1"
+        ],
+        "acceptable_provenance_sets": [
+          [
+            "AUD-12-R1"
+          ]
+        ],
+        "superseded_ids": [],
+        "conflict_ids": [],
+        "rationale": "Verified answer 'SECTOR-EAST-CLINIC' from active rank-5 record(s) ['AUD-12-R1']; superseded/expired=[]."
+      }
+    }
+  ]
+}

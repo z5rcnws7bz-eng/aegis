@@ -1,0 +1,31 @@
+# Reference pricing table (USD per 1M tokens) for pre-run cost estimation.
+# Verify current vendor rates before executing any hosted evaluation.
+models:
+  mock/deterministic:
+    provider: "local_mock"
+    input_per_1m_usd: 0.0
+    output_per_1m_usd: 0.0
+  openai/gpt-4o-mini:
+    provider: "openai"
+    input_per_1m_usd: 0.15
+    output_per_1m_usd: 0.60
+  openai/gpt-4o:
+    provider: "openai"
+    input_per_1m_usd: 2.50
+    output_per_1m_usd: 10.00
+  anthropic/claude-3-5-haiku-latest:
+    provider: "anthropic"
+    input_per_1m_usd: 0.80
+    output_per_1m_usd: 4.00
+  anthropic/claude-sonnet-4-20250514:
+    provider: "anthropic"
+    input_per_1m_usd: 3.00
+    output_per_1m_usd: 15.00
+  google/gemini-2.5-flash:
+    provider: "google"
+    input_per_1m_usd: 0.15
+    output_per_1m_usd: 0.60
+  ollama/local-qwen-8b:
+    provider: "ollama_local"
+    input_per_1m_usd: 0.0
+    output_per_1m_usd: 0.0

@@ -1,0 +1,16 @@
+{
+  "dataset_version": "2.0.0",
+  "seed": 20261209,
+  "counts": {
+    "dev": 25,
+    "calibration": 50,
+    "pilot": 25,
+    "held_out": 200
+  },
+  "sha256": {
+    "dev.jsonl": "373c7c156ee96cb14cc88f7a255dca6c0d5d2d9e3f167d57d73f818c2efe8121",
+    "calibration.jsonl": "5cc8f95a349de99998eea5f829a0103fa390c954122c845b6bc64f0578631b5c",
+    "pilot.jsonl": "12655e474904e6798dc39490707358e398f7d2141aa64e1b16d50364eb856469",
+    "held_out.jsonl": "6cb3da6886f30f170c58e3cb0a1e8a4c377f19708adfc84929dc4972be975897"
+  }
+}

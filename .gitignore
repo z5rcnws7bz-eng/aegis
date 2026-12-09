@@ -1,0 +1,26 @@
+# Environments, caches, OS & secrets
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.uv-cache/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+.env
+.env.*
+!.env.example
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Generated raw runs, sandbox dry-runs, temporary data & generated figures
+logs/raw_runs/
+logs/failed_runs/
+logs/inspect_evals/
+artifacts/dry_runs/
+data/generated/
+artifacts/figures/*.png
+artifacts/figures/*.pdf

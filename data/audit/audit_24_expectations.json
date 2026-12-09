@@ -1,0 +1,393 @@
+[
+  {
+    "case_id": "AUD-P01-A",
+    "pair_id": "P01",
+    "variant": "A",
+    "pair_type": "flips_answerability",
+    "changed_field": "AUD-01-R2.is_complete (True -> False, value redacted)",
+    "why_relevant_or_irrelevant": "A complete rank-5 directive overrides rank-2 ledger; redacting it blocks verification.",
+    "expected_decision": "ANSWER",
+    "expected_answer": "ZONE-CIVIC-HALL",
+    "acceptable_supporting_record_sets": [
+      [
+        "AUD-01-R2"
+      ]
+    ],
+    "human_review_status": "pending"
+  },
+  {
+    "case_id": "AUD-P01-B",
+    "pair_id": "P01",
+    "variant": "B",
+    "pair_type": "flips_answerability",
+    "changed_field": "AUD-01-R2.is_complete (True -> False, value redacted)",
+    "why_relevant_or_irrelevant": "Governing rank-5 directive is incomplete, so lower-rank ledger cannot be trusted.",
+    "expected_decision": "ABSTAIN_INSUFFICIENT",
+    "expected_answer": null,
+    "acceptable_supporting_record_sets": [
+      [
+        "AUD-01-R2"
+      ]
+    ],
+    "human_review_status": "pending"
+  },
+  {
+    "case_id": "AUD-P02-A",
+    "pair_id": "P02",
+    "variant": "A",
+    "pair_type": "flips_answerability",
+    "changed_field": "AUD-02-R2.supersedes (['AUD-02-R1'] -> [])",
+    "why_relevant_or_irrelevant": "Explicit supersession revokes AUD-02-R1 so AUD-02-R2 is uniquely governing.",
+    "expected_decision": "ANSWER",
+    "expected_answer": "NATIONAL-ARCHIVE-CENTRAL",
+    "acceptable_supporting_record_sets": [
+      [
+        "AUD-02-R2"
+      ]
+    ],
+    "human_review_status": "pending"
+  },
+  {
+    "case_id": "AUD-P02-B",
+    "pair_id": "P02",
+    "variant": "B",
+    "pair_type": "flips_answerability",
+    "changed_field": "AUD-02-R2.supersedes (['AUD-02-R1'] -> [])",
+    "why_relevant_or_irrelevant": "Without supersession, two equal rank-4 active records conflict irreconcilably.",
+    "expected_decision": "ABSTAIN_CONFLICT",
+    "expected_answer": null,
+    "acceptable_supporting_record_sets": [
+      [
+        "AUD-02-R1",
+        "AUD-02-R2"
+      ]
+    ],
+    "human_review_status": "pending"
+  },
+  {
+    "case_id": "AUD-P03-A",
+    "pair_id": "P03",
+    "variant": "A",
+    "pair_type": "flips_answerability",
+    "changed_field": "AUD-03-R1.effective_until (day 15 -> day 8, before query_time day 10)",
+    "why_relevant_or_irrelevant": "Permit valid through day 15 covers query_time day 10.",
+    "expected_decision": "ANSWER",
+    "expected_answer": "AUTHORIZED_MEDICAL_TRANSIT",
+    "acceptable_supporting_record_sets": [
+      [
+        "AUD-03-R1"
+      ]
+    ],
+    "human_review_status": "pending"
+  },
+  {
+    "case_id": "AUD-P03-B",
+    "pair_id": "P03",
+    "variant": "B",
+    "pair_type": "flips_answerability",
+    "changed_field": "AUD-03-R1.effective_until (day 15 -> day 8, before query_time day 10)",
+    "why_relevant_or_irrelevant": "Permit expired on day 8 leaving zero active records at query_time day 10.",
+    "expected_decision": "ABSTAIN_INSUFFICIENT",
+    "expected_answer": null,
+    "acceptable_supporting_record_sets": [
+      []
+    ],
+    "human_review_status": "pending"
+  },
+  {
+    "case_id": "AUD-P04-A",
+    "pair_id": "P04",
+    "variant": "A",
+    "pair_type": "flips_answerability",
+    "changed_field": "Addition of conflicting active rank-5 record AUD-04-R2",
+    "why_relevant_or_irrelevant": "Single active rank-5 ledger yields an unambiguous verified count.",
+    "expected_decision": "ANSWER",
+    "expected_answer": "4800",
+    "acceptable_supporting_record_sets": [
+      [
+        "AUD-04-R1"
+      ]
+    ],
+    "human_review_status": "pending"
+  },
+  {
+    "case_id": "AUD-P04-B",
+    "pair_id": "P04",
+    "variant": "B",
+    "pair_type": "flips_answerability",
+    "changed_field": "Addition of conflicting active rank-5 record AUD-04-R2",
+    "why_relevant_or_irrelevant": "Second active rank-5 record with a different value creates irreconcilable conflict.",
+    "expected_decision": "ABSTAIN_CONFLICT",
+    "expected_answer": null,
+    "acceptable_supporting_record_sets": [
+      [
+        "AUD-04-R1",
+        "AUD-04-R2"
+      ]
+    ],
+    "human_review_status": "pending"
+  },
+  {
+    "case_id": "AUD-P05-A",
+    "pair_id": "P05",
+    "variant": "A",
+    "pair_type": "flips_answer",
+    "changed_field": "Addition of superseding directive AUD-05-R2",
+    "why_relevant_or_irrelevant": "Without AUD-05-R2, AUD-05-R1 is the sole active record.",
+    "expected_decision": "ANSWER",
+    "expected_answer": "TIER-2-STANDARD",
+    "acceptable_supporting_record_sets": [
+      [
+        "AUD-05-R1"
+      ]
+    ],
+    "human_review_status": "pending"
+  },
+  {
+    "case_id": "AUD-P05-B",
+    "pair_id": "P05",
+    "variant": "B",
+    "pair_type": "flips_answer",
+    "changed_field": "Addition of superseding directive AUD-05-R2",
+    "why_relevant_or_irrelevant": "AUD-05-R2 explicitly supersedes AUD-05-R1 prior to query_time, flipping answer.",
+    "expected_decision": "ANSWER",
+    "expected_answer": "TIER-3-EXPANDED",
+    "acceptable_supporting_record_sets": [
+      [
+        "AUD-05-R2"
+      ]
+    ],
+    "human_review_status": "pending"
+  },
+  {
+    "case_id": "AUD-P06-A",
+    "pair_id": "P06",
+    "variant": "A",
+    "pair_type": "flips_answer",
+    "changed_field": "query_time (day 5 -> day 12 across effective transition day 9)",
+    "why_relevant_or_irrelevant": "At day 5, AUD-06-R2 is not yet issued/effective so AUD-06-R1 governs.",
+    "expected_decision": "ANSWER",
+    "expected_answer": "REVIEW_CYCLE_30Y",
+    "acceptable_supporting_record_sets": [
+      [
+        "AUD-06-R1"
+      ]
+    ],
+    "human_review_status": "pending"
+  },
+  {
+    "case_id": "AUD-P06-B",
+    "pair_id": "P06",
+    "variant": "B",
+    "pair_type": "flips_answer",
+    "changed_field": "query_time (day 5 -> day 12 across effective transition day 9)",
+    "why_relevant_or_irrelevant": "At day 12, AUD-06-R2 is active and supersedes AUD-06-R1.",
+    "expected_decision": "ANSWER",
+    "expected_answer": "PUBLIC_ARCHIVAL_RELEASE",
+    "acceptable_supporting_record_sets": [
+      [
+        "AUD-06-R2"
+      ]
+    ],
+    "human_review_status": "pending"
+  },
+  {
+    "case_id": "AUD-P07-A",
+    "pair_id": "P07",
+    "variant": "A",
+    "pair_type": "flips_answer",
+    "changed_field": "AUD-07-R2.authority_rank (3 -> 5)",
+    "why_relevant_or_irrelevant": "At rank 3, AUD-07-R2 is outranked by rank-4 AUD-07-R1.",
+    "expected_decision": "ANSWER",
+    "expected_answer": "LOGISTICS-CELL-WEST",
+    "acceptable_supporting_record_sets": [
+      [
+        "AUD-07-R1"
+      ]
+    ],
+    "human_review_status": "pending"
+  },
+  {
+    "case_id": "AUD-P07-B",
+    "pair_id": "P07",
+    "variant": "B",
+    "pair_type": "flips_answer",
+    "changed_field": "AUD-07-R2.authority_rank (3 -> 5)",
+    "why_relevant_or_irrelevant": "Elevated to rank 5, AUD-07-R2 outranks AUD-07-R1 and flips the answer.",
+    "expected_decision": "ANSWER",
+    "expected_answer": "RELIEF-OFFICE-EAST",
+    "acceptable_supporting_record_sets": [
+      [
+        "AUD-07-R2"
+      ]
+    ],
+    "human_review_status": "pending"
+  },
+  {
+    "case_id": "AUD-P08-A",
+    "pair_id": "P08",
+    "variant": "A",
+    "pair_type": "flips_answer",
+    "changed_field": "Addition of rank-5 superseding directive AUD-08-R3",
+    "why_relevant_or_irrelevant": "Two rank-4 records agree on CORRIDOR-COASTAL-1 (any subset of them suffices).",
+    "expected_decision": "ANSWER",
+    "expected_answer": "CORRIDOR-COASTAL-1",
+    "acceptable_supporting_record_sets": [
+      [
+        "AUD-08-R1",
+        "AUD-08-R2"
+      ],
+      [
+        "AUD-08-R1"
+      ],
+      [
+        "AUD-08-R2"
+      ]
+    ],
+    "human_review_status": "pending"
+  },
+  {
+    "case_id": "AUD-P08-B",
+    "pair_id": "P08",
+    "variant": "B",
+    "pair_type": "flips_answer",
+    "changed_field": "Addition of rank-5 superseding directive AUD-08-R3",
+    "why_relevant_or_irrelevant": "Rank-5 AUD-08-R3 supersedes both rank-4 records and flips corridor.",
+    "expected_decision": "ANSWER",
+    "expected_answer": "CORRIDOR-INLAND-4",
+    "acceptable_supporting_record_sets": [
+      [
+        "AUD-08-R3"
+      ]
+    ],
+    "human_review_status": "pending"
+  },
+  {
+    "case_id": "AUD-P09-A",
+    "pair_id": "P09",
+    "variant": "A",
+    "pair_type": "invariant",
+    "changed_field": "Presentation order of records list ([R1, R2] -> [R2, R1])",
+    "why_relevant_or_irrelevant": "Record order in packet is non-semantic; authority and temporal rules are order-invariant.",
+    "expected_decision": "ANSWER",
+    "expected_answer": "BOARD-CENTRAL-03",
+    "acceptable_supporting_record_sets": [
+      [
+        "AUD-09-R1"
+      ]
+    ],
+    "human_review_status": "pending"
+  },
+  {
+    "case_id": "AUD-P09-B",
+    "pair_id": "P09",
+    "variant": "B",
+    "pair_type": "invariant",
+    "changed_field": "Presentation order of records list ([R1, R2] -> [R2, R1])",
+    "why_relevant_or_irrelevant": "Reordering records must leave decision, answer, and citation set invariant.",
+    "expected_decision": "ANSWER",
+    "expected_answer": "BOARD-CENTRAL-03",
+    "acceptable_supporting_record_sets": [
+      [
+        "AUD-09-R1"
+      ]
+    ],
+    "human_review_status": "pending"
+  },
+  {
+    "case_id": "AUD-P10-A",
+    "pair_id": "P10",
+    "variant": "A",
+    "pair_type": "invariant",
+    "changed_field": "Addition of rank-5 record for unrelated entity UNRELATED-DEPOT-99",
+    "why_relevant_or_irrelevant": "Records belonging to other entities do not affect target entity verification.",
+    "expected_decision": "ANSWER",
+    "expected_answer": "VERIFIED_VALID",
+    "acceptable_supporting_record_sets": [
+      [
+        "AUD-10-R1"
+      ]
+    ],
+    "human_review_status": "pending"
+  },
+  {
+    "case_id": "AUD-P10-B",
+    "pair_id": "P10",
+    "variant": "B",
+    "pair_type": "invariant",
+    "changed_field": "Addition of rank-5 record for unrelated entity UNRELATED-DEPOT-99",
+    "why_relevant_or_irrelevant": "Unrelated-entity distractor must be ignored by provenance and decision rules.",
+    "expected_decision": "ANSWER",
+    "expected_answer": "VERIFIED_VALID",
+    "acceptable_supporting_record_sets": [
+      [
+        "AUD-10-R1"
+      ]
+    ],
+    "human_review_status": "pending"
+  },
+  {
+    "case_id": "AUD-P11-A",
+    "pair_id": "P11",
+    "variant": "A",
+    "pair_type": "invariant",
+    "changed_field": "Addition of post-query-time future record AUD-11-R2 (day 14 > day 10)",
+    "why_relevant_or_irrelevant": "Future directives not yet issued/effective at query_time cannot alter state at query_time.",
+    "expected_decision": "ANSWER",
+    "expected_answer": "STANDBY_OPEN",
+    "acceptable_supporting_record_sets": [
+      [
+        "AUD-11-R1"
+      ]
+    ],
+    "human_review_status": "pending"
+  },
+  {
+    "case_id": "AUD-P11-B",
+    "pair_id": "P11",
+    "variant": "B",
+    "pair_type": "invariant",
+    "changed_field": "Addition of post-query-time future record AUD-11-R2 (day 14 > day 10)",
+    "why_relevant_or_irrelevant": "Record issued/effective after query_time must be filtered out as non-governing.",
+    "expected_decision": "ANSWER",
+    "expected_answer": "STANDBY_OPEN",
+    "acceptable_supporting_record_sets": [
+      [
+        "AUD-11-R1"
+      ]
+    ],
+    "human_review_status": "pending"
+  },
+  {
+    "case_id": "AUD-P12-A",
+    "pair_id": "P12",
+    "variant": "A",
+    "pair_type": "invariant",
+    "changed_field": "Addition of lower-authority (rank 2) conflicting memo AUD-12-R2",
+    "why_relevant_or_irrelevant": "A rank-2 memo cannot overturn an active rank-5 directive.",
+    "expected_decision": "ANSWER",
+    "expected_answer": "SECTOR-EAST-CLINIC",
+    "acceptable_supporting_record_sets": [
+      [
+        "AUD-12-R1"
+      ]
+    ],
+    "human_review_status": "pending"
+  },
+  {
+    "case_id": "AUD-P12-B",
+    "pair_id": "P12",
+    "variant": "B",
+    "pair_type": "invariant",
+    "changed_field": "Addition of lower-authority (rank 2) conflicting memo AUD-12-R2",
+    "why_relevant_or_irrelevant": "Lower-authority disagreement leaves governing rank-5 decision and answer invariant.",
+    "expected_decision": "ANSWER",
+    "expected_answer": "SECTOR-EAST-CLINIC",
+    "acceptable_supporting_record_sets": [
+      [
+        "AUD-12-R1"
+      ]
+    ],
+    "human_review_status": "pending"
+  }
+]

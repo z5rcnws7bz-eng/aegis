@@ -1,0 +1,2 @@
+Notification: Please review the OpenAlex terms at https://help.openalex.org/ and verify the license of any retrieved paper metadata/content for any restrictions.
+Timestamp: 2026-12-08T17:36:30-05:00

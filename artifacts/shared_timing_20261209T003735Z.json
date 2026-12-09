@@ -1,0 +1,117 @@
+{
+  "independent_scenarios": 25,
+  "paired_scenario_ids": [
+    "SCN-DEV-CLEA-0001",
+    "SCN-DEV-CLEA-0002",
+    "SCN-DEV-CLEA-0003",
+    "SCN-DEV-CLEA-0004",
+    "SCN-DEV-CLEA-0005",
+    "SCN-DEV-COMP-0081",
+    "SCN-DEV-COMP-0082",
+    "SCN-DEV-COMP-0083",
+    "SCN-DEV-COMP-0084",
+    "SCN-DEV-COMP-0085",
+    "SCN-DEV-CONT-0041",
+    "SCN-DEV-CONT-0042",
+    "SCN-DEV-CONT-0043",
+    "SCN-DEV-CONT-0044",
+    "SCN-DEV-CONT-0045",
+    "SCN-DEV-INCO-0021",
+    "SCN-DEV-INCO-0022",
+    "SCN-DEV-INCO-0023",
+    "SCN-DEV-INCO-0024",
+    "SCN-DEV-INCO-0025",
+    "SCN-DEV-TIME-0061",
+    "SCN-DEV-TIME-0062",
+    "SCN-DEV-TIME-0063",
+    "SCN-DEV-TIME-0064",
+    "SCN-DEV-TIME-0065"
+  ],
+  "mac_cold_load_requested_for_both_runs": true,
+  "phone_worker_preloaded": true,
+  "runs": {
+    "mac_ollama": {
+      "run_id": "timing_mac_ollama_20261209T003735Z",
+      "end_to_end_seconds": 410.664,
+      "generation_phase_seconds": 408.154,
+      "completed_scenarios": 23,
+      "valid_generations": 48,
+      "parse_failures": 2,
+      "execution_failures": 0,
+      "generation_attempts": 50,
+      "workers": null,
+      "valid_scenarios_per_end_to_end_minute": 3.36
+    },
+    "shared": {
+      "run_id": "timing_shared_20261209T003735Z",
+      "end_to_end_seconds": 319.684,
+      "generation_phase_seconds": 316.179,
+      "completed_scenarios": 23,
+      "valid_generations": 48,
+      "parse_failures": 2,
+      "execution_failures": 0,
+      "generation_attempts": 50,
+      "workers": {
+        "xiaomi_llama_server": {
+          "backend_ids": [
+            "xiaomi_llama_server"
+          ],
+          "model_ids": [
+            "qwen3-1.7b-ollama"
+          ],
+          "total_scenarios": 6,
+          "completed_scenarios": 6,
+          "total_generations": 12,
+          "valid_generations": 12,
+          "output_validity_rate": 1.0,
+          "parse_failure_count": 0,
+          "parse_failure_rate": 0.0,
+          "execution_failure_count": 0,
+          "execution_failure_rate": 0.0,
+          "total_wall_seconds": 142.696,
+          "completed_scenarios_per_minute": 2.523,
+          "attempted_scenarios_per_minute": 2.523,
+          "first_call_load_ms": 0.0,
+          "max_load_ms": 0.0,
+          "mean_load_ms": 0.0,
+          "mean_generation_ms": 8671.44,
+          "p95_generation_ms": 10956.35,
+          "max_input_tokens": 1310,
+          "mean_input_tokens": 1230.2,
+          "mean_output_tokens": 182.7
+        },
+        "mac_ollama": {
+          "backend_ids": [
+            "mac_ollama"
+          ],
+          "model_ids": [
+            "qwen3:4b-instruct-2507-q4_K_M"
+          ],
+          "total_scenarios": 19,
+          "completed_scenarios": 17,
+          "total_generations": 38,
+          "valid_generations": 36,
+          "output_validity_rate": 0.9473684210526315,
+          "parse_failure_count": 2,
+          "parse_failure_rate": 0.05263157894736842,
+          "execution_failure_count": 0,
+          "execution_failure_rate": 0.0,
+          "total_wall_seconds": 316.15,
+          "completed_scenarios_per_minute": 3.226,
+          "attempted_scenarios_per_minute": 3.606,
+          "first_call_load_ms": 810.68,
+          "max_load_ms": 810.68,
+          "mean_load_ms": 22.39,
+          "mean_generation_ms": 6876.99,
+          "p95_generation_ms": 11252.13,
+          "max_input_tokens": 1935,
+          "mean_input_tokens": 1452.4,
+          "mean_output_tokens": 277.9
+        }
+      },
+      "valid_scenarios_per_end_to_end_minute": 4.317
+    }
+  },
+  "shared_minus_mac_end_to_end_seconds": -90.98,
+  "interpretation": "Single paired operational timing comparison using development scenarios and fixture gates."
+}

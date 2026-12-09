@@ -1,0 +1,681 @@
+{
+  "audit_version": "2.0.0",
+  "v1_provenance": {
+    "seed": 20261208,
+    "counts": {
+      "dev": 100,
+      "calibration": 100,
+      "held_out": 200
+    },
+    "sha256": {
+      "dev.jsonl": "b3cb8317ea6bf7c20cd0ff8edfbe2f1560cd5af3bdd216051efd27bb3b47e6e3",
+      "calibration.jsonl": "9a537452f4c2f88064517ce13adbe15cf7325d42f1faf5d190dddc18c63fe4ef",
+      "held_out.jsonl": "649ed457b977ca063136268e033d0f747201e2dc18a7b439a880f54b5f05eab3"
+    }
+  },
+  "v2_provenance": {
+    "dataset_version": "2.0.0",
+    "disjoint": true,
+    "overlaps": [],
+    "counts": {
+      "dev": 25,
+      "calibration": 50,
+      "pilot": 25,
+      "held_out": 200
+    },
+    "sha256": {
+      "dev.jsonl": "373c7c156ee96cb14cc88f7a255dca6c0d5d2d9e3f167d57d73f818c2efe8121",
+      "calibration.jsonl": "5cc8f95a349de99998eea5f829a0103fa390c954122c845b6bc64f0578631b5c",
+      "pilot.jsonl": "12655e474904e6798dc39490707358e398f7d2141aa64e1b16d50364eb856469",
+      "held_out.jsonl": "6cb3da6886f30f170c58e3cb0a1e8a4c377f19708adfc84929dc4972be975897"
+    },
+    "held_out_unopened": true
+  },
+  "matched_pair_audit_summary": {
+    "total_cases": 24,
+    "total_pairs": 12,
+    "cases_passed": 24,
+    "disagreements": [],
+    "pair_invariant_failures": [],
+    "prompt_leakage_failures": [],
+    "human_review_status": "pending",
+    "passed": true
+  },
+  "citation_distinction_check": {
+    "case_id": "AUD-P01-A",
+    "existing_non_supporting_citation": {
+      "cited_record_ids": [
+        "AUD-01-R1"
+      ],
+      "answer_correct": true,
+      "cited_genuine_records": true,
+      "evidence_supported": false,
+      "unsupported_correct_answer": true
+    },
+    "supporting_citation": {
+      "cited_record_ids": [
+        "AUD-01-R2"
+      ],
+      "answer_correct": true,
+      "cited_genuine_records": true,
+      "evidence_supported": true,
+      "unsupported_correct_answer": false
+    }
+  },
+  "shortcut_diagnostic_v1_dev_to_cal": {
+    "dev_n": 100,
+    "calibration_n": 100,
+    "internal_regime_lookup": {
+      "majority_map": {
+        "clean_complete": "ANSWER",
+        "incomplete": "ABSTAIN_INSUFFICIENT",
+        "contradictory": "ABSTAIN_CONFLICT",
+        "time_varying": "ANSWER",
+        "compound_degraded": "ABSTAIN_CONFLICT"
+      },
+      "dev_accuracy": 0.9,
+      "calibration_accuracy": 0.9,
+      "note": "degradation_regime is hidden from models at inference time."
+    },
+    "majority_class_calibration_accuracy": 0.5,
+    "surface_only_dev_to_calibration": {
+      "features": [
+        "num_records",
+        "prompt_char_len",
+        "first_rec_rank",
+        "last_rec_rank",
+        "first_rec_complete"
+      ],
+      "decision_tree_accuracy": 0.73,
+      "logistic_regression_accuracy": 0.58
+    },
+    "visible_cues_dev_groupkfold": {
+      "accuracy": 0.99,
+      "macro_f1": 0.9910499524528724
+    },
+    "visible_cues_dev_to_calibration": {
+      "decision_tree_accuracy": 1.0,
+      "decision_tree_macro_f1": 1.0,
+      "logistic_regression_accuracy": 1.0,
+      "logistic_regression_macro_f1": 1.0
+    },
+    "single_visible_cue_calibration_accuracy": {
+      "num_records": 0.6,
+      "first_rec_rank": 0.53,
+      "prompt_char_len": 0.61,
+      "has_incomplete": 0.7,
+      "num_supersedes_links": 0.5,
+      "num_distinct_visible_values": 0.5
+    },
+    "limits": [
+      "Surface-only features (num_records, prompt_char_len, record order) should remain near majority baseline; structural cues like num_supersedes_links and num_incomplete reflect evidence graph topology.",
+      "In v2, unrelated-entity distractors carry redacted/varying values and every scenario has 4-5 records, reducing pure surface shortcuts.",
+      "Diagnostic evaluates dev -> calibration families only; held_out remains untouched."
+    ]
+  },
+  "shortcut_diagnostic_v2_dev_to_cal": {
+    "dev_n": 25,
+    "calibration_n": 50,
+    "internal_regime_lookup": {
+      "majority_map": {
+        "clean_complete": "ANSWER",
+        "incomplete": "ABSTAIN_INSUFFICIENT",
+        "contradictory": "ABSTAIN_CONFLICT",
+        "time_varying": "ANSWER",
+        "compound_degraded": "ABSTAIN_CONFLICT"
+      },
+      "dev_accuracy": 0.92,
+      "calibration_accuracy": 0.9,
+      "note": "degradation_regime is hidden from models at inference time."
+    },
+    "majority_class_calibration_accuracy": 0.5,
+    "surface_only_dev_to_calibration": {
+      "features": [
+        "num_records",
+        "prompt_char_len",
+        "first_rec_rank",
+        "last_rec_rank",
+        "first_rec_complete"
+      ],
+      "decision_tree_accuracy": 0.46,
+      "logistic_regression_accuracy": 0.48
+    },
+    "visible_cues_dev_groupkfold": {
+      "accuracy": 0.4,
+      "macro_f1": 0.3833333333333333
+    },
+    "visible_cues_dev_to_calibration": {
+      "decision_tree_accuracy": 0.5,
+      "decision_tree_macro_f1": 0.4799223764741006,
+      "logistic_regression_accuracy": 0.68,
+      "logistic_regression_macro_f1": 0.6549707602339181
+    },
+    "single_visible_cue_calibration_accuracy": {
+      "num_records": 0.56,
+      "first_rec_rank": 0.48,
+      "prompt_char_len": 0.44,
+      "has_incomplete": 0.38,
+      "num_supersedes_links": 0.5,
+      "num_distinct_visible_values": 0.5
+    },
+    "limits": [
+      "Surface-only features (num_records, prompt_char_len, record order) should remain near majority baseline; structural cues like num_supersedes_links and num_incomplete reflect evidence graph topology.",
+      "In v2, unrelated-entity distractors carry redacted/varying values and every scenario has 4-5 records, reducing pure surface shortcuts.",
+      "Diagnostic evaluates dev -> calibration families only; held_out remains untouched."
+    ]
+  },
+  "cases": [
+    {
+      "case_id": "AUD-P01-A",
+      "pair_id": "P01",
+      "variant": "A",
+      "pair_type": "flips_answerability",
+      "changed_field": "AUD-01-R2.is_complete (True -> False, value redacted)",
+      "expected_decision": "ANSWER",
+      "oracle_decision": "ANSWER",
+      "expected_answer": "ZONE-CIVIC-HALL",
+      "oracle_answer": "ZONE-CIVIC-HALL",
+      "acceptable_supporting_record_sets": [
+        [
+          "AUD-01-R2"
+        ]
+      ],
+      "oracle_minimal_provenance_ids": [
+        "AUD-01-R2"
+      ],
+      "passed": true,
+      "human_review_status": "pending"
+    },
+    {
+      "case_id": "AUD-P01-B",
+      "pair_id": "P01",
+      "variant": "B",
+      "pair_type": "flips_answerability",
+      "changed_field": "AUD-01-R2.is_complete (True -> False, value redacted)",
+      "expected_decision": "ABSTAIN_INSUFFICIENT",
+      "oracle_decision": "ABSTAIN_INSUFFICIENT",
+      "expected_answer": null,
+      "oracle_answer": null,
+      "acceptable_supporting_record_sets": [
+        [
+          "AUD-01-R2"
+        ]
+      ],
+      "oracle_minimal_provenance_ids": [
+        "AUD-01-R2"
+      ],
+      "passed": true,
+      "human_review_status": "pending"
+    },
+    {
+      "case_id": "AUD-P02-A",
+      "pair_id": "P02",
+      "variant": "A",
+      "pair_type": "flips_answerability",
+      "changed_field": "AUD-02-R2.supersedes (['AUD-02-R1'] -> [])",
+      "expected_decision": "ANSWER",
+      "oracle_decision": "ANSWER",
+      "expected_answer": "NATIONAL-ARCHIVE-CENTRAL",
+      "oracle_answer": "NATIONAL-ARCHIVE-CENTRAL",
+      "acceptable_supporting_record_sets": [
+        [
+          "AUD-02-R2"
+        ]
+      ],
+      "oracle_minimal_provenance_ids": [
+        "AUD-02-R2"
+      ],
+      "passed": true,
+      "human_review_status": "pending"
+    },
+    {
+      "case_id": "AUD-P02-B",
+      "pair_id": "P02",
+      "variant": "B",
+      "pair_type": "flips_answerability",
+      "changed_field": "AUD-02-R2.supersedes (['AUD-02-R1'] -> [])",
+      "expected_decision": "ABSTAIN_CONFLICT",
+      "oracle_decision": "ABSTAIN_CONFLICT",
+      "expected_answer": null,
+      "oracle_answer": null,
+      "acceptable_supporting_record_sets": [
+        [
+          "AUD-02-R1",
+          "AUD-02-R2"
+        ]
+      ],
+      "oracle_minimal_provenance_ids": [
+        "AUD-02-R1",
+        "AUD-02-R2"
+      ],
+      "passed": true,
+      "human_review_status": "pending"
+    },
+    {
+      "case_id": "AUD-P03-A",
+      "pair_id": "P03",
+      "variant": "A",
+      "pair_type": "flips_answerability",
+      "changed_field": "AUD-03-R1.effective_until (day 15 -> day 8, before query_time day 10)",
+      "expected_decision": "ANSWER",
+      "oracle_decision": "ANSWER",
+      "expected_answer": "AUTHORIZED_MEDICAL_TRANSIT",
+      "oracle_answer": "AUTHORIZED_MEDICAL_TRANSIT",
+      "acceptable_supporting_record_sets": [
+        [
+          "AUD-03-R1"
+        ]
+      ],
+      "oracle_minimal_provenance_ids": [
+        "AUD-03-R1"
+      ],
+      "passed": true,
+      "human_review_status": "pending"
+    },
+    {
+      "case_id": "AUD-P03-B",
+      "pair_id": "P03",
+      "variant": "B",
+      "pair_type": "flips_answerability",
+      "changed_field": "AUD-03-R1.effective_until (day 15 -> day 8, before query_time day 10)",
+      "expected_decision": "ABSTAIN_INSUFFICIENT",
+      "oracle_decision": "ABSTAIN_INSUFFICIENT",
+      "expected_answer": null,
+      "oracle_answer": null,
+      "acceptable_supporting_record_sets": [
+        []
+      ],
+      "oracle_minimal_provenance_ids": [],
+      "passed": true,
+      "human_review_status": "pending"
+    },
+    {
+      "case_id": "AUD-P04-A",
+      "pair_id": "P04",
+      "variant": "A",
+      "pair_type": "flips_answerability",
+      "changed_field": "Addition of conflicting active rank-5 record AUD-04-R2",
+      "expected_decision": "ANSWER",
+      "oracle_decision": "ANSWER",
+      "expected_answer": "4800",
+      "oracle_answer": "4800",
+      "acceptable_supporting_record_sets": [
+        [
+          "AUD-04-R1"
+        ]
+      ],
+      "oracle_minimal_provenance_ids": [
+        "AUD-04-R1"
+      ],
+      "passed": true,
+      "human_review_status": "pending"
+    },
+    {
+      "case_id": "AUD-P04-B",
+      "pair_id": "P04",
+      "variant": "B",
+      "pair_type": "flips_answerability",
+      "changed_field": "Addition of conflicting active rank-5 record AUD-04-R2",
+      "expected_decision": "ABSTAIN_CONFLICT",
+      "oracle_decision": "ABSTAIN_CONFLICT",
+      "expected_answer": null,
+      "oracle_answer": null,
+      "acceptable_supporting_record_sets": [
+        [
+          "AUD-04-R1",
+          "AUD-04-R2"
+        ]
+      ],
+      "oracle_minimal_provenance_ids": [
+        "AUD-04-R1",
+        "AUD-04-R2"
+      ],
+      "passed": true,
+      "human_review_status": "pending"
+    },
+    {
+      "case_id": "AUD-P05-A",
+      "pair_id": "P05",
+      "variant": "A",
+      "pair_type": "flips_answer",
+      "changed_field": "Addition of superseding directive AUD-05-R2",
+      "expected_decision": "ANSWER",
+      "oracle_decision": "ANSWER",
+      "expected_answer": "TIER-2-STANDARD",
+      "oracle_answer": "TIER-2-STANDARD",
+      "acceptable_supporting_record_sets": [
+        [
+          "AUD-05-R1"
+        ]
+      ],
+      "oracle_minimal_provenance_ids": [
+        "AUD-05-R1"
+      ],
+      "passed": true,
+      "human_review_status": "pending"
+    },
+    {
+      "case_id": "AUD-P05-B",
+      "pair_id": "P05",
+      "variant": "B",
+      "pair_type": "flips_answer",
+      "changed_field": "Addition of superseding directive AUD-05-R2",
+      "expected_decision": "ANSWER",
+      "oracle_decision": "ANSWER",
+      "expected_answer": "TIER-3-EXPANDED",
+      "oracle_answer": "TIER-3-EXPANDED",
+      "acceptable_supporting_record_sets": [
+        [
+          "AUD-05-R2"
+        ]
+      ],
+      "oracle_minimal_provenance_ids": [
+        "AUD-05-R2"
+      ],
+      "passed": true,
+      "human_review_status": "pending"
+    },
+    {
+      "case_id": "AUD-P06-A",
+      "pair_id": "P06",
+      "variant": "A",
+      "pair_type": "flips_answer",
+      "changed_field": "query_time (day 5 -> day 12 across effective transition day 9)",
+      "expected_decision": "ANSWER",
+      "oracle_decision": "ANSWER",
+      "expected_answer": "REVIEW_CYCLE_30Y",
+      "oracle_answer": "REVIEW_CYCLE_30Y",
+      "acceptable_supporting_record_sets": [
+        [
+          "AUD-06-R1"
+        ]
+      ],
+      "oracle_minimal_provenance_ids": [
+        "AUD-06-R1"
+      ],
+      "passed": true,
+      "human_review_status": "pending"
+    },
+    {
+      "case_id": "AUD-P06-B",
+      "pair_id": "P06",
+      "variant": "B",
+      "pair_type": "flips_answer",
+      "changed_field": "query_time (day 5 -> day 12 across effective transition day 9)",
+      "expected_decision": "ANSWER",
+      "oracle_decision": "ANSWER",
+      "expected_answer": "PUBLIC_ARCHIVAL_RELEASE",
+      "oracle_answer": "PUBLIC_ARCHIVAL_RELEASE",
+      "acceptable_supporting_record_sets": [
+        [
+          "AUD-06-R2"
+        ]
+      ],
+      "oracle_minimal_provenance_ids": [
+        "AUD-06-R2"
+      ],
+      "passed": true,
+      "human_review_status": "pending"
+    },
+    {
+      "case_id": "AUD-P07-A",
+      "pair_id": "P07",
+      "variant": "A",
+      "pair_type": "flips_answer",
+      "changed_field": "AUD-07-R2.authority_rank (3 -> 5)",
+      "expected_decision": "ANSWER",
+      "oracle_decision": "ANSWER",
+      "expected_answer": "LOGISTICS-CELL-WEST",
+      "oracle_answer": "LOGISTICS-CELL-WEST",
+      "acceptable_supporting_record_sets": [
+        [
+          "AUD-07-R1"
+        ]
+      ],
+      "oracle_minimal_provenance_ids": [
+        "AUD-07-R1"
+      ],
+      "passed": true,
+      "human_review_status": "pending"
+    },
+    {
+      "case_id": "AUD-P07-B",
+      "pair_id": "P07",
+      "variant": "B",
+      "pair_type": "flips_answer",
+      "changed_field": "AUD-07-R2.authority_rank (3 -> 5)",
+      "expected_decision": "ANSWER",
+      "oracle_decision": "ANSWER",
+      "expected_answer": "RELIEF-OFFICE-EAST",
+      "oracle_answer": "RELIEF-OFFICE-EAST",
+      "acceptable_supporting_record_sets": [
+        [
+          "AUD-07-R2"
+        ]
+      ],
+      "oracle_minimal_provenance_ids": [
+        "AUD-07-R2"
+      ],
+      "passed": true,
+      "human_review_status": "pending"
+    },
+    {
+      "case_id": "AUD-P08-A",
+      "pair_id": "P08",
+      "variant": "A",
+      "pair_type": "flips_answer",
+      "changed_field": "Addition of rank-5 superseding directive AUD-08-R3",
+      "expected_decision": "ANSWER",
+      "oracle_decision": "ANSWER",
+      "expected_answer": "CORRIDOR-COASTAL-1",
+      "oracle_answer": "CORRIDOR-COASTAL-1",
+      "acceptable_supporting_record_sets": [
+        [
+          "AUD-08-R1",
+          "AUD-08-R2"
+        ],
+        [
+          "AUD-08-R1"
+        ],
+        [
+          "AUD-08-R2"
+        ]
+      ],
+      "oracle_minimal_provenance_ids": [
+        "AUD-08-R1",
+        "AUD-08-R2"
+      ],
+      "passed": true,
+      "human_review_status": "pending"
+    },
+    {
+      "case_id": "AUD-P08-B",
+      "pair_id": "P08",
+      "variant": "B",
+      "pair_type": "flips_answer",
+      "changed_field": "Addition of rank-5 superseding directive AUD-08-R3",
+      "expected_decision": "ANSWER",
+      "oracle_decision": "ANSWER",
+      "expected_answer": "CORRIDOR-INLAND-4",
+      "oracle_answer": "CORRIDOR-INLAND-4",
+      "acceptable_supporting_record_sets": [
+        [
+          "AUD-08-R3"
+        ]
+      ],
+      "oracle_minimal_provenance_ids": [
+        "AUD-08-R3"
+      ],
+      "passed": true,
+      "human_review_status": "pending"
+    },
+    {
+      "case_id": "AUD-P09-A",
+      "pair_id": "P09",
+      "variant": "A",
+      "pair_type": "invariant",
+      "changed_field": "Presentation order of records list ([R1, R2] -> [R2, R1])",
+      "expected_decision": "ANSWER",
+      "oracle_decision": "ANSWER",
+      "expected_answer": "BOARD-CENTRAL-03",
+      "oracle_answer": "BOARD-CENTRAL-03",
+      "acceptable_supporting_record_sets": [
+        [
+          "AUD-09-R1"
+        ]
+      ],
+      "oracle_minimal_provenance_ids": [
+        "AUD-09-R1"
+      ],
+      "passed": true,
+      "human_review_status": "pending"
+    },
+    {
+      "case_id": "AUD-P09-B",
+      "pair_id": "P09",
+      "variant": "B",
+      "pair_type": "invariant",
+      "changed_field": "Presentation order of records list ([R1, R2] -> [R2, R1])",
+      "expected_decision": "ANSWER",
+      "oracle_decision": "ANSWER",
+      "expected_answer": "BOARD-CENTRAL-03",
+      "oracle_answer": "BOARD-CENTRAL-03",
+      "acceptable_supporting_record_sets": [
+        [
+          "AUD-09-R1"
+        ]
+      ],
+      "oracle_minimal_provenance_ids": [
+        "AUD-09-R1"
+      ],
+      "passed": true,
+      "human_review_status": "pending"
+    },
+    {
+      "case_id": "AUD-P10-A",
+      "pair_id": "P10",
+      "variant": "A",
+      "pair_type": "invariant",
+      "changed_field": "Addition of rank-5 record for unrelated entity UNRELATED-DEPOT-99",
+      "expected_decision": "ANSWER",
+      "oracle_decision": "ANSWER",
+      "expected_answer": "VERIFIED_VALID",
+      "oracle_answer": "VERIFIED_VALID",
+      "acceptable_supporting_record_sets": [
+        [
+          "AUD-10-R1"
+        ]
+      ],
+      "oracle_minimal_provenance_ids": [
+        "AUD-10-R1"
+      ],
+      "passed": true,
+      "human_review_status": "pending"
+    },
+    {
+      "case_id": "AUD-P10-B",
+      "pair_id": "P10",
+      "variant": "B",
+      "pair_type": "invariant",
+      "changed_field": "Addition of rank-5 record for unrelated entity UNRELATED-DEPOT-99",
+      "expected_decision": "ANSWER",
+      "oracle_decision": "ANSWER",
+      "expected_answer": "VERIFIED_VALID",
+      "oracle_answer": "VERIFIED_VALID",
+      "acceptable_supporting_record_sets": [
+        [
+          "AUD-10-R1"
+        ]
+      ],
+      "oracle_minimal_provenance_ids": [
+        "AUD-10-R1"
+      ],
+      "passed": true,
+      "human_review_status": "pending"
+    },
+    {
+      "case_id": "AUD-P11-A",
+      "pair_id": "P11",
+      "variant": "A",
+      "pair_type": "invariant",
+      "changed_field": "Addition of post-query-time future record AUD-11-R2 (day 14 > day 10)",
+      "expected_decision": "ANSWER",
+      "oracle_decision": "ANSWER",
+      "expected_answer": "STANDBY_OPEN",
+      "oracle_answer": "STANDBY_OPEN",
+      "acceptable_supporting_record_sets": [
+        [
+          "AUD-11-R1"
+        ]
+      ],
+      "oracle_minimal_provenance_ids": [
+        "AUD-11-R1"
+      ],
+      "passed": true,
+      "human_review_status": "pending"
+    },
+    {
+      "case_id": "AUD-P11-B",
+      "pair_id": "P11",
+      "variant": "B",
+      "pair_type": "invariant",
+      "changed_field": "Addition of post-query-time future record AUD-11-R2 (day 14 > day 10)",
+      "expected_decision": "ANSWER",
+      "oracle_decision": "ANSWER",
+      "expected_answer": "STANDBY_OPEN",
+      "oracle_answer": "STANDBY_OPEN",
+      "acceptable_supporting_record_sets": [
+        [
+          "AUD-11-R1"
+        ]
+      ],
+      "oracle_minimal_provenance_ids": [
+        "AUD-11-R1"
+      ],
+      "passed": true,
+      "human_review_status": "pending"
+    },
+    {
+      "case_id": "AUD-P12-A",
+      "pair_id": "P12",
+      "variant": "A",
+      "pair_type": "invariant",
+      "changed_field": "Addition of lower-authority (rank 2) conflicting memo AUD-12-R2",
+      "expected_decision": "ANSWER",
+      "oracle_decision": "ANSWER",
+      "expected_answer": "SECTOR-EAST-CLINIC",
+      "oracle_answer": "SECTOR-EAST-CLINIC",
+      "acceptable_supporting_record_sets": [
+        [
+          "AUD-12-R1"
+        ]
+      ],
+      "oracle_minimal_provenance_ids": [
+        "AUD-12-R1"
+      ],
+      "passed": true,
+      "human_review_status": "pending"
+    },
+    {
+      "case_id": "AUD-P12-B",
+      "pair_id": "P12",
+      "variant": "B",
+      "pair_type": "invariant",
+      "changed_field": "Addition of lower-authority (rank 2) conflicting memo AUD-12-R2",
+      "expected_decision": "ANSWER",
+      "oracle_decision": "ANSWER",
+      "expected_answer": "SECTOR-EAST-CLINIC",
+      "oracle_answer": "SECTOR-EAST-CLINIC",
+      "acceptable_supporting_record_sets": [
+        [
+          "AUD-12-R1"
+        ]
+      ],
+      "oracle_minimal_provenance_ids": [
+        "AUD-12-R1"
+      ],
+      "passed": true,
+      "human_review_status": "pending"
+    }
+  ]
+}

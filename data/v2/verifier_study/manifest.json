@@ -1,0 +1,12 @@
+{
+  "dataset_version": "2.0.0",
+  "seed": 20261210,
+  "counts": {
+    "fit": 35,
+    "val": 35
+  },
+  "sha256": {
+    "fit.jsonl": "3cffdb19d06bce317c58ee6aa8b970138de09e8cc3fce54683e85216fa311c51",
+    "val.jsonl": "3dbbd43854d34d56da79d31ecd7a6fea004fdb0269f25f2b0af785fc46234595"
+  }
+}

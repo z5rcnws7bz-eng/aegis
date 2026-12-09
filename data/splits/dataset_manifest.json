@@ -1,0 +1,13 @@
+{
+  "seed": 20261208,
+  "counts": {
+    "dev": 100,
+    "calibration": 100,
+    "held_out": 200
+  },
+  "sha256": {
+    "dev.jsonl": "b3cb8317ea6bf7c20cd0ff8edfbe2f1560cd5af3bdd216051efd27bb3b47e6e3",
+    "calibration.jsonl": "9a537452f4c2f88064517ce13adbe15cf7325d42f1faf5d190dddc18c63fe4ef",
+    "held_out.jsonl": "649ed457b977ca063136268e033d0f747201e2dc18a7b439a880f54b5f05eab3"
+  }
+}
