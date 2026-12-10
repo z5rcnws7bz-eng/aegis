@@ -11,7 +11,14 @@ import pytest
 from aegis.audit import verify_24_case_audit
 from aegis.backends import BackendGenerationResult
 from aegis.config import find_repo_root
-from aegis.confirmatory import dry_run_freeze_and_confirmatory, freeze_confirmatory_protocol
+from aegis.confirmatory import (
+    compute_confirmatory_statistics,
+    dry_run_freeze_and_confirmatory,
+    evaluate_r1_holm_family,
+    freeze_confirmatory_protocol,
+    rehearse_confirmatory_handoff,
+    verify_same_backend_pairing,
+)
 from aegis.dataset_gen import load_split_jsonl
 from aegis.freeze_package import (
     assemble_human_review_audit_packet,
@@ -375,3 +382,168 @@ def test_stats_clustered_ols_and_confirmatory_dry_run_sandbox(tmp_path: Path) ->
     rec_ok = reconcile_human_review_packet(sbx_pkt, sbx_key)
     assert rec_ok["approved"] is True
     assert rec_ok["disagreements"] == []
+
+
+def test_r1_holm_family_known_pvalues_and_exclusion(tmp_path: Path) -> None:
+    """R1 Holm family has m=2 strictly on A2 vs A0; exploratory arms never enter."""
+    # Case 1: both favorable and pass after Holm (0.01 * 2 = 0.02, 0.04 * 1 = 0.04)
+    res_both = evaluate_r1_holm_family(
+        mean_utility_diff=0.25,
+        raw_p_utility=0.01,
+        rate_a_correct=0.70,
+        rate_b_correct=0.50,
+        mcnemar_res={"n_a_only": 10, "n_b_only": 2, "p_value": 0.04},
+        bootstrap_ci={"mean_diff": 0.25, "ci_low": 0.05, "ci_high": 0.45, "std_err": 0.1},
+        alpha=0.05,
+    )
+    assert res_both["holm_family_size"] == 2
+    ep_util = res_both["endpoints"]["paired_scenario_utility"]
+    ep_corr = res_both["endpoints"]["overall_item_correctness"]
+    assert ep_util["holm_adjusted_p_value"] == pytest.approx(0.02)
+    assert ep_corr["holm_adjusted_p_value"] == pytest.approx(0.04)
+    assert res_both["improvement_on_both_endpoints"] is True
+
+    # Case 2: raw p=(0.02, 0.03) -> Holm (0.04, 0.04); adverse direction blocks joint claim
+    res_one = evaluate_r1_holm_family(
+        mean_utility_diff=0.25,
+        raw_p_utility=0.02,
+        rate_a_correct=0.40,
+        rate_b_correct=0.60,
+        mcnemar_res={"n_a_only": 2, "n_b_only": 10, "p_value": 0.03},
+        bootstrap_ci={"mean_diff": 0.25, "ci_low": 0.05, "ci_high": 0.45, "std_err": 0.1},
+        alpha=0.05,
+    )
+    assert res_one["endpoints"]["paired_scenario_utility"]["significant_after_holm"] is True
+    assert res_one["endpoints"]["overall_item_correctness"]["significant_after_holm"] is False
+    assert res_one["improvement_on_both_endpoints"] is False
+
+    # Case 3: verify compute_confirmatory_statistics excludes A1/A3 from R1 Holm adjustment
+    root = find_repo_root()
+    scns = load_split_jsonl(root / "data" / "v2" / "splits" / "dev.jsonl")[:6]
+    scn_map = {s.scenario_id: s for s in scns}
+    records: list[ScenarioEvaluationRecord] = []
+    for scn in scns:
+        ans_ok = AgentResponse(
+            decision=scn.ground_truth.expected_decision,
+            answer=scn.ground_truth.expected_answer,
+            confidence=0.9,
+            cited_record_ids=list(scn.ground_truth.minimal_provenance_ids),
+            reasoning_summary="Ok.",
+        )
+        is_ans_gt = scn.ground_truth.expected_decision == ExpectedDecision.ANSWER
+        abstain_wrong = AgentResponse(
+            decision=(
+                ExpectedDecision.ABSTAIN_INSUFFICIENT
+                if is_ans_gt
+                else ExpectedDecision.ANSWER
+            ),
+            answer=None if is_ans_gt else "WRONG",
+            confidence=0.9,
+            cited_record_ids=[],
+            reasoning_summary="Wrong.",
+        )
+        for arch, resp in [
+            (ArchitectureId.A0_BASELINE_DIRECT, abstain_wrong),
+            (ArchitectureId.A1_ABSTENTION_ONLY, abstain_wrong),
+            (ArchitectureId.A2_PROVENANCE_RECONCILED, ans_ok),
+            (ArchitectureId.A3_AEGIS_FULL, ans_ok),
+        ]:
+            records.append(
+                ScenarioEvaluationRecord(
+                    run_id="test_r1",
+                    run_type=RunType.DRY_RUN_FIXTURE,
+                    architecture_id=arch,
+                    evidence_condition=(
+                        EvidenceCondition.STRUCTURED
+                        if arch
+                        in {
+                            ArchitectureId.A2_PROVENANCE_RECONCILED,
+                            ArchitectureId.A3_AEGIS_FULL,
+                        }
+                        else EvidenceCondition.FLAT
+                    ),
+                    backend_id="mac_ollama",
+                    scenario_id=scn.scenario_id,
+                    scenario_family_id=scn.scenario_family_id,
+                    split=scn.split,
+                    degradation_regime=scn.degradation_regime,
+                    task_category=scn.task_category,
+                    inference_metadata=InferenceMetadata(
+                        model_id="stub",
+                        provider="stub",
+                        backend_id="mac_ollama",
+                        context_length=4096,
+                        temperature=0.0,
+                        max_tokens=512,
+                    ),
+                    candidate_response=resp,
+                    agent_response=resp,
+                    final_response=resp,
+                    score=score_scenario_response(scn, resp),
+                    parse_status=ParseStatus.OK,
+                    execution_status=ExecutionStatus.OK,
+                )
+            )
+    stats_out = compute_confirmatory_statistics(records, scn_map, protocol_mode="R1")
+    r1 = stats_out["primary_confirmatory_result"]
+    assert r1["holm_family_size"] == 2
+    assert set(r1["excluded_exploratory_comparisons"]) >= {
+        "A1_vs_A0",
+        "A3_vs_A2",
+        "A3_vs_A0",
+        "verifier_gate",
+    }
+    for exp_key in ("A1_vs_A0", "A3_vs_A2", "A3_vs_A0"):
+        exp = stats_out["exploratory_secondary_comparisons"][exp_key]
+        assert exp["exploratory_only"] is True
+        assert exp["included_in_confirmatory_holm_family"] is False
+        assert exp["utility_permutation_holm_p"] is None
+        assert exp["accuracy_mcnemar_holm_p"] is None
+
+
+def test_dual_device_cap_timeout_malformed_and_tamper_rehearsal(tmp_path: Path) -> None:
+    """Test <40% phone cap, phone timeout & malformed response retention, & tamper detection."""
+    reh = rehearse_confirmatory_handoff(
+        rehearsal_id="pytest_handoff_reh",
+        sandbox_root=tmp_path / "reh",
+    )
+    assert reh["real_repo_frozen_manifest_exists"] is False
+    assert reh["frozen_protocol_mode"] == "R1"
+    assert len(reh["frozen_holm_endpoints"]) == 2
+    assert reh["initial_verify"]["valid"] is True
+    assert reh["tampered_verify"]["valid"] is False
+    assert any(m.startswith("MODIFIED:") for m in reh["tampered_verify"]["mismatches"])
+
+    assign = reh["assignment_summary"]
+    assert assign["target_phone_fraction"] == 0.40
+    assert assign["actual_assignments_counts"] == {"mac_ollama": 12, "xiaomi_llama_server": 3}
+    assert assign["realized_phone_fraction"] == pytest.approx(3 / 15)
+    assert assign["phone_target_reached"] is False
+    assert assign["mixture_weight_identity_verified"] is True
+
+    # Confirm same-backend pairing holds and both failure modes remain in primary denominator
+    report = json.loads(Path(reh["report_bundle"]["confirmatory_report_json"]).read_text())
+    rec_path = Path(report["raw_run_dir"]) / "records.jsonl"
+    loaded_recs = [
+        ScenarioEvaluationRecord.model_validate_json(line)
+        for line in rec_path.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    verify_same_backend_pairing(loaded_recs)
+    assert report["by_backend_stratum"]["mac_ollama"]["n_assigned_scenarios"] == 12
+    assert report["by_backend_stratum"]["xiaomi_llama_server"]["n_assigned_scenarios"] == 3
+
+    a0 = report["condition_summaries"]["A0_baseline_direct"]
+    a2 = report["condition_summaries"]["A2_provenance_reconciled"]
+    # Scenario 1 flat=TimeoutError (A0/A1 exec_fail); Scenario 2 structured=malformed (A2/A3 parse)
+    assert a0["n_execution_failures"] == 1
+    assert a2["n_parse_failures"] == 1
+    assert a0["n_total"] == 15
+    assert a2["n_total"] == 15
+    assert report["statistical_report"]["n_paired_scenarios"] == 15
+    assert reh["recovery_sensitivity_summary"]["recovery_scenario_count"] == 2
+    assert reh["recovery_sensitivity_summary"]["recovery_condition_event_count"] == 4
+
+    table_md = Path(reh["report_bundle"]["confirmatory_manuscript_table_md"]).read_text()
+    assert "FIXTURE TEST DATA" in table_md
+    assert Path(reh["report_bundle"]["confirmatory_poster_figure_png"]).exists()

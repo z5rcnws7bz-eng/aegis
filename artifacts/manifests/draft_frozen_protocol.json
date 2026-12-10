@@ -1,7 +1,7 @@
 {
   "manifest_status": "DRAFT_PENDING_HUMAN_SIGNOFF",
   "confirmatory_frozen_manifest_exists": false,
-  "created_at_utc": "2026-12-09T03:13:14.893338+00:00",
+  "created_at_utc": "2026-12-10T03:58:24.990099+00:00",
   "project": {
     "name": "AEGIS",
     "full_name": "Adaptive Evidence-Grounded Intelligence Systems",
@@ -13,7 +13,7 @@
     "domain_scope": "synthetic_unclassified_noncombat_information_assurance"
   },
   "dataset_version": "2.0.0",
-  "git_commit": "uncommitted-workspace",
+  "git_commit": "c0b9e813947db71143156562c5de55fc4de3bc58",
   "dataset_sha256": {
     "data/audit/audit_24_cases.json": "1d3fa452acd7d7a0761cf8b72f65f1fb6ff1051600e653734cb85bf63fe0b553",
     "data/audit/audit_24_expectations.json": "7efb7aa13c865bee6b3923345749414f87ce31eab635617d605c3e690e123c43",
@@ -33,16 +33,16 @@
   "code_and_doc_sha256": {
     "configs/cost_model.yaml": "430c437565b4c5805fe6ce28f11081eac29a63b9da574dfe74502b21cd385c92",
     "configs/study_config.yaml": "07139158d40d4e0b49919d5b40978409fe743cb45fabbe86dce68b6c5692d94a",
-    "docs/ai_assistance_log.md": "49bdcb21b7015138b4ff9ddeaf697bcfe6b837cf22746bba9fe0c6fd1b73363d",
+    "docs/ai_assistance_log.md": "2d64b8f386366c05e66d211456ca39b6900a15966a6961e8957e62ae412e8572",
     "docs/dataset_schema.md": "f0ee1d43e63d8ccc47d266c67437d16d2df7a58cc674f9a7e1b6fc6db5a619b1",
     "docs/evaluation_architecture.md": "41871b9e6e9b762c73ffddf5d34fa6598796e3449610e26911cff2b769c06d8c",
-    "docs/freeze_readiness_report.md": "b8b85ab42af472e84285b4cbd73d301bc511d664d14b6feab2a7035aa135a6b1",
+    "docs/freeze_readiness_report.md": "46496a62fbab8a6b1764a94c1685d70a9886deef7a1ea5469b6e7f27a975c725",
     "docs/human_review_packet_24_cases.md": "6e8e9a1e9ecc51d2602a1f3d073ad78e0535dfb59989464bd067dbc5bb85b602",
     "docs/literature_gap_matrix.md": "93352f99934ade4da21f6632f5f6ef8a18d76d354e63e2027be823ad3fc02e18",
     "docs/literature_review.md": "c36262c9c7af786de9f805974b22a55c42f294a27808bcbdb32ec4cefb921a2c",
-    "docs/manuscript_draft.md": "537140982626097cc7062e7b59cdb61155a8a52d303a2a31832a24c652c3a21f",
+    "docs/manuscript_draft.md": "88fc63cebaddf350b8fd9ef8ab2c82116dae6f95ef485668ce3b813e9639a9db",
     "docs/research_protocol.md": "3560322d54b6aba30ca66a227a8a02a34720185f8a99736da102d2f05b8aad67",
-    "docs/symposium_poster.md": "fa0943069a495d6b42b08a6f15d2a8e7180e35e5f9ec8e0aa78df87dc2d818d8",
+    "docs/symposium_poster.md": "181410d739182fed3d37b12873500dd9da6b54f38c7826d54fc5163bae32d4db",
     "docs/v2_audit_report.md": "4e6e251111e54a72ce76e5e2ee1cbddd10f758535d5cac2f9b2a0b37a556c24b",
     "docs/v2_pilot_report.md": "4a7549e1db78696999b2a881ad61581934ca6cf6d9ab7ac2270a048512aa90e1",
     "docs/verifier_validation_report.md": "c6362b91483d04669bf66cd2c2ea70e731d139e0ec217a7927b81d1bfe4e745a",
@@ -50,24 +50,24 @@
     "src/aegis/audit.py": "b07cfbece935cee1c75e8b43a9ae36690a2ec41b850c855b9a5cc893ca2b1fa8",
     "src/aegis/backends.py": "f7ca255ff8c9ff7ce6885cd0ece217a1505968f9627990062a321a0d25762f19",
     "src/aegis/baselines.py": "0fccb3326eb4283fa8fb8757d5bbdb24eff8cebb954f4a952ec4a6f5f579e9ec",
-    "src/aegis/calibrated_pilot.py": "1a2c06505946d73c049d538ed9fb1ac6544b04e6e18aed8fc1afaf34557cc845",
+    "src/aegis/calibrated_pilot.py": "97bc0845750443103f4090a3310faf14cef31211a929ef21b6e8dbbbb2895901",
     "src/aegis/calibration.py": "1ce3edfa40f94cf20389e52adbb060de7e64f37d34e2ea6bfa7a1be13e485812",
-    "src/aegis/cli.py": "54b4d9ad349cb0f4edb3a4e2bb5e0711f6a04fd72603e08e24e710f2f0a2c5ad",
+    "src/aegis/cli.py": "6e697f4929a0b1dbc1ac01e2a75d9de9d1fddfc65522ca4f3db33c9b3c286ada",
     "src/aegis/config.py": "b3216226c482adaaf06462aa5f73cd8d1b44f42f00645b89ba0ae0ceda4ca4bc",
-    "src/aegis/confirmatory.py": "22d78afc716cf6d4e66701a0cee56b729efebc70b5bb2a85bbdb12163aa3ceef",
+    "src/aegis/confirmatory.py": "c228aed8c63dee61d18639ff53458353c023d8e78d438497233f295ab826b56d",
     "src/aegis/cost.py": "fb13e4268438e0ae265e9c4fb52db4772cc891deeb93688d35457f8e6c83e9ba",
     "src/aegis/dataset_gen.py": "2b06ed5e90bdda0c9cb10c7993ee886ac3596dda7e6f062b07f693ce8f8f942d",
     "src/aegis/dataset_v2.py": "1b9d3a705febd2ae4031840231cc9d7fff828ee61d355849154b9a634f0e96c5",
     "src/aegis/experiment.py": "b6deac728870d44dff19141ab2699c5d4330aa2e0bd1bb21fed142118cc46bfb",
-    "src/aegis/freeze.py": "bec6021a63a9731830ee4fd4f9d49b59ea9fa21117ed45efa0aaf547c7068d07",
-    "src/aegis/freeze_package.py": "f3cd7025905ccc2189813231028f7f1ce4f080069be96a0a5f2d9045c7871cb9",
+    "src/aegis/freeze.py": "654f4f0d50a4975e049e746889b7b1751a580d5ea88b3cb26763ac1eef9b9943",
+    "src/aegis/freeze_package.py": "808afd524b25a8ae837fa7e6ffc69d5c6cf4e55b874a5fedf9cde01b05467e65",
     "src/aegis/inspect_eval.py": "37c88e714c9dab955f32efe9fd6ba4373c122368cebc2fcb149388a8e78ed4f9",
     "src/aegis/metrics.py": "ca9ad9da33516ec6e3cb42ac5b6078dc82f32a15f99f2a56edf2d12266bef303",
     "src/aegis/oracle.py": "d3e3959bea470451e8a80063e2df5af1fd2f97bb0ab9b7efd2d3d50f9d053b49",
-    "src/aegis/plotting.py": "41d57c65f064b52bd58d6360b14cca925420e048ead001ee8aeb87c1f1567ad2",
+    "src/aegis/plotting.py": "b0b5e4617ffe4c5a877668c07bb808448d0d94a2ca3667193bf7ddfdb3c560ba",
     "src/aegis/provenance.py": "dc41fdb7c093b64190370ee04a1c1a46a927bada1cb57c28772bc1a5954bf142",
-    "src/aegis/schemas.py": "dd9702882001432469887f396970dad67a0b8ded8e4a6fde3d0d0f53e7e34dad",
-    "src/aegis/stats.py": "393afb6697c0cd12d15a5a627e57a9befe116639f1221368114ad53b84e663b5",
+    "src/aegis/schemas.py": "0812adcdbf65a8f9f7a074c8efd2ff41f0b259c338f377784782113889978216",
+    "src/aegis/stats.py": "2097c1d178b26722f3869634fc89968ee9a1419b2f6583faae5c4015a89fe96a",
     "src/aegis/verifier.py": "18889a5979177a1356644d38c827619bb547160c8876f5511c5a49e50ac69df9",
     "src/aegis/verifier_study.py": "42f81d3b1ed705e160dd0e18eddb81be8c82d5dd67ec4410fd2243965f1f7db2"
   },
@@ -681,8 +681,24 @@
       },
       "holm_bonferroni_adjust": {
         "alpha_fwer": 0.05,
-        "proposed_fwer_family": "Option R1 (Recommended): m=2 co-endpoints on primary A2 vs A0 [utility_permutation, mcnemar_accuracy]; Option R2 (if A1/A3 promoted): m=4 paired contrasts [A2 vs A0, A1 vs A0, A3 vs A2, A3 vs A0].",
-        "fwer_lock_status": "PROPOSED_PENDING_APPROVAL"
+        "active_default_mode": "R1",
+        "r1_holm_family": [
+          "A2_vs_A0:paired_scenario_utility (5,000-draw MC sign-flip permutation)",
+          "A2_vs_A0:overall_item_correctness (exact two-sided McNemar binomial)"
+        ],
+        "excluded_from_r1_holm_family": [
+          "A1_vs_A0",
+          "A3_vs_A2",
+          "A3_vs_A0",
+          "verifier_gate"
+        ],
+        "r2_optional_family": [
+          "A2_vs_A0",
+          "A1_vs_A0",
+          "A3_vs_A2",
+          "A3_vs_A0"
+        ],
+        "fwer_lock_status": "PROPOSED_R1_READY_FOR_SIGN_OFF"
       },
       "two_way_factorial_effects": {
         "method": "OLS contrast coding with scenario_id clustered SEs (cov_type='cluster')"
@@ -701,7 +717,7 @@
   ],
   "unresolved_items_preventing_freeze": [
     "1. Independent human review sign-off is still 'pending' on blinded packet artifacts/audits/human_review_packet_24_cases.json (must be 'approved').",
-    "2. Repository git_commit is 'uncommitted-workspace'; commit all frozen code, configs, datasets, and docs before creating frozen_protocol.json.",
+    "2. Repository git_commit is 'c0b9e813947db71143156562c5de55fc4de3bc58'; commit all frozen code, configs, datasets, and docs before creating frozen_protocol.json.",
     "3. Confirmatory backend scope must be locked: single-backend Mac 4B (qwen3:4b-instruct-2507-q4_K_M, 4096 ctx) vs stratified concurrent Mac 4B + Xiaomi 1.7B (qwen3-1.7b-ollama, 2048 ctx; ADB/llama-server stability issues in CAL/FIT/VAL).",
     "4. A1/A3 gate disposition must be signed off: exploratory calibration thresholds collapsed to 1.000001 on 3/4 strata (constant verbalized confidence) and verifier gating remained exploratory/inconclusive; confirm retaining A2 vs A0 as primary confirmatory hypothesis with A1/A3 reported under the frozen gate.",
     "5. Confirm the exact FWER hypothesis family (m tests) for holm_bonferroni_adjust in confirmatory held_out analysis and sign off whether Track 2 policy validation runs sequentially after Track 1."

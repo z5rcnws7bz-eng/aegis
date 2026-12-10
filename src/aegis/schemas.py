@@ -303,6 +303,19 @@ class FrozenProtocolManifest(BaseModel):
     """Cryptographic preregistration lock created prior to held-out confirmatory runs."""
 
     protocol_version: str
+    protocol_mode: str = "R1"
+    primary_comparison: str = "A2_provenance_reconciled vs A0_baseline_direct"
+    exploratory_arms: list[str] = Field(
+        default_factory=lambda: ["A1_abstention_only", "A3_aegis_full", "verifier_gate"]
+    )
+    holm_family_endpoints: list[str] = Field(
+        default_factory=lambda: [
+            "A2_vs_A0:paired_scenario_utility",
+            "A2_vs_A0:overall_item_correctness",
+        ]
+    )
+    alpha_fwer: float = 0.05
+    backend_scope: dict[str, Any] = Field(default_factory=dict)
     frozen_at_utc: datetime = Field(default_factory=lambda: datetime.now(UTC))
     git_commit: str
     file_sha256: dict[str, str]

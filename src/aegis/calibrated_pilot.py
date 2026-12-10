@@ -143,6 +143,7 @@ def run_preassigned_concurrent_candidates(
 
     # Check if any phone-assigned scenario failed (parse or execution) and run separate Mac recovery
     recovery_events: list[dict[str, Any]] = []
+    recovery_candidates: dict[tuple[str, EvidenceCondition], CandidateGeneration] = {}
     if allow_mac_recovery:
         failed_phone_scenarios = [
             s
@@ -157,6 +158,7 @@ def run_preassigned_concurrent_candidates(
             _, rec_cands, rec_tel = _run_assigned_worker_queue(
                 mac, failed_phone_scenarios, f"{run_id}:mac_recovery", max_tokens, seed
             )
+            recovery_candidates.update(rec_cands)
             for s in failed_phone_scenarios:
                 for c in [EvidenceCondition.FLAT, EvidenceCondition.STRUCTURED]:
                     orig = assigned_candidates[(s.scenario_id, c)]
@@ -183,6 +185,7 @@ def run_preassigned_concurrent_candidates(
         "worker_telemetry": worker_telemetry,
         "total_wall_seconds": round(assigned_wall_s, 3),
         "recovery_events": recovery_events,
+        "recovery_candidates": recovery_candidates,
     }
 
 

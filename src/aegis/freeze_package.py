@@ -533,12 +533,24 @@ def build_draft_freeze_manifest(
                 },
                 "holm_bonferroni_adjust": {
                     "alpha_fwer": float(cfg["scoring"]["alpha_family_wise"]),
-                    "proposed_fwer_family": (
-                        "Option R1 (Recommended): m=2 co-endpoints on primary A2 vs A0 "
-                        "[utility_permutation, mcnemar_accuracy]; Option R2 (if A1/A3 promoted): "
-                        "m=4 paired contrasts [A2 vs A0, A1 vs A0, A3 vs A2, A3 vs A0]."
-                    ),
-                    "fwer_lock_status": "PROPOSED_PENDING_APPROVAL",
+                    "active_default_mode": "R1",
+                    "r1_holm_family": [
+                        "A2_vs_A0:paired_scenario_utility (5,000-draw MC sign-flip permutation)",
+                        "A2_vs_A0:overall_item_correctness (exact two-sided McNemar binomial)",
+                    ],
+                    "excluded_from_r1_holm_family": [
+                        "A1_vs_A0",
+                        "A3_vs_A2",
+                        "A3_vs_A0",
+                        "verifier_gate",
+                    ],
+                    "r2_optional_family": [
+                        "A2_vs_A0",
+                        "A1_vs_A0",
+                        "A3_vs_A2",
+                        "A3_vs_A0",
+                    ],
+                    "fwer_lock_status": "PROPOSED_R1_READY_FOR_SIGN_OFF",
                 },
                 "two_way_factorial_effects": {
                     "method": (

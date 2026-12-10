@@ -214,7 +214,165 @@ def plot_exploratory_v2_pilot_summary(
         ha="center",
         fontsize=8.5,
     )
-    fig.tight_layout(rect=[0.0, 0.04, 1.0, 0.93])
+    fig.tight_layout(rect=[0.0, 0.07, 1.0, 0.91])
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(output_path)
+    plt.close(fig)
+    return output_path
+
+
+def plot_confirmatory_poster_figure(
+    run_dir: Path,
+    scenarios_path: Path,
+    output_path: Path,
+    *,
+    primary_stats: dict[str, object] | None = None,
+    is_fixture_test_data: bool | None = None,
+) -> Path:
+    """Plot primary A2 vs A0 confirmatory result + R1 Holm endpoints from saved outputs.
+
+    Automatically watermarks fixture/dry runs as ``FIXTURE TEST DATA — NOT REAL RESULTS``.
+    """
+    manifest, records = load_verified_run(run_dir)
+    fixture_mode = (
+        is_fixture_test_data
+        if is_fixture_test_data is not None
+        else (not manifest.is_confirmatory or manifest.run_type.value == "dry_run_fixture")
+    )
+
+    scn_map = {
+        s.scenario_id: s
+        for s in (
+            Scenario.model_validate_json(line)
+            for line in scenarios_path.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        )
+    }
+    recs_by_arch: dict[ArchitectureId, list[ScenarioEvaluationRecord]] = {
+        a: [r for r in records if r.architecture_id == a] for a in ArchitectureId
+    }
+    summaries = {a: summarize_evaluation_records(recs_by_arch[a], scn_map) for a in ArchitectureId}
+
+    if primary_stats is None:
+        from aegis.confirmatory import compute_confirmatory_statistics
+
+        stats_out = compute_confirmatory_statistics(records, scn_map, protocol_mode="R1")
+        r1 = stats_out["primary_confirmatory_result"]
+    else:
+        r1 = primary_stats
+
+    a0_s = summaries[ArchitectureId.A0_BASELINE_DIRECT]
+    a2_s = summaries[ArchitectureId.A2_PROVENANCE_RECONCILED]
+    a1_s = summaries[ArchitectureId.A1_ABSTENTION_ONLY]
+    a3_s = summaries[ArchitectureId.A3_AEGIS_FULL]
+
+    n_tot = int(a2_s["n_total"])
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.4, 5.2), dpi=200)
+
+    # Panel A: Primary A2 vs A0 Utility & Accuracy (+ Exploratory A1/A3)
+    labels = [
+        "A0\n(Flat Control)",
+        "A2\n(Struct Primary)",
+        "A1*\n(Exploratory)",
+        "A3*\n(Exploratory)",
+    ]
+    utils = [
+        float(a0_s["mean_utility"]),
+        float(a2_s["mean_utility"]),
+        float(a1_s["mean_utility"]),
+        float(a3_s["mean_utility"]),
+    ]
+    accs = [
+        float(a0_s["overall_accuracy"]),
+        float(a2_s["overall_accuracy"]),
+        float(a1_s["overall_accuracy"]),
+        float(a3_s["overall_accuracy"]),
+    ]
+    colors_u = ["#4e79a7", "#2b5c8f", "#bab0ac", "#bab0ac"]
+    colors_a = ["#9ecae9", "#59a14f", "#d3d3d3", "#d3d3d3"]
+    x = np.arange(len(labels))
+    w = 0.36
+    b_u = ax1.bar(x - w / 2, utils, w, color=colors_u, label="Mean Utility")
+    b_a = ax1.bar(x + w / 2, accs, w, color=colors_a, label="Overall Accuracy")
+    ax1.axhline(0.0, color="#444444", linewidth=0.8)
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(labels, fontsize=8.5)
+    ax1.set_ylabel("Utility / Accuracy Proportion")
+    ax1.set_title(f"A. Primary A2 vs A0 & Exploratory A1/A3* (N = {n_tot})")
+    ax1.legend(loc="best", fontsize=8)
+    ax1.grid(axis="y", linestyle="--", alpha=0.35)
+    for bar, val in zip(b_u, utils, strict=True):
+        ax1.text(
+            bar.get_x() + bar.get_width() / 2,
+            val + (0.02 if val >= 0 else -0.06),
+            f"{val:+.3f}",
+            ha="center",
+            fontsize=8,
+        )
+    for bar, val in zip(b_a, accs, strict=True):
+        ax1.text(
+            bar.get_x() + bar.get_width() / 2,
+            val + 0.02,
+            f"{val:.3f}",
+            ha="center",
+            fontsize=8,
+        )
+
+    # Panel B: R1 Holm Family Summary (2 endpoints strictly on A2 vs A0)
+    endpoints = r1["endpoints"]  # type: ignore[index]
+    ep_util = endpoints["paired_scenario_utility"]
+    ep_corr = endpoints["overall_item_correctness"]
+    ep_names = ["A2 - A0 Utility\n(5,000-draw MC Perm)", "A2 - A0 Correctness\n(Exact McNemar)"]
+    raw_p = [float(ep_util["raw_p_value"]), float(ep_corr["raw_p_value"])]
+    adj_p = [float(ep_util["holm_adjusted_p_value"]), float(ep_corr["holm_adjusted_p_value"])]
+    x2 = np.arange(len(ep_names))
+    b_r = ax2.bar(x2 - w / 2, raw_p, w, color="#f28e2b", label="Raw p-value")
+    b_h = ax2.bar(x2 + w / 2, adj_p, w, color="#e15759", label="Holm-adjusted p (m=2)")
+    ax2.axhline(0.05, color="#111111", linestyle="--", linewidth=1.0, label="FWER alpha = 0.05")
+    ax2.set_xticks(x2)
+    ax2.set_xticklabels(ep_names, fontsize=8.5)
+    ax2.set_ylim(0.0, 1.08)
+    ax2.set_ylabel("p-value")
+    ax2.set_title("B. R1 Confirmatory Holm Family (m = 2 on A2 vs A0)")
+    ax2.legend(loc="upper right", fontsize=8)
+    ax2.grid(axis="y", linestyle="--", alpha=0.35)
+    for bar, val in zip(b_r, raw_p, strict=True):
+        ax2.text(
+            bar.get_x() + bar.get_width() / 2,
+            val + 0.02,
+            f"{val:.4f}",
+            ha="center",
+            fontsize=8,
+        )
+    for bar, val in zip(b_h, adj_p, strict=True):
+        ax2.text(
+            bar.get_x() + bar.get_width() / 2,
+            val + 0.02,
+            f"{val:.4f}",
+            ha="center",
+            fontsize=8,
+        )
+
+    banner = (
+        f"FIXTURE TEST DATA — NOT REAL RESULTS (run_id={manifest.run_id}, N={n_tot})"
+        if fixture_mode
+        else f"CONFIRMATORY HELD-OUT RESULT (run_id={manifest.run_id}, N={n_tot})"
+    )
+    banner_color = "#8b0000" if fixture_mode else "#1f4e79"
+    fig.suptitle(banner, fontsize=12, fontweight="bold", color=banner_color)
+    both_ok = bool(r1["improvement_on_both_endpoints"])  # type: ignore[index]
+    fig.text(
+        0.5,
+        0.015,
+        (
+            f"R1 Primary A2-A0 diff = {ep_util['mean_diff']:+.4f}, "
+            f"overall accuracy diff = {ep_corr['rate_diff']:+.4f} | "
+            f"improvement_on_both_endpoints = {both_ok} | *A1/A3 remain exploratory"
+        ),
+        ha="center",
+        fontsize=8.5,
+    )
+    fig.tight_layout(rect=[0.0, 0.07, 1.0, 0.91])
     output_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(output_path)
     plt.close(fig)

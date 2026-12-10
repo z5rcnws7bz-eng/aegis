@@ -43,7 +43,11 @@ def paired_permutation_test(
     n_permutations: int = 5000,
     seed: int = 20261208,
 ) -> dict[str, float]:
-    """Two-sided paired sign-flip permutation test at the scenario level."""
+    """Monte Carlo two-sided paired sign-flip permutation test at the scenario level.
+
+    Uses ``n_permutations`` random sign flips with the Phipson-Smyth ``+1`` estimator
+    (not exhaustive exact enumeration unless ``2**n <= n_permutations``).
+    """
     a = np.asarray(values_a, dtype=float)
     b = np.asarray(values_b, dtype=float)
     if a.shape != b.shape or len(a) == 0:
@@ -117,6 +121,20 @@ def two_way_factorial_effects(
     ols = sm.OLS(y, design)
     if cluster_ids is not None:
         groups = np.asarray(cluster_ids)
+        n_clusters = len(np.unique(groups))
+        if n_clusters < 2 or len(y) <= 4:
+            ols_plain = ols.fit()
+            return {
+                "cov_type": "insufficient_clusters_for_se",
+                "intercept": float(ols_plain.params[0]),
+                "grounding_main_effect": float(ols_plain.params[1]),
+                "grounding_p_value": None,
+                "abstention_main_effect": float(ols_plain.params[2]),
+                "abstention_p_value": None,
+                "interaction_effect": float(ols_plain.params[3]),
+                "interaction_p_value": None,
+                "r_squared": float(ols_plain.rsquared),
+            }
         model = ols.fit(cov_type="cluster", cov_kwds={"groups": groups})
         cov_label = "cluster_scenario"
     else:

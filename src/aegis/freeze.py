@@ -34,6 +34,13 @@ def create_freeze_manifest(
     frozen_hypotheses: list[str],
     repo_root: Path | None = None,
     output_path: Path | None = None,
+    *,
+    protocol_mode: str = "R1",
+    primary_comparison: str = "A2_provenance_reconciled vs A0_baseline_direct",
+    exploratory_arms: list[str] | None = None,
+    holm_family_endpoints: list[str] | None = None,
+    alpha_fwer: float = 0.05,
+    backend_scope: dict[str, object] | None = None,
 ) -> FrozenProtocolManifest:
     """Create and persist a cryptographic protocol freeze manifest before held-out testing."""
     root = repo_root or find_repo_root()
@@ -61,6 +68,17 @@ def create_freeze_manifest(
 
     manifest = FrozenProtocolManifest(
         protocol_version=str(cfg["project"]["version"]),
+        protocol_mode=protocol_mode,
+        primary_comparison=primary_comparison,
+        exploratory_arms=exploratory_arms
+        or ["A1_abstention_only", "A3_aegis_full", "verifier_gate"],
+        holm_family_endpoints=holm_family_endpoints
+        or [
+            "A2_vs_A0:paired_scenario_utility",
+            "A2_vs_A0:overall_item_correctness",
+        ],
+        alpha_fwer=alpha_fwer,
+        backend_scope=backend_scope or {},
         git_commit=current_git_commit(root),
         file_sha256=hashes,
         calibrated_params=calibrated_params,

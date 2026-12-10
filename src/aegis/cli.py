@@ -23,7 +23,13 @@ from aegis.calibrated_pilot import (
     run_calibrated_v2_pilot,
 )
 from aegis.config import find_repo_root
-from aegis.confirmatory import dry_run_freeze_and_confirmatory
+from aegis.confirmatory import (
+    dry_run_freeze_and_confirmatory,
+    freeze_confirmatory_protocol,
+    rehearse_confirmatory_handoff,
+    run_confirmatory_v2_evaluation,
+    write_confirmatory_report_bundle,
+)
 from aegis.cost import estimate_run_cost
 from aegis.dataset_gen import (
     generate_benchmark_splits,
@@ -184,6 +190,44 @@ def main() -> None:
         help="Dry-run freeze + confirmatory 2x2 runner against synthetic fixtures in sandbox",
     )
     dry_conf_p.add_argument("--dry-run-id", default=None)
+
+    reh_p = sub.add_parser(
+        "rehearse-confirmatory-handoff",
+        help="Rehearse freeze, verification, tamper rejection, R1 scoring, & reporting on fixtures",
+    )
+    reh_p.add_argument("--rehearsal-id", default=None)
+
+    fp_p = sub.add_parser(
+        "freeze-protocol",
+        help="Create artifacts/manifests/frozen_protocol.json after approved sign-off & clean git",
+    )
+    fp_p.add_argument("--protocol-mode", choices=["R1", "R2"], default="R1")
+    fp_p.add_argument(
+        "--cal-params",
+        default="artifacts/calibration/v2_cal_concurrent_20261209/calibration_params.json",
+    )
+
+    rc_p = sub.add_parser(
+        "run-confirmatory",
+        help="Run single-pass frozen confirmatory Track 1 evaluation on v2 held_out",
+    )
+    rc_p.add_argument("--run-id", required=True)
+    rc_p.add_argument("--protocol-mode", choices=["R1", "R2"], default="R1")
+    rc_p.add_argument(
+        "--cal-params",
+        default="artifacts/calibration/v2_cal_concurrent_20261209/calibration_params.json",
+    )
+    rc_p.add_argument("--adb-serial", default="3b224aff")
+    rc_p.add_argument("--phone-fraction", type=float, default=0.40)
+
+    rep_p = sub.add_parser(
+        "generate-confirmatory-report",
+        help="Generate confirmatory JSON report, manuscript table, & poster figure from saved run",
+    )
+    rep_p.add_argument("--run-dir", required=True)
+    rep_p.add_argument("--scenarios-path", required=True)
+    rep_p.add_argument("--output-dir", default=None)
+    rep_p.add_argument("--is-fixture-test-data", action="store_true")
 
     cost_p = sub.add_parser("estimate-cost", help="Estimate tokens and USD cost before hosted runs")
     cost_p.add_argument("--split", choices=["dev", "calibration", "held_out"], default="dev")
@@ -452,6 +496,55 @@ def main() -> None:
         did = args.dry_run_id or f"confirmatory_fixture_dry_{ts}"
         out = dry_run_freeze_and_confirmatory(dry_run_id=did, repo_root=root)
         print(json.dumps(out, indent=2))
+
+    elif args.command == "rehearse-confirmatory-handoff":
+        ts = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
+        rid = args.rehearsal_id or f"handoff_rehearsal_{ts}"
+        out = rehearse_confirmatory_handoff(rehearsal_id=rid, repo_root=root)
+        print(json.dumps(out, indent=2))
+
+    elif args.command == "freeze-protocol":
+        man = freeze_confirmatory_protocol(
+            cal_params_path=root / args.cal_params,
+            protocol_mode=args.protocol_mode,
+            repo_root=root,
+            require_clean_git=True,
+        )
+        print(man.model_dump_json(indent=2))
+
+    elif args.command == "run-confirmatory":
+        disj = verify_all_v2_disjointness(root)
+        if not disj["all_disjoint"]:
+            raise SystemExit("Refusing confirmatory run: v2 split disjointness check failed.")
+        mac = MacOllamaBackend(model_id="qwen3:4b-instruct-2507-q4_K_M", context_length=4096)
+        phone = XiaomiLlamaBackend(adb_serial=args.adb_serial)
+        rep = run_confirmatory_v2_evaluation(
+            mac=mac,
+            phone=phone,
+            count_phone_tokens=phone.count_tokens,
+            calibration_params_path=root / args.cal_params,
+            confirmatory_run_id=args.run_id,
+            protocol_mode=args.protocol_mode,
+            output_root=root,
+            phone_target_fraction=args.phone_fraction,
+        )
+        bundle = write_confirmatory_report_bundle(
+            run_dir=Path(rep["raw_run_dir"]),
+            scenarios_path=root / "data" / "v2" / "splits" / "held_out.jsonl",
+            report_data=rep,
+            output_dir=root / "artifacts" / "confirmatory" / args.run_id,
+            is_fixture_test_data=False,
+        )
+        print(json.dumps({"confirmatory_run": rep, "report_bundle": bundle}, indent=2))
+
+    elif args.command == "generate-confirmatory-report":
+        out_bundle = write_confirmatory_report_bundle(
+            run_dir=Path(args.run_dir),
+            scenarios_path=Path(args.scenarios_path),
+            output_dir=Path(args.output_dir) if args.output_dir else None,
+            is_fixture_test_data=True if args.is_fixture_test_data else None,
+        )
+        print(json.dumps(out_bundle, indent=2))
 
     elif args.command == "smoke-check":
         dev_path = root / "data" / "splits" / "dev.jsonl"
