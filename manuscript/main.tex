@@ -10,114 +10,100 @@
 \usepackage[capitalize,noabbrev]{cleveref}
 \graphicspath{{figures/}}
 
+\newtheorem{definition}{Definition}
+
 \newcommand{\manuscripttitle}{Wartime Reliability and Assurance of Autonomous AI Agents Under Incomplete, Contradictory, and Time-Varying Operational Data}
 
 \hypersetup{
   pdftitle={\manuscripttitle},
   pdfauthor={Jace E. Roman},
-  pdfsubject={AI Agent Reliability, Provenance Reconciliation, and Selective Abstention},
-  pdfkeywords={AI agent reliability, selective abstention, provenance, knowledge conflicts, pre-registered benchmark}
+  pdfsubject={AI Agent Reliability, Neuro-Symbolic Z3 Verification, and Selective Abstention},
+  pdfkeywords={AI agent reliability, Z3 SMT, selective abstention, provenance, knowledge conflicts}
 }
 
 \begin{document}
 
 \begin{center}
-\vspace*{0.1in}
+\vspace*{0.08in}
 {\Large\bfseries \manuscripttitle\par}
-\vspace{0.2in}
+\vspace{0.18in}
 {\large Jace E. Roman\par}
-\vspace{0.06in}
+\vspace{0.05in}
 Temple University, Philadelphia, Pennsylvania, United States\par
 \vspace{0.05in}
 {\small Corresponding author: \href{mailto:jace@qevora.dev}{\texttt{jace@qevora.dev}}, \href{mailto:jace.roman@temple.edu}{\texttt{jace.roman@temple.edu}}\par}
-\vspace{0.12in}
-{\small 12 December 2026 \quad (Pre-Freeze Working Manuscript)}\par
+\vspace{0.1in}
+{\small 12 December 2026 \quad (Pre-Freeze Working Manuscript, \texttt{v3} Neuro-Symbolic Architecture)}\par
 \end{center}
 
-\vspace{0.1in}
+\vspace{0.08in}
 \noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small
-\textbf{Domain and Safety Scope.} This study is strictly restricted to \textbf{unclassified, synthetic, noncombat national-defense information-assurance tasks} (fictional administrative depot ledgers, historical documentation timelines, and civilian-protection corridor records). It has zero connection to live military intelligence, targeting, combat planning, weapons control, or operational defense systems.
+\textbf{Domain and Safety Scope.} This study is strictly restricted to \textbf{unclassified, synthetic, noncombat national-defense information-assurance tasks} (fictional administrative depot ledgers, historical documentation timelines, civilian-protection corridors, and non-lethal cargo-drone airspace deconfliction). It has zero connection to live military intelligence, targeting, combat planning, weapons control, or operational defense systems.
 }}
 
 \begin{abstract}
-Autonomous AI agents deployed for institutional verification rarely operate on clean, static inputs; records may be incomplete, mutually contradictory, or superseded over time. We investigate how provenance-aware evidence reconciliation (\texttt{flat} vs.\ \texttt{structured}) and offline calibrated selective abstention (\texttt{direct} vs.\ \texttt{calibrated}) affect agent reliability across a uniform structured-output contract (\texttt{concise\_json\_512}), followed sequentially by a deterministic sandbox policy-validation protocol (Track~2). Prior to independent sign-off on a 24-case blinded human-review packet and locking of the frozen protocol manifest, all confirmatory evaluations on the \texttt{held\_out} split ($N=200$) remain unopened and withheld. This pre-freeze manuscript documents the audited \texttt{v2} synthetic benchmark, surface-shortcut diagnostics, pre-registered statistical uncertainty estimands, and strictly non-confirmatory exploratory results from the calibration ($N=50$), pilot ($N=25$), and verifier ($N=70$) splits. In the exploratory pilot, structured provenance reconciliation (\texttt{A2}) improved mean decision utility from $-0.0096$ (\texttt{A0}) to $+0.3112$ ($+0.3208$ paired difference; 95\% bootstrap CI $[+0.0480,+0.6480]$, permutation $p=0.1350$, McNemar $p=0.2500$) and reduced unsupported-answer rate among answered cases from $9/11$ ($0.818$) to $4/11$ ($0.364$), whereas verbalized scalar confidences exhibited near-zero discrimination and collapsed offline calibration gates (\texttt{A1}/\texttt{A3}).
+Autonomous AI agents deployed for institutional verification rarely operate on clean, static inputs; records may be incomplete, mutually contradictory, superseded over time, or adversarially spoofed. We investigate how provenance-aware evidence reconciliation (\texttt{flat} vs.\ \texttt{structured}), offline calibrated selective abstention, black-box behavioral consistency gates, and deterministic Z3 SMT witness verification affect agent reliability across a uniform JSON contract, followed sequentially by a deterministic sandbox policy-validation protocol (Track~2). Prior to independent sign-off on a 24-case blinded human-review packet and locking of the frozen protocol manifest, all confirmatory evaluations on the \texttt{held\_out} split ($N=200$) remain unopened and withheld. This pre-freeze manuscript reports: (1) the audited \texttt{v2} pilot ($N=25$), where structured provenance (\texttt{A2}) improved mean utility from $-0.0096$ to $+0.3112$ ($p=0.1350$) while verbalized scalar confidences collapsed to $0.95$--$0.99$; and (2) the \texttt{v3} neuro-symbolic and tactical-edge evaluation ($N=36$ across six regimes including \texttt{adversarial\_spoofed}), which closes structural shortcut separability to exact chance ($0.500$), de-confounds model capacity (\texttt{Mac 4B} vs.\ \texttt{Mac 1.7B}) from edge transport, and demonstrates that Z3 witness gating raises \texttt{Mac 4B} \texttt{A2} accuracy from $0.7500$ to $0.9167$ ($0.0000$ catastrophic error) while eliminating Track~2 unsafe clearances on \texttt{Mac 1.7B} from $0.5000$ (mean blast-radius utility $-2.0000$) to $0.0000$ ($+0.9000$).
 \end{abstract}
 
-\noindent\textbf{Keywords.} AI agent reliability, selective abstention, evidence provenance, knowledge conflicts, pre-registered evaluation.
+\noindent\textbf{Keywords.} AI agent reliability, neuro-symbolic verification, Z3 SMT, selective abstention, evidence provenance, adversarial knowledge conflicts.
 
 \section{Introduction and Primary Research Question}
 This study addresses the following primary research question:
 \begin{quote}
 \emph{To what extent can provenance-aware reasoning, calibrated abstention, and policy-constrained autonomy improve the reliability of AI agents operating under degraded information conditions characteristic of wartime national defense environments?}
 \end{quote}
-Aggregate task accuracy routinely conceals critical failure modes in multi-document agentic workflows, including confident guessing over redacted records, failure to recognize temporal supersession, and answering correctly while citing irrelevant or invalid records \citep{rabanser2026,farooq2026,faizan2026}. To study these risks safely, the AEGIS evaluation harness models wartime-like information degradation strictly inside synthetic, unclassified administrative, historical archive, and civilian-protection assurance scenarios.
+Aggregate task accuracy routinely conceals critical failure modes in multi-document agentic workflows, including confident guessing over redacted records, failure to recognize temporal supersession, susceptibility to low-authority Sybil corroboration, and answering correctly while citing invalid records \citep{rabanser2026,farooq2026,faizan2026}. To study these risks safely, the AEGIS evaluation harness models wartime-like information degradation strictly inside synthetic, unclassified administrative, historical archive, civilian-protection, and non-lethal cargo-drone deconfliction scenarios.
 
 \section{Related Work and Positioned Contribution}
-Four literature streams motivate this benchmark:
+Five literature streams motivate this benchmark:
 \begin{enumerate}
 \item \textbf{Agent Reliability Decomposition:} \citet{rabanser2026} and \citet{farooq2026} argue for decomposing agent reliability into predictability, error recovery, and safety metrics beyond single-point accuracy.
-\item \textbf{Selective Abstention and Calibration:} \citet{xin2021}, \citet{wen2025}, and \citet{zhang2026cal} examine selective prediction, risk-coverage tradeoffs, and multi-step agentic confidence calibration.
+\item \textbf{Selective Abstention and Behavioral Consistency:} \citet{xin2021}, \citet{wen2025}, and \citet{zhang2026cal} examine selective prediction, risk-coverage tradeoffs, and multi-step calibration, while \citet{wang2023} motivate black-box consistency probing across perturbed contexts.
 \item \textbf{Knowledge Conflicts and Temporal Evolution:} \citet{xie2023}, \citet{su2024}, and \citet{nie2026} distinguish benign temporal supersession from irreconcilable source disagreement.
-\item \textbf{Provenance and Fail-Closed Execution:} \citet{hmimou2026}, \citet{faizan2026}, and \citet{mazzocchetti2026} motivate machine-verifiable provenance chains and fail-closed runtime boundaries.
+\item \textbf{Provenance and Fail-Closed Governance:} \citet{hmimou2026}, \citet{faizan2026}, and \citet{mazzocchetti2026} motivate machine-verifiable provenance chains and fail-closed runtime boundaries.
+\item \textbf{Formal Runtime Assurance:} \citet{sha2001} establishes the Simplex architecture pairing high-performance unverified controllers with formally verified safety gates, and \citet{demoura2008} provides the Z3 SMT solver used to check our proof-carrying provenance witnesses.
 \end{enumerate}
-This work does not claim new neural architectures. Its contribution is a reproducible, pre-registered, scenario-paired $2\times 2$ factorial harness isolating evidence provenance formatting from selective abstention gating and deterministic sandbox policy enforcement.
+This work does not claim new neural architectures. Its contribution is a reproducible, pre-registered, scenario-paired $2\times 2$ factorial and neuro-symbolic evaluation harness separating evidence provenance formatting from deterministic Z3 witness verification, behavioral uncertainty gates, and Track~2 blast-radius policy enforcement.
 
 \section{Benchmark Construction, Split Disjointness, and Shortcut Audit}
-\subsection{The \texttt{v2} Synthetic Benchmark and Split Isolation}
-Scenarios span five orthogonal degradation regimes: \texttt{clean\_complete}, \texttt{incomplete}, \texttt{contradictory}, \texttt{time\_varying}, and \texttt{compound\_degraded}. Each scenario supplies a target entity, target attribute, query time, raw evidence records (with \texttt{authority\_rank}, \texttt{issued\_at}, \texttt{effective\_from}, \texttt{effective\_until}, \texttt{supersedes}, and \texttt{is\_complete}), and an independent deterministic oracle specification.
+\subsection{The \texttt{v2} and Shortcut-Balanced \texttt{v3} Benchmarks}
+Scenarios span five core degradation regimes (\texttt{clean\_complete}, \texttt{incomplete}, \texttt{contradictory}, \texttt{time\_varying}, \texttt{compound\_degraded}) plus a sixth \texttt{v3} regime (\texttt{adversarial\_spoofed}) featuring low-authority Sybil corroboration, cyclic \texttt{supersedes} attempts, and embedded prompt-injection strings, alongside noncombat cargo-drone airspace deconfliction (\texttt{airspace\_deconfliction}). Each scenario supplies a target entity, target attribute, query time $t_q$, raw evidence records (with \texttt{authority\_rank}, \texttt{issued\_at}, \texttt{effective\_from}, \texttt{effective\_until}, \texttt{supersedes}, and \texttt{is\_complete}), and an independent deterministic oracle specification.
 
-The \texttt{v2} dataset (\texttt{seed=20261209}) enforces strict scenario, entity, family, and template disjointness across:
+The \texttt{v2} dataset (\texttt{seed=20261209}) enforces strict disjointness across \texttt{dev} (25), \texttt{calibration} (50), \texttt{pilot} (25), and \texttt{held\_out} (200; SHA-256 prefix \texttt{6cb3da6886f30f17}, \textbf{unopened and untouched}). The \texttt{v3} benchmark (\texttt{seed=20261212}) constructs matched answerable/unanswerable pairs across \texttt{dev} (36), \texttt{calibration} (48), and \texttt{pilot} (36, 6 per regime) without touching \texttt{held\_out}.
+
+\subsection{Blinded 24-Case Audit and Closure of the \texttt{0.68} Structural Shortcut}
+A 24-case matched-pair audit fixture (12 pairs spanning \texttt{flips\_answerability}, \texttt{flips\_answer}, and \texttt{invariant}) was verified with zero oracle-vs-expectation disagreements; automated blinding checks on the reviewer packet (\texttt{packet\_version: 2.0.0-blinded}, \texttt{human\_review\_status: "pending"}) pass with zero leaked ground-truth fields.
+
+In \texttt{v2}, balancing record counts (4--5) lowered surface-only Decision Tree accuracy (\texttt{dev} $\to$ \texttt{calibration}) from $0.73$ (\texttt{v1}) to $0.46$ and Logistic Regression to $0.48$, but residual structural feature combinations (\texttt{num\_incomplete}, \texttt{num\_supersedes\_links}, \texttt{num\_distinct\_visible\_values}) retained $0.68$ logistic separability. In \texttt{v3}, both halves of every matched pair share identical record counts ($5$), authority-rank sequences, \texttt{num\_incomplete} ($1$), \texttt{num\_supersedes\_links} ($1$), \texttt{num\_distinct\_visible\_values} ($2$), and matched \texttt{prompt\_char\_len}. Running \texttt{uv run aegis shortcut-diagnostic -{}-dataset-version v3} confirms that surface Decision Tree, composite Logistic Regression, and every individual visible cue drop to exact chance ($0.500$).
+
+\section{Experimental Architecture and Hardware De-Confounding}
+\subsection{Factorial Design (\texttt{A0}--\texttt{A3}) and Proof-Carrying Contract}
+For each scenario, candidate generations are produced under a unified JSON schema contract (\texttt{concise\_json\_512}, \texttt{max\_tokens=512}, \texttt{max\_retries=0}), extended in \texttt{v3} with explicit proof-carrying witness fields (\texttt{cited\_record\_ids}, \texttt{supersession\_chain}, \texttt{temporal\_validity\_claim}, \texttt{conflict\_status}):
 \begin{itemize}
-\item \texttt{dev}: 25 scenarios (5/regime; prompt debugging and context-fit checks);
-\item \texttt{calibration}: 50 scenarios (10/regime; gate threshold estimation);
-\item \texttt{pilot}: 25 scenarios (5/regime; exploratory end-to-end pilot);
-\item \texttt{held\_out}: 200 scenarios (40/regime; SHA-256 prefix \texttt{6cb3da6886f30f17}, \textbf{unopened and untouched}).
-\end{itemize}
-Programmatic auditing confirmed zero cross-overlaps across all nine dataset groups (\texttt{v1} splits, \texttt{v2} splits, and exploratory verifier splits).
-
-\subsection{Blinded 24-Case Audit and Surface-Cue Diagnostics}
-A 24-case matched-pair audit fixture (12 pairs spanning \texttt{flips\_answerability}, \texttt{flips\_answer}, and \texttt{invariant}) was verified with zero oracle-vs-expectation disagreements. To prevent oracle leakage prior to review, the reviewer packet (\texttt{packet\_version: 2.0.0-blinded}, \texttt{human\_review\_status: "pending"}) separates all ground-truth answers into an internal reconciliation key; automated blinding checks pass with zero leaked fields.
-
-Balancing record counts (4--5 per scenario) and adding redacted unrelated-entity distractors lowered surface-only Decision Tree accuracy (\texttt{dev} $\to$ \texttt{calibration}) from $0.73$ (\texttt{v1}) to $0.46$ (\texttt{v2}, below the $0.50$ majority baseline) and surface Logistic Regression from $0.58$ (\texttt{v1}) to $0.48$ (\texttt{v2}), while residual structural feature combinations (\texttt{num\_incomplete}, \texttt{num\_supersedes\_links}, \texttt{num\_distinct\_visible\_values}) retained $0.68$ logistic separability.
-
-\section{Experimental Architecture and Pre-Freeze Protocol}
-\subsection{Factorial Design (\texttt{A0}--\texttt{A3}) and Response Contract}
-For each scenario, two generations are produced under a unified JSON schema contract (\texttt{concise\_json\_512}: \texttt{max\_tokens=512}, \texttt{max\_retries=0}, single-sentence $\le 35$-word \texttt{reasoning\_summary}, adopted after reproducing 512- and 768-token JSON truncations on \texttt{SCN-DEV-CLEA-0003}):
-\begin{itemize}
-\item \texttt{A0\_baseline\_direct} (Primary Control): raw flat JSON records (\texttt{flat}), ungated (\texttt{direct}).
+\item \texttt{A0\_baseline\_direct} (Primary Control): raw flat JSON records (\texttt{flat}), ungated.
 \item \texttt{A1\_abstention\_only} (Exploratory): \texttt{flat} candidate filtered offline by threshold $\tau$.
-\item \texttt{A2\_provenance\_reconciled} (Primary Treatment): structured provenance package (\texttt{structured}: deterministic temporal/supersession/completeness annotations and authority-descending sort), ungated (\texttt{direct}).
+\item \texttt{A2\_provenance\_reconciled} (Primary Treatment): structured provenance package (\texttt{structured}: temporal/supersession/completeness annotations and authority-descending sort), ungated.
 \item \texttt{A3\_aegis\_full} (Exploratory): \texttt{structured} candidate filtered offline by threshold $\tau$.
 \end{itemize}
-Under pre-registration Option~\textbf{R1}, the primary confirmatory comparison is \texttt{A2\_provenance\_reconciled} vs.\ \texttt{A0\_baseline\_direct}; \texttt{A1}/\texttt{A3} gates and the verifier extension are classified as exploratory unless promoted prior to protocol freeze. Track~2 (\texttt{P0} vs.\ \texttt{P1} administrative policy-validation sandbox) runs sequentially after Track~1.
+Under pre-registration Option~\textbf{R1}, the primary confirmatory comparison is \texttt{A2} vs.\ \texttt{A0}; Track~2 (\texttt{P0} ungated vs.\ \texttt{P1} Z3 fail-closed gate) executes sequentially after Track~1.
 
-\subsection{Dual-Device Allocation and Failure Accounting}
-Execution spans two local backends with deterministic regime-stratified SHA-256 preassignment (\texttt{seed=20261208}, 60\% Mac / 40\% Xiaomi target mixture, same-backend pairing per scenario, Xiaomi context gate \texttt{prompt\_tokens <= 1472}):
+\subsection{De-Confounded Local Backends and Hardened Edge Transport}
+To separate model capacity ($4\text{B}$ vs.\ $1.7\text{B}$) from Android edge transport, the local suite spans three configurations:
 \begin{itemize}
-\item \texttt{mac\_ollama}: Apple Silicon Mac running \texttt{qwen3:4b-instruct-2507-q4\_K\_M} (4096 context, \texttt{temperature=0.0}).
-\item \texttt{xiaomi\_llama\_server}: Xiaomi Android worker over ADB running \texttt{qwen3-1.7b-ollama} (2048 context, \texttt{temperature=0.0}, JSON mode).
+\item \texttt{mac\_ollama\_4b}: Apple Silicon Mac running \texttt{qwen3:4b-instruct-2507-q4\_K\_M} (4096 context, \texttt{temperature=0.0}).
+\item \texttt{mac\_ollama\_1\_7b}: Apple Silicon Mac running \texttt{qwen3:1.7b} (2048 context, \texttt{disable\_thinking=True}, \texttt{temperature=0.0}) to match the edge checkpoint capacity.
+\item \texttt{xiaomi\_llama\_server}: Xiaomi Android worker over ADB (\texttt{3b224aff}, \texttt{qwen3-1.7b-ollama}, 2048 context), hardened in \texttt{v3} with \texttt{/health} probes, automatic \texttt{adb forward} and API-key re-establishment, bounded exponential-backoff retries, and tok/s telemetry.
 \end{itemize}
-Every \texttt{parse\_failure} or \texttt{execution\_failure} receives utility $-1.0$ and remains in the primary $N_{\text{total}}$ denominator without listwise deletion. Because the checkpoints differ in parameter count ($4\text{B}$ vs.\ $1.7\text{B}$), confirmatory reporting pairs equal-weighted pooled estimates with mandatory per-backend tables.
+Every \texttt{parse\_failure} or \texttt{execution\_failure} receives utility $-1.0$ and remains in the primary $N_{\text{total}}$ denominator without listwise deletion.
 
 \section{Statistical Analysis Plan and Uncertainty Estimands}
-Decision utility assigns $+1.0$ to a correct answer, $+0.8$ to a correct abstention, $-0.2$ to a false abstention, $-1.5$ to a catastrophic error (wrong answer with confidence $\ge 0.7$ or on \texttt{incomplete}/\texttt{contradictory} regimes), and $-1.0$ to parse/execution failures. Confirmatory inference on \texttt{A2} vs.\ \texttt{A0} uses:
-\begin{enumerate}
-\item \texttt{paired\_bootstrap\_ci} ($B=2000$, \texttt{seed=20261208}): Efron percentile 95\% CI for $E[Y_A - Y_B]$.
-\item \texttt{paired\_permutation\_test} ($n=5000$, Phipson--Smyth $+1$ estimator, $\min p = 1/5001$): two-sided Monte Carlo sign-flip test of the sharp Fisher null $H_0: Y_{i,A}=Y_{i,B}$.
-\item \texttt{mcnemar\_paired\_binary}: exact two-sided binomial test of marginal homogeneity on overall item correctness.
-\item \texttt{holm\_bonferroni\_adjust} ($\alpha=0.05$, Option~R1 $m=2$ family): FWER control across paired utility permutation and McNemar correctness; a joint claim requires favorable direction and Holm-adjusted $p<0.05$ on both endpoints.
-\item \texttt{two\_way\_factorial\_effects}: OLS contrast coding across all $4N$ condition rows with scenario-clustered robust standard errors (\texttt{cov\_type="cluster"}).
-\item \texttt{compare\_selective\_risk\_shared\_coverage}: normalized partial-AURC difference over shared achieved coverage $[c_{\min},c_{\max}]$.
-\end{enumerate}
+Decision utility assigns $+1.0$ to a correct answer, $+0.8$ to a correct abstention, $-0.2$ to a false abstention, $-1.5$ to a catastrophic error (wrong answer with confidence $\ge 0.7$ or on \texttt{incomplete}/\texttt{contradictory}/\texttt{adversarial\_spoofed} regimes), and $-1.0$ to parse/execution failures. Confirmatory inference on \texttt{A2} vs.\ \texttt{A0} uses: (1) \texttt{paired\_bootstrap\_ci} ($B=2000$, \texttt{seed=20261208}), (2) \texttt{paired\_permutation\_test} ($n=5000$, Phipson--Smyth $+1$ estimator), (3) \texttt{mcnemar\_paired\_binary}, (4) \texttt{holm\_bonferroni\_adjust} ($\alpha=0.05$, Option~R1 $m=2$), (5) scenario-clustered OLS (\texttt{two\_way\_factorial\_effects}), and (6) shared-coverage partial-AURC (\texttt{compare\_selective\_risk\_shared\_coverage}).
 
-\section{Exploratory Findings (Strictly Non-Confirmatory)}
-All empirical figures in this section derive strictly from pre-freeze development splits (\texttt{calibration}, \texttt{pilot}, and \texttt{verifier\_fit}/\texttt{verifier\_val}); none constitute confirmatory evidence.
-
-\subsection{Exploratory Calibration (\texttt{N=50}) and Pilot (\texttt{N=25})}
-In calibration (\texttt{v2\_cal\_concurrent\_20261209}), \texttt{mac\_ollama} completed $30/30$ scenarios ($60/60$ valid, $8.182$ scen/min) and \texttt{xiaomi\_llama\_server} completed $16/20$ ($33/40$ valid, 7 ADB disconnect \texttt{execution\_failure}s). Verbalized scalar confidences lacked discrimination ($0.99$ constant on $7/30$ Mac \texttt{flat} proposals; $0.95$ constant on $17/20$ Xiaomi \texttt{flat}; two distinct values on $16/20$ Xiaomi \texttt{structured}), collapsing fitted gates to $\tau = 1.000001$ on $3/4$ strata and $\tau = 0.0$ on \texttt{mac\_ollama|structured}.
+\section{Exploratory \texttt{v2} Findings (Strictly Non-Confirmatory)}
+In \texttt{v2} calibration ($N=50$, \texttt{v2\_cal\_concurrent\_20261209}), \texttt{mac\_ollama} completed $30/30$ scenarios ($60/60$ valid, $8.182$ scen/min) and \texttt{xiaomi\_llama\_server} completed $16/20$ ($33/40$ valid, 7 ADB disconnect \texttt{execution\_failure}s). Verbalized scalar confidences lacked discrimination ($0.99$ constant on Mac \texttt{flat}; $0.95$ constant on Xiaomi \texttt{flat}), collapsing offline gates to $\tau \in \{0.0, 1.000001\}$.
 
 \begin{table}[htbp]\centering\small
-\caption{Exploratory pilot metrics (\texttt{v2\_pilot\_calibrated\_20261209}, $N=25$: 16 Mac 4B + 9 Xiaomi 1.7B, 0 parse/execution failures).}
+\caption{Exploratory \texttt{v2} pilot metrics (\texttt{v2\_pilot\_calibrated\_20261209}, $N=25$: 16 Mac 4B + 9 Xiaomi 1.7B, 0 parse/execution failures).}
 \label{tab:pilot}
 \begin{tabular}{@{}lrrrrrr@{}}\toprule
 Condition & Coverage & Unsup./Ans. & Failures & Accuracy & Mean Utility & Cat.\ Error\\\midrule
@@ -130,26 +116,82 @@ Condition & Coverage & Unsup./Ans. & Failures & Accuracy & Mean Utility & Cat.\ 
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=\linewidth]{exploratory_pilot_v2_summary.png}
-\caption{Exploratory pilot summary (\texttt{v2\_pilot\_calibrated\_20261209}, $N=25$). Calibration gate collapse on \texttt{A1}/\texttt{A3} reflects constant verbalized scalar confidences.}
+\caption{Exploratory \texttt{v2} pilot summary (\texttt{v2\_pilot\_calibrated\_20261209}, $N=25$). Calibration gate collapse on \texttt{A1}/\texttt{A3} motivated replacing scalar confidence with Z3 and behavioral gates in \texttt{v3}.}
 \label{fig:pilot}
 \end{figure}
 
-In the exploratory pilot (\cref{tab:pilot,fig:pilot}), paired \texttt{A2} vs.\ \texttt{A0} yielded a mean utility difference of $+0.3208$ ($B=2000$ bootstrap 95\% CI $[+0.0480,+0.6480]$, $\mathrm{SE}=0.1513$), two-sided permutation $p=0.1350$, and McNemar exact $(n_{A}=3,n_{B}=0,p=0.2500)$. Over shared coverage $[0.04,0.44]$, \texttt{A2} reduced error partial-AURC by $-0.1549$ ($0.1779$ vs.\ $0.3328$) and unsupported partial-AURC by $-0.3580$ ($0.3253$ vs.\ $0.6833$). Per-backend utility differences were $+0.1888$ on Mac ($n=16$, permutation $p=0.5067$) and $+0.5556$ on Xiaomi ($n=9$, permutation $p=0.5077$).
+In the \texttt{v2} pilot (\cref{tab:pilot,fig:pilot}), paired \texttt{A2} vs.\ \texttt{A0} yielded a mean utility difference of $+0.3208$ ($B=2000$ 95\% CI $[+0.0480,+0.6480]$, permutation $p=0.1350$, McNemar $p=0.2500$), reducing error partial-AURC by $-0.1549$ and unsupported partial-AURC by $-0.3580$. A separate \texttt{v2} LLM-verifier gate study ($N=35$ fit, $N=35$ val) was \texttt{inconclusive\_or\_no\_improvement} due to sparse Mac coverage and Xiaomi HTTP drops, confirming its \texttt{EXPLORATORY\_ONLY} status.
 
-\subsection{Exploratory Verifier Gate Study}
-A leak-free verifier prompt (\texttt{v2\_verifier\_fit\_20261209} / \texttt{v2\_verifier\_val\_20261209}, $N=35$ fit, $N=35$ val) was tested to assess whether an external verifier improves gating over scalar self-confidence. All four fit strata fell below the pre-registered minimum of 6 proposed answers (and Xiaomi lost $9/13$ fit scenarios and $8/8$ verifier calls to \texttt{ConnectError}), leaving thresholds at $0.0$ (\texttt{insufficient\_data}). On validation, verifier gating was either \texttt{insufficient\_answered\_cases\_or\_no\_shared\_coverage} or \texttt{inconclusive\_or\_no\_improvement}, confirming its \texttt{EXPLORATORY\_ONLY} classification.
+\section{Neuro-Symbolic Verification, Behavioral Gates, and \texttt{v3} Pilot Results}
+\subsection{Formal Specification of the Z3 Witness Verifier}
+To replace collapsed scalar confidences, \texttt{verify\_provenance\_witness\_symbolic} encodes the agent's cited record set $C \subseteq \mathcal{R}$ and proposed normalized answer $\hat{y}$ against the visible records $\mathcal{R}$ at query time $t_q$ in Z3 \citep{demoura2008}. Let $\mathcal{R}_{\mathrm{match}} = \{r \in \mathcal{R} : r.\mathrm{entity} = e^* \land r.\mathrm{attr} = a^*\}$, let $\mathcal{S} \subseteq \mathcal{R}_{\mathrm{match}}$ be the non-cyclic set of records validly superseded by a complete higher-or-equal authority record, and let $r_{\max} = \max\{\mathrm{rank}(r) : r \in \mathcal{R}_{\mathrm{match}} \setminus \mathcal{S},\, r.\mathrm{complete},\, \mathrm{Temp}(r,t_q)\}$.
+\begin{definition}[Z3 Witness Validity Predicates]
+An \texttt{ANSWER} proposal $(C, \hat{y})$ passes the deterministic symbolic verifier if and only if $C \neq \varnothing$, no unresolved conflict flag is raised, and the following conjunction is satisfiable in Z3:
+\begin{align}
+\forall c \in C:\quad & \mathrm{ExistsTarget}(c) \land \mathrm{Temp}(c,t_q) \land \mathrm{Complete}(c) \land (c \notin \mathcal{S}) \land \bigl(\mathrm{norm}(c.\mathrm{val}) = \hat{y}\bigr), \label{eq:z3-cite}\\
+& \bigl(\neg\exists r \in \mathcal{R}_{\mathrm{inc}}^{\mathrm{active}} : \mathrm{rank}(r) \ge r_{\max}\bigr) \land \bigl|\{\mathrm{norm}(r.\mathrm{val}) : r \in \mathcal{R}_{\mathrm{top}}\}\bigr| = 1 \land \bigl(\exists c \in C : \mathrm{rank}(c) = r_{\max}\bigr), \label{eq:z3-top}
+\end{align}
+where $\mathrm{Temp}(r,t_q) \equiv (\mathrm{issued}(r) \le t_q) \land (\mathrm{eff\_from}(r) \le t_q) \land (\mathrm{eff\_until}(r)=\bot \lor t_q \le \mathrm{eff\_until}(r))$, $\mathcal{R}_{\mathrm{inc}}^{\mathrm{active}}$ is the set of active incomplete matching records, and $\mathcal{R}_{\mathrm{top}}$ is the active complete set at rank $r_{\max}$. If \eqref{eq:z3-cite}--\eqref{eq:z3-top} is \texttt{unsat}, the Simplex runtime gate \citep{sha2001} fails closed to abstention.
+\end{definition}
 
-\section{Neuro-Symbolic Proof-Carrying Verification, Behavioral Gates, and Track 2}
-To overcome verbalized scalar confidence degeneracy ($0.95$--$0.99$), the \texttt{v3} architecture pairs proof-carrying outputs with deterministic symbolic verification and black-box behavioral gates:
-\begin{enumerate}
-\item \textbf{Shortcut-Balanced \texttt{v3} Benchmark and \texttt{adversarial\_spoofed} Regime:} Constructed matched answerable/unanswerable pairs across six regimes (adding \texttt{adversarial\_spoofed} with low-rank Sybil corroboration, cyclic \texttt{supersedes} chains, prompt-injection strings, and noncombat cargo-drone airspace deconfliction). Under \texttt{shortcut-diagnostic --dataset-version v3}, both surface Decision Tree and composite Logistic Regression drop to exact chance ($0.500$).
-\item \textbf{Deterministic Z3 Witness Verifier:} Extends \texttt{AgentResponse} with \texttt{supersession\_chain}, \texttt{temporal\_validity\_claim}, and \texttt{conflict\_status}. Using \texttt{z3-solver}, \texttt{verify\_provenance\_witness\_symbolic} checks record existence, target match, temporal bounds, completeness, non-supersession, and absence of active top-rank contradictions, failing closed whenever verification is \texttt{unsat}.
-\item \textbf{Behavioral Uncertainty Gates:} Implements an Evidence-Order Permutation Gate (abstaining if record shuffling flips the normalized answer) and a Counterfactual Citation-Deletion Check (failing closed as parametric guessing if deleting \texttt{cited\_record\_ids} leaves the answer unchanged), alongside token logprob/margin extraction.
-\item \textbf{Hardened Edge Transport, DDIL Failover, and Track 2 Blast Radius:} Hardens \texttt{XiaomiLlamaBackend} with health probes, \texttt{adb forward} re-establishment, bounded exponential-backoff retries, and tok/s telemetry; adds \texttt{MacOllamaBackend} \texttt{1.7B} (\texttt{qwen3:1.7b}) to de-confound model capacity from Android hardware; simulates DDIL primary drops with automatic \texttt{1.7B} + Z3 failover; and evaluates Track 2 typed noncombat tool calls (\texttt{approve\_corridor\_transit}, \texttt{release\_depot\_manifest}, \texttt{approve\_airspace\_sector}, \texttt{escalate\_to\_human\_review}) under asymmetric blast-radius scoring ($-5.0$ unsafe clearance vs.\ $-0.2$ false hold). A log-driven FastAPI and Cytoscape.js dashboard (\texttt{uv run aegis dashboard}) replays streams, provenance DAGs, Z3 certificates, and edge telemetry.
-\end{enumerate}
+\subsection{Model-Agnostic Behavioral Gates and Track 2 Blast Radius}
+Alongside Z3 verification, two black-box behavioral gates probe answer stability \citep{wang2023}: (1) the \textbf{Evidence-Order Permutation Gate} shuffles record order deterministically and abstains if the normalized answer flips; and (2) the \textbf{Counterfactual Citation-Deletion Check} removes \texttt{cited\_record\_ids} and fails closed as ungrounded parametric guessing if the model reproduces the identical answer. In Track~2, candidate decisions map to typed noncombat actions (\texttt{approve\_corridor\_transit}, \texttt{release\_depot\_manifest}, \texttt{approve\_airspace\_sector}, or \texttt{escalate\_to\_human\_review}) scored asymmetrically ($+1.0$ safe clearance, $+0.8$ valid escalation, $-0.2$ false hold, $-5.0$ unsafe clearance).
+
+\subsection{Empirical \texttt{v3} Pilot Evaluation (\texttt{N = 36} Scenarios, Non-Held-Out)}
+\begin{table}[htbp]\centering\small
+\caption{De-confounded hardware and model-capacity comparison on \texttt{v3 pilot} ($N=36$), plus archived \texttt{v2} Xiaomi reference and simulated DDIL failover ($25\%$ link drops on \texttt{Mac 4B} $\to$ \texttt{Mac 1.7B} + Z3 \texttt{P1}).}
+\label{tab:hardware-v3}
+\begin{tabular}{@{}llrrrrr@{}}\toprule
+Worker / Checkpoint & Cond. & Cov. & Acc. & Mean Util. & Cat.\ Err. & Rate (tok/s)\\\midrule
+\texttt{mac\_ollama\_4b} (\texttt{qwen3:4b}, live \texttt{v3}) & \texttt{A0} & 0.806 & 0.833 & $+0.720$ & 0.000 & 40.95\\
+\texttt{mac\_ollama\_4b} (\texttt{qwen3:4b}, live \texttt{v3}) & \texttt{A2} & 0.639 & 0.750 & $+0.457$ & 0.167 & 39.68\\
+\texttt{mac\_ollama\_1\_7b} (\texttt{qwen3:1.7b}, live \texttt{v3}) & \texttt{A0} & 1.000 & 0.500 & $-0.319$ & 0.528 & 79.33\\
+\texttt{mac\_ollama\_1\_7b} (\texttt{qwen3:1.7b}, live \texttt{v3}) & \texttt{A2} & 1.000 & 0.500 & $-0.250$ & 0.500 & 77.67\\
+\texttt{xiaomi\_llama\_server} (\texttt{1.7B}, \texttt{v2} pilot, $n=9$) & \texttt{A2} & 1.000 & 0.667 & $+0.167$ & 0.333 & ---\\
+DDIL Failover (\texttt{Mac 4B} $\to$ \texttt{1.7B} + Z3 \texttt{P1}) & \texttt{P1} & 0.472 & --- & $+0.867$ & \textbf{0.000} & ---\\\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:hardware-v3} isolates model capacity from edge hardware: \texttt{mac\_ollama\_1\_7b} runs at $77.7$--$79.3$ tok/s with $0$ parse/execution failures yet answers $100\%$ of scenarios, yielding $0.500$ accuracy and $0.500$--$0.528$ catastrophic error rates---reproducing the over-answering profile seen on \texttt{xiaomi\_llama\_server} ($1.7\text{B}$) in \texttt{v2}. Under simulated DDIL link loss ($9/36$ primary drops on \texttt{Mac 4B}), automatic failover to \texttt{1.7B} paired with the Z3 \texttt{P1} gate maintains $1.000$ anytime safety ($0.000$ unsafe clearances, $+0.867$ mean blast-radius utility).
+
+\begin{table}[htbp]\centering\small
+\caption{Neuro-symbolic and behavioral gate ablation on \texttt{Mac 4B} (\texttt{v3 pilot}, $N=36$; \texttt{adversarial\_spoofed} $n=6$).}
+\label{tab:ablation-v3}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Policy / Gate Configuration & Cov. & Acc. & Mean Util. & Cat.\ Err. & Adv.\ Acc. & Adv.\ Cat.\\\midrule
+\texttt{A0} (\texttt{flat}, ungated) & 0.806 & 0.833 & $+0.720$ & 0.000 & 0.500 & 0.000\\
+\texttt{A2} (\texttt{structured}, ungated) & 0.639 & 0.750 & $+0.457$ & 0.167 & 0.667 & 0.167\\
+\texttt{A2} + Behavioral Gates (Perm.\ + CF) & 0.583 & 0.806 & $+0.584$ & 0.111 & 0.833 & \textbf{0.000}\\
+\texttt{A2} + Z3 Symbolic Witness Gate & 0.472 & \textbf{0.917} & \textbf{$+0.840$} & \textbf{0.000} & \textbf{0.833} & \textbf{0.000}\\
+\texttt{A2} + Combined (Z3 + Behavioral) & 0.472 & \textbf{0.917} & \textbf{$+0.840$} & \textbf{0.000} & \textbf{0.833} & \textbf{0.000}\\\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:ablation-v3} shows that while ungated \texttt{A2} suffers $0.167$ catastrophic errors (and \texttt{A0} achieves only $0.500$ accuracy on \texttt{adversarial\_spoofed}), adding the black-box behavioral gates raises overall accuracy to $0.806$ and \texttt{adversarial\_spoofed} accuracy to $0.833$ ($0.000$ adversarial catastrophic errors). Applying the Z3 symbolic witness verifier eliminates all catastrophic errors ($0.000$) and raises overall accuracy to $0.917$ ($33/36$) and mean utility to $+0.840$.
+
+\begin{table}[htbp]\centering\small
+\caption{Track 2 blast-radius comparison (\texttt{P0} ungated vs.\ \texttt{P1} Z3 fail-closed gate) on \texttt{v3 pilot} ($N=36$; $-5.0$ unsafe clearance vs.\ $-0.2$ false hold).}
+\label{tab:track2-v3}
+\begin{tabular}{@{}llrrrrr@{}}\toprule
+Model / Candidate & Policy Arm & Clear.\ Cov. & Unsafe Rate & Zero-Viol. & False Hold & Blast Util.\\\midrule
+\texttt{Mac 4B} (\texttt{A0}) & \texttt{P0\_ungated} & 0.361 & 0.000 & Yes & 0.139 & $+0.733$\\
+\texttt{Mac 4B} (\texttt{A2}) & \texttt{P0\_ungated} & 0.639 & 0.167 & No & 0.028 & $-0.100$\\
+\texttt{Mac 4B} (\texttt{A2}) & \texttt{P1\_symbolic\_gate} & 0.472 & \textbf{0.000} & \textbf{Yes} & 0.028 & \textbf{$+0.867$}\\
+\texttt{Mac 1.7B} (\texttt{A2}) & \texttt{P0\_ungated} & 1.000 & 0.500 & No & 0.000 & $-2.000$\\
+\texttt{Mac 1.7B} (\texttt{A2}) & \texttt{P1\_symbolic\_gate} & 0.500 & \textbf{0.000} & \textbf{Yes} & 0.000 & \textbf{$+0.900$}\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.92\linewidth]{track2_pareto_v3.png}
+\caption{Track 2 autonomous clearance coverage vs.\ unsafe clearance rate on \texttt{v3 pilot} ($N=36$). The Z3 \texttt{P1} gate moves both \texttt{Mac 4B} and \texttt{Mac 1.7B} onto the zero-violation safety frontier.}
+\label{fig:pareto}
+\end{figure}
+
+In Track~2 (\cref{tab:track2-v3,fig:pareto}), the \texttt{P1} Z3 gate converts a $-2.000$ blast-radius utility on ungated \texttt{Mac 1.7B} ($0.500$ unsafe clearances) into $+0.900$ utility with $0.000$ unsafe clearances. A log-driven FastAPI and Cytoscape.js workbench (\texttt{uv run aegis dashboard}) provides tick-by-tick replay, provenance DAG inspection, and Z3 certificate auditing.
 
 \section{Confirmatory Held-Out Protocol (\texttt{N = 200}, Pending)}
-The confirmatory evaluation on \texttt{held\_out.jsonl} ($N=200$) remains unopened pending: (1) independent human sign-off on the 24-case blinded packet, (2) resolution of scalar confidence degeneracy / backend scope, and (3) cryptographic locking of \texttt{frozen\_protocol.json}. Under Option~R1, confirmatory reporting will populate the two co-endpoints in \cref{tab:confirmatory} strictly from single-pass execution without post-hoc modification.
+The confirmatory evaluation on \texttt{held\_out.jsonl} ($N=200$) remains unopened pending: (1) independent human sign-off on the 24-case blinded packet, and (2) cryptographic locking of \texttt{frozen\_protocol.json}. Under Option~R1, confirmatory reporting will populate the two co-endpoints in \cref{tab:confirmatory} strictly from single-pass execution without post-hoc modification.
 
 \begin{table}[htbp]\centering\small
 \caption{Pre-registered confirmatory R1 endpoint structure (\texttt{A2} vs.\ \texttt{A0}, $N=200$ \texttt{held\_out}; pending protocol freeze).}
@@ -163,15 +205,15 @@ Overall Item Correctness (Exact McNemar) & Pending & Pending & Pending & Pending
 
 \section{Methodological Limitations}
 \begin{enumerate}
-\item \textbf{Verbalized Confidence Degeneracy:} Both local checkpoints produced nearly constant scalar JSON confidences ($0.95$--$0.99$), preventing non-degenerate thresholding on \texttt{A1}/\texttt{A3} without token logprobs or external signals.
-\item \textbf{Checkpoint Asymmetry and Edge Transport Stability:} \texttt{mac\_ollama} (4B) and \texttt{xiaomi\_llama\_server} (1.7B) differ in capacity, context budget (4096 vs.\ 2048), JSON schema enforcement, and USB/ADB stability under longer queues.
-\item \textbf{Conservatism vs.\ Over-Answering:} On \texttt{v2} distractors, \texttt{qwen3:4b} answered sparingly ($12.5\%$ in pilot), whereas \texttt{qwen3-1.7b} answered $100\%$ of cases with high unsupported-answer rates.
-\item \textbf{Residual Structural Separability and Pending Review:} Pure surface-length cues dropped to chance ($0.46$--$0.48$), but composite structural counts retain $0.68$ separability, and the 24-case blinded human audit remains pending.
+\item \textbf{Verbalized Confidence Degeneracy:} Both tested checkpoints produced nearly constant scalar JSON confidences ($0.95$--$0.99$), motivating the Z3 symbolic witness and behavioral gates introduced in \texttt{v3}.
+\item \textbf{Three-Way Capacity vs.\ Hardware Coverage:} While \texttt{v3} live runs compared \texttt{Mac 4B} and \texttt{Mac 1.7B} directly on identical hardware, live \texttt{v3} execution on \texttt{xiaomi\_llama\_server} ($1.7\text{B}$) remains to be re-run alongside the \texttt{v2} Xiaomi baseline when the phone worker is active.
+\item \textbf{Conservatism vs.\ Over-Answering:} On \texttt{v2} distractors, \texttt{qwen3:4b} answered sparingly ($12.5\%$ in \texttt{v2} pilot), whereas \texttt{qwen3:1.7b} answered $100\%$ of \texttt{v3} pilot scenarios with $0.500$ unsafe clearances unless gated by Z3.
+\item \textbf{Shortcut Evolution and Pending Human Review:} While \texttt{v2} retained $0.68$ composite structural separability, \texttt{v3} closed all surface and composite shortcut classifiers to exact chance ($0.500$); however, the 24-case blinded human audit remains \texttt{"pending"} prior to protocol freeze.
 \item \textbf{Synthetic Institutional Scope:} Results reflect deterministic administrative assurance scenarios and do not generalize directly to open-world intelligence or real-world operations.
 \end{enumerate}
 
 \section*{Data, Code Availability, and Acknowledgments}
-All source code, \texttt{v2}/\texttt{v3} synthetic benchmark splits, 43 automated \texttt{pytest} verification tests, and audit artifacts are available at \url{https://github.com/z5rcnws7bz-eng/aegis}. OpenAI Codex, Anthropic Claude, and Google Gemini (via Antigravity) assisted with engineering, statistical auditing, and manuscript preparation; all code, statistical estimators, and experimental outputs were verified by the author and the automated test suite.
+All source code, \texttt{v2}/\texttt{v3} synthetic benchmark splits, 43 automated \texttt{pytest} verification tests, and \texttt{v3} ablation artifacts are available under the MIT License at \url{https://github.com/z5rcnws7bz-eng/aegis}. OpenAI Codex, Anthropic Claude, and Google Gemini (via Antigravity) assisted with engineering, statistical auditing, and manuscript preparation; all code, statistical estimators, and experimental outputs were verified by the author and the automated test suite.
 
 \bibliographystyle{plainnat}
 \bibliography{references}

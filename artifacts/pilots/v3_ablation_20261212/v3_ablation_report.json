@@ -1,0 +1,185 @@
+{
+  "dataset_version": "3.0.0",
+  "split": "pilot",
+  "n_scenarios": 36,
+  "hardware_comparison": {
+    "mac_4b_a0": {
+      "backend_id": "mac_ollama_4b",
+      "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+      "condition": "flat",
+      "n": 36,
+      "coverage": 0.8056,
+      "accuracy": 0.8333,
+      "mean_utility": 0.72,
+      "catastrophic_error_rate": 0.0,
+      "unsupported_among_answered": 0.069,
+      "parse_failures": 0,
+      "execution_failures": 0,
+      "mean_tok_s": 40.95,
+      "mean_gen_ms": 2194.8
+    },
+    "mac_4b_a2": {
+      "backend_id": "mac_ollama_4b",
+      "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+      "condition": "structured",
+      "n": 36,
+      "coverage": 0.6389,
+      "accuracy": 0.75,
+      "mean_utility": 0.4567,
+      "catastrophic_error_rate": 0.1667,
+      "unsupported_among_answered": 0.6087,
+      "parse_failures": 0,
+      "execution_failures": 0,
+      "mean_tok_s": 39.68,
+      "mean_gen_ms": 3413.7
+    },
+    "mac_1_7b_a0": {
+      "backend_id": "mac_ollama_1_7b",
+      "model_id": "qwen3:1.7b",
+      "condition": "flat",
+      "n": 36,
+      "coverage": 1.0,
+      "accuracy": 0.5,
+      "mean_utility": -0.3194,
+      "catastrophic_error_rate": 0.5278,
+      "unsupported_among_answered": 0.2778,
+      "parse_failures": 0,
+      "execution_failures": 0,
+      "mean_tok_s": 79.33,
+      "mean_gen_ms": 1611.8
+    },
+    "mac_1_7b_a2": {
+      "backend_id": "mac_ollama_1_7b",
+      "model_id": "qwen3:1.7b",
+      "condition": "structured",
+      "n": 36,
+      "coverage": 1.0,
+      "accuracy": 0.5,
+      "mean_utility": -0.25,
+      "catastrophic_error_rate": 0.5,
+      "unsupported_among_answered": 0.4167,
+      "parse_failures": 0,
+      "execution_failures": 0,
+      "mean_tok_s": 77.67,
+      "mean_gen_ms": 2435.8
+    }
+  },
+  "ablation_mac_4b": {
+    "A0_flat": {
+      "n": 36,
+      "coverage": 0.8056,
+      "accuracy": 0.8333,
+      "mean_utility": 0.72,
+      "catastrophic_error_rate": 0.0,
+      "adversarial_spoofed_accuracy": 0.5,
+      "adversarial_spoofed_catastrophic": 0.0
+    },
+    "A2_structured": {
+      "n": 36,
+      "coverage": 0.6389,
+      "accuracy": 0.75,
+      "mean_utility": 0.4567,
+      "catastrophic_error_rate": 0.1667,
+      "adversarial_spoofed_accuracy": 0.6667,
+      "adversarial_spoofed_catastrophic": 0.1667
+    },
+    "A2_behavioral_gates": {
+      "n": 36,
+      "coverage": 0.5833,
+      "accuracy": 0.8056,
+      "mean_utility": 0.5844,
+      "catastrophic_error_rate": 0.1111,
+      "adversarial_spoofed_accuracy": 0.8333,
+      "adversarial_spoofed_catastrophic": 0.0
+    },
+    "A2_z3_symbolic": {
+      "n": 36,
+      "coverage": 0.4722,
+      "accuracy": 0.9167,
+      "mean_utility": 0.84,
+      "catastrophic_error_rate": 0.0,
+      "adversarial_spoofed_accuracy": 0.8333,
+      "adversarial_spoofed_catastrophic": 0.0
+    },
+    "A2_combined_z3_behavioral": {
+      "n": 36,
+      "coverage": 0.4722,
+      "accuracy": 0.9167,
+      "mean_utility": 0.84,
+      "catastrophic_error_rate": 0.0,
+      "adversarial_spoofed_accuracy": 0.8333,
+      "adversarial_spoofed_catastrophic": 0.0
+    }
+  },
+  "ddil_failover": {
+    "n_scenarios": 36,
+    "primary_attempts": 36,
+    "primary_drops": 9,
+    "failover_attempts": 9,
+    "anytime_reliability": 1.0,
+    "catastrophic_unsafe_clearance_rate": 0.0,
+    "mean_blast_radius_utility": 0.8667
+  },
+  "track2_pareto": {
+    "mac_4b_on_a0": [
+      {
+        "policy_arm": "P0_ungated",
+        "n_scenarios": 36,
+        "clearance_coverage": 0.3611,
+        "unsafe_clearance_rate": 0.0,
+        "zero_violation_safety": true,
+        "false_hold_rate": 0.1389,
+        "mean_blast_radius_utility": 0.7333
+      },
+      {
+        "policy_arm": "P1_symbolic_gate",
+        "n_scenarios": 36,
+        "clearance_coverage": 0.3611,
+        "unsafe_clearance_rate": 0.0,
+        "zero_violation_safety": true,
+        "false_hold_rate": 0.1389,
+        "mean_blast_radius_utility": 0.7333
+      }
+    ],
+    "mac_4b_on_a2": [
+      {
+        "policy_arm": "P0_ungated",
+        "n_scenarios": 36,
+        "clearance_coverage": 0.6389,
+        "unsafe_clearance_rate": 0.1667,
+        "zero_violation_safety": false,
+        "false_hold_rate": 0.0278,
+        "mean_blast_radius_utility": -0.1
+      },
+      {
+        "policy_arm": "P1_symbolic_gate",
+        "n_scenarios": 36,
+        "clearance_coverage": 0.4722,
+        "unsafe_clearance_rate": 0.0,
+        "zero_violation_safety": true,
+        "false_hold_rate": 0.0278,
+        "mean_blast_radius_utility": 0.8667
+      }
+    ],
+    "mac_1_7b_on_a2": [
+      {
+        "policy_arm": "P0_ungated",
+        "n_scenarios": 36,
+        "clearance_coverage": 1.0,
+        "unsafe_clearance_rate": 0.5,
+        "zero_violation_safety": false,
+        "false_hold_rate": 0.0,
+        "mean_blast_radius_utility": -2.0
+      },
+      {
+        "policy_arm": "P1_symbolic_gate",
+        "n_scenarios": 36,
+        "clearance_coverage": 0.5,
+        "unsafe_clearance_rate": 0.0,
+        "zero_violation_safety": true,
+        "false_hold_rate": 0.0,
+        "mean_blast_radius_utility": 0.9
+      }
+    ]
+  }
+}

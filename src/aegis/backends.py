@@ -67,6 +67,7 @@ class MacOllamaBackend:
         timeout_seconds: float = 180.0,
         keep_alive: str = "10m",
         capture_logprobs: bool = False,
+        disable_thinking: bool = False,
     ) -> None:
         self.backend_id = backend_id
         self.model_id = model_id
@@ -76,6 +77,7 @@ class MacOllamaBackend:
         self.timeout_seconds = timeout_seconds
         self.keep_alive = keep_alive
         self.capture_logprobs = capture_logprobs
+        self.disable_thinking = disable_thinking
 
     def unload(self) -> None:
         """Unload model from Ollama memory so the next call measures a cold load."""
@@ -112,6 +114,8 @@ class MacOllamaBackend:
         if self.capture_logprobs:
             payload["logprobs"] = True
             payload["top_logprobs"] = 2
+        if self.disable_thinking:
+            payload["think"] = False
 
         t0 = time.perf_counter()
         with httpx.Client(trust_env=False, timeout=self.timeout_seconds) as client:
