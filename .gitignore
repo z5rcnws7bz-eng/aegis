@@ -24,3 +24,4 @@ artifacts/dry_runs/
 data/generated/
 artifacts/figures/*.png
 artifacts/figures/*.pdf
+manuscript/build/

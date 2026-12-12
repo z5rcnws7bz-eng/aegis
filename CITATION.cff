@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this pre-freeze benchmark, verification suite, or manuscript, please cite it as below."
+title: "Wartime Reliability and Assurance of Autonomous AI Agents Under Incomplete, Contradictory, and Time-Varying Operational Data"
+authors:
+  - family-names: "Roman"
+    given-names: "Jace E."
+    email: "jace@qevora.dev"
+version: "0.2.0-prefreeze"
+date-released: "2026-12-12"
+repository-code: "https://github.com/z5rcnws7bz-eng/aegis"
+keywords:
+  - "AI agent reliability"
+  - "selective abstention"
+  - "evidence provenance"
+  - "knowledge conflicts"
+  - "pre-registered benchmark"
