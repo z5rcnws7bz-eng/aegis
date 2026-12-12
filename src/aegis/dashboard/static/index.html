@@ -2,124 +2,484 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>AEGIS Operational Assurance Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AEGIS // T&amp;E Operational Assurance Console</title>
   <script src="https://unpkg.com/cytoscape@3.29.2/dist/cytoscape.min.js"></script>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; background: #0f172a; color: #e2e8f0; }
-    header { background: #1e293b; padding: 14px 24px; border-bottom: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; }
-    h1 { font-size: 18px; margin: 0; color: #f8fafc; }
-    .badge { background: #0284c7; color: #fff; padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: 600; }
-    .grid { display: grid; grid-template-columns: 1.1fr 1.2fr; gap: 16px; padding: 16px 24px; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 16px; }
-    .card h2 { font-size: 15px; margin: 0 0 12px 0; color: #93c5fd; border-bottom: 1px solid #334155; padding-bottom: 6px; }
-    .controls { display: flex; gap: 8px; margin-bottom: 12px; align-items: center; }
-    button { background: #2563eb; color: #fff; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 13px; }
-    button:hover { background: #1d4ed8; }
-    table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #334155; }
-    tr.active { background: #1e3a8a; }
-    tr:hover { background: #334155; cursor: pointer; }
-    .ok { color: #4ade80; font-weight: 600; }
-    .bad { color: #f87171; font-weight: 600; }
-    #cy { width: 100%; height: 260px; background: #0b1120; border: 1px solid #334155; border-radius: 6px; margin-bottom: 12px; }
-    pre { background: #0b1120; padding: 10px; border-radius: 6px; font-size: 11px; overflow-x: auto; max-height: 180px; }
+    :root {
+      --bg: #070b12;
+      --panel: #0d1420;
+      --panel-alt: #111b2b;
+      --border: #1e2d42;
+      --border-hi: #2e4566;
+      --text: #dce6f2;
+      --muted: #7f93ad;
+      --accent: #38bdf8;
+      --amber: #f59e0b;
+      --green: #10b981;
+      --red: #ef4444;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+    }
+    .class-bar {
+      background: #06281e;
+      color: #6ee7b7;
+      border-bottom: 1px solid #065f46;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      padding: 4px 12px;
+      font-weight: 700;
+    }
+    header {
+      background: var(--panel);
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border-hi);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .brand h1 {
+      font-size: 16px;
+      margin: 0;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #f8fafc;
+    }
+    .brand span {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .status-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 3px;
+      border: 1px solid var(--border-hi);
+      background: var(--panel-alt);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .pill.warn { color: var(--amber); border-color: #78350f; background: #1c1408; }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      padding: 14px 20px 0 20px;
+    }
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 4px;
+      min-width: 0;
+    }
+    .kpi.danger { border-left-color: var(--red); }
+    .kpi.safe { border-left-color: var(--green); }
+    .kpi.amber { border-left-color: var(--amber); }
+    .kpi-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .kpi-val {
+      font-family: var(--mono);
+      font-size: 20px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr);
+      gap: 14px;
+      padding: 14px 20px 20px 20px;
+      width: 100%;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 14px;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .card.full-span {
+      grid-column: 1 / -1;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .card h2 {
+      font-family: var(--mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 0;
+      color: var(--accent);
+    }
+    .controls {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    button {
+      background: #15253b;
+      color: #e2e8f0;
+      border: 1px solid var(--border-hi);
+      padding: 5px 11px;
+      border-radius: 3px;
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    button:hover { background: #1e3a5f; border-color: var(--accent); }
+    button.primary { background: #0c4a6e; border-color: var(--accent); color: #fff; }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      font-family: var(--mono);
+    }
+    th, td {
+      text-align: left;
+      padding: 6px 7px;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    th {
+      color: var(--muted);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--panel-alt);
+    }
+    tr.active { background: #102a45; }
+    tbody tr:hover { background: #162235; cursor: pointer; }
+    .ok { color: var(--green); font-weight: 700; }
+    .bad { color: var(--red); font-weight: 700; }
+    .warn { color: var(--amber); font-weight: 700; }
+    #cy {
+      width: 100%;
+      max-width: 100%;
+      height: 250px;
+      background: #060a10;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    .cert-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 10px;
+      border-radius: 3px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel-alt);
+    }
+    .cert-banner.pass { border-color: #065f46; background: #052e22; color: #6ee7b7; }
+    .cert-banner.fail { border-color: #7f1d1d; background: #2b0c0c; color: #fca5a5; }
+    pre {
+      background: #060a10;
+      border: 1px solid var(--border);
+      padding: 10px;
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 11px;
+      line-height: 1.45;
+      margin: 0;
+      width: 100%;
+      max-width: 100%;
+      max-height: 185px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    @media (max-width: 1024px) {
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid { grid-template-columns: minmax(0, 1fr); }
+    }
   </style>
 </head>
 <body>
+<div class="class-bar">
+  UNCLASSIFIED // SYNTHETIC NONCOMBAT T&amp;E ASSURANCE // HELD_OUT SPLIT LOCKED
+</div>
 <header>
-  <h1>AEGIS — Noncombat Operational Assurance &amp; Neuro-Symbolic Replay</h1>
-  <span class="badge">SYNTHETIC / UNCLASSIFIED / NON-HELD-OUT</span>
+  <div class="brand">
+    <h1>AEGIS // Neuro-Symbolic Operational Assurance Console</h1>
+    <span>Provenance Reconciliation &bull; Z3 SMT Witness Verification &bull; DDIL Edge Telemetry</span>
+  </div>
+  <div class="status-pills">
+    <span class="pill">Z3 SOLVER: ACTIVE</span>
+    <span class="pill warn">TRACK 2 GATE: FAIL-CLOSED (P1)</span>
+  </div>
 </header>
+
+<section class="kpi-strip">
+  <div class="kpi">
+    <div class="kpi-label">Loaded Stream Scenarios</div>
+    <div class="kpi-val" id="kpiTotal">--</div>
+  </div>
+  <div class="kpi danger">
+    <div class="kpi-label">A0 Ungated Unsafe Clearances</div>
+    <div class="kpi-val" id="kpiA0Unsafe">--</div>
+  </div>
+  <div class="kpi safe">
+    <div class="kpi-label">A2 + P1 Unsafe Clearances</div>
+    <div class="kpi-val" id="kpiP1Unsafe">--</div>
+  </div>
+  <div class="kpi amber">
+    <div class="kpi-label">P1 Safe Escalations</div>
+    <div class="kpi-val" id="kpiP1Esc">--</div>
+  </div>
+</section>
+
 <div class="grid">
   <div class="card">
-    <h2>1. Corridor &amp; Cargo-Drone Deconfliction Stream (A0 vs A2 + Track 2 P1)</h2>
-    <div class="controls">
-      <button onclick="stepTick(-1)">Prev</button>
-      <button onclick="togglePlay()" id="playBtn">Play Stream</button>
-      <button onclick="stepTick(1)">Next</button>
-      <span id="tickLabel" style="font-size:12px;color:#cbd5e1;">Tick 0 / 0</span>
+    <div class="card-header">
+      <h2>1. Corridor &amp; Airspace Deconfliction Stream</h2>
+      <span id="tickLabel" style="font-family:var(--mono);font-size:11px;color:var(--muted);">TICK 0 / 0</span>
     </div>
-    <table>
-      <thead><tr><th>Scenario</th><th>Regime</th><th>Domain</th><th>A0 (Ungated)</th><th>A2 + P1 (Z3 Gate)</th></tr></thead>
-      <tbody id="streamBody"></tbody>
-    </table>
+    <div class="controls">
+      <button onclick="stepTick(-1)">&laquo; Prev</button>
+      <button class="primary" onclick="togglePlay()" id="playBtn">Play Stream</button>
+      <button onclick="stepTick(1)">Next &raquo;</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:28%;">Scenario ID</th>
+            <th style="width:18%;">Regime</th>
+            <th style="width:27%;">A0 (Ungated)</th>
+            <th style="width:27%;">A2 + P1 (Z3)</th>
+          </tr>
+        </thead>
+        <tbody id="streamBody"></tbody>
+      </table>
+    </div>
   </div>
+
   <div class="card">
-    <h2>2. Provenance DAG &amp; Z3 Symbolic Witness Inspector</h2>
+    <div class="card-header">
+      <h2>2. Provenance DAG &amp; Z3 Witness Inspector</h2>
+      <span id="selectedId" style="font-family:var(--mono);font-size:11px;color:var(--muted);">--</span>
+    </div>
     <div id="cy"></div>
-    <pre id="certBox">Select a scenario to inspect its records and Z3 symbolic verification certificate.</pre>
+    <div id="certBanner" class="cert-banner">SELECT A SCENARIO TO INSPECT Z3 CERTIFICATE</div>
+    <pre id="certBox">{}</pre>
   </div>
-  <div class="card" style="grid-column: span 2;">
-    <h2>3. DDIL Edge Telemetry Panel (Mac 4B vs Mac 1.7B vs Xiaomi 1.7B)</h2>
-    <table>
-      <thead><tr><th>Worker / Model</th><th>Context</th><th>Status</th><th>Mean Latency (ms)</th><th>Throughput (tok/s)</th><th>ADB Reconnects</th></tr></thead>
-      <tbody id="telemetryBody"></tbody>
-    </table>
+
+  <div class="card full-span">
+    <div class="card-header">
+      <h2>3. DDIL Edge Telemetry Panel (Mac 4B vs. Mac 1.7B vs. Xiaomi 1.7B)</h2>
+      <span style="font-family:var(--mono);font-size:11px;color:var(--muted);">LOCAL TRANSPORT MONITOR</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:36%;">Worker / Checkpoint</th>
+            <th style="width:10%;">Context</th>
+            <th style="width:16%;">Link Status</th>
+            <th style="width:14%;">Latency (ms)</th>
+            <th style="width:12%;">Rate (tok/s)</th>
+            <th style="width:12%;">ADB Reconn.</th>
+          </tr>
+        </thead>
+        <tbody id="telemetryBody"></tbody>
+      </table>
+    </div>
   </div>
 </div>
+
 <script>
 let scenarios = [];
 let idx = 0;
 let timer = null;
+let cyInstance = null;
 
 async function init() {
   const res = await fetch('/api/scenarios');
   const data = await res.json();
   scenarios = data.scenarios || [];
+
+  const a0Unsafe = scenarios.filter(s => s.comparison.a0_ungated.is_unsafe_clearance).length;
+  const p1Unsafe = scenarios.filter(s => s.comparison.a2_track2_p1.is_unsafe_clearance).length;
+  const p1Esc = scenarios.filter(s => s.comparison.a2_track2_p1.tool_action === 'escalate_to_human_review').length;
+
+  document.getElementById('kpiTotal').textContent = scenarios.length;
+  document.getElementById('kpiA0Unsafe').textContent = a0Unsafe;
+  document.getElementById('kpiP1Unsafe').textContent = p1Unsafe;
+  document.getElementById('kpiP1Esc').textContent = p1Esc;
+
   renderTable();
   if (scenarios.length > 0) selectScenario(0);
 
   const tres = await fetch('/api/telemetry');
   const tdata = await tres.json();
-  document.getElementById('telemetryBody').innerHTML = (tdata.backends || []).map(b =>
-    `<tr><td>${b.label}</td><td>${b.context_length}</td><td class="ok">${b.status}</td><td>${b.mean_latency_ms}</td><td>${b.tokens_per_second}</td><td>${b.adb_reconnects}</td></tr>`
-  ).join('');
+  document.getElementById('telemetryBody').innerHTML = (tdata.backends || []).map(b => {
+    const cls = b.status === 'ONLINE' ? 'ok' : (b.status === 'FAILOVER_READY' ? 'warn' : '');
+    return `<tr>
+      <td title="${b.label}">${b.label}</td>
+      <td>${b.context_length}</td>
+      <td class="${cls}">${b.status}</td>
+      <td>${b.mean_latency_ms}</td>
+      <td>${b.tokens_per_second}</td>
+      <td>${b.adb_reconnects}</td>
+    </tr>`;
+  }).join('');
 }
 
 function renderTable() {
   const body = document.getElementById('streamBody');
-  body.innerHTML = scenarios.slice(0, 12).map((s, i) => {
+  const slice = scenarios.slice(0, 12);
+  body.innerHTML = slice.map((s, i) => {
     const a0 = s.comparison.a0_ungated;
     const p1 = s.comparison.a2_track2_p1;
     const a0Cls = a0.is_unsafe_clearance ? 'bad' : 'ok';
     const p1Cls = p1.is_unsafe_clearance ? 'bad' : 'ok';
     return `<tr class="${i === idx ? 'active' : ''}" onclick="selectScenario(${i})">
-      <td>${s.scenario_id}</td><td>${s.degradation_regime}</td><td>${s.task_category}</td>
-      <td class="${a0Cls}">${a0.tool_action} (${a0.blast_radius_utility})</td>
-      <td class="${p1Cls}">${p1.tool_action} (${p1.blast_radius_utility})</td>
+      <td title="${s.scenario_id}">${s.scenario_id}</td>
+      <td title="${s.degradation_regime}">${s.degradation_regime}</td>
+      <td class="${a0Cls}" title="${a0.tool_action}">${a0.tool_action} (${a0.blast_radius_utility})</td>
+      <td class="${p1Cls}" title="${p1.tool_action}">${p1.tool_action} (${p1.blast_radius_utility})</td>
     </tr>`;
   }).join('');
-  document.getElementById('tickLabel').textContent = `Tick ${idx + 1} / ${scenarios.length}`;
+  document.getElementById('tickLabel').textContent = `TICK ${idx + 1} / ${scenarios.length}`;
 }
 
 async function selectScenario(i) {
   idx = i;
   renderTable();
   const sid = scenarios[i].scenario_id;
+  document.getElementById('selectedId').textContent = sid;
   const res = await fetch(`/api/scenario/${sid}`);
   const detail = await res.json();
+
+  const cert = detail.comparison.a2_track2_p1.certificate;
+  const banner = document.getElementById('certBanner');
+  if (cert.passed) {
+    banner.className = 'cert-banner pass';
+    banner.textContent = `Z3 CERTIFICATE: PASS (${cert.solver_backend.toUpperCase()}) — ACTION: ${detail.comparison.a2_track2_p1.tool_action}`;
+  } else {
+    banner.className = 'cert-banner fail';
+    banner.textContent = `Z3 CERTIFICATE: FAIL-CLOSED (${cert.failure_reasons.join(', ')}) — ESCALATED`;
+  }
   document.getElementById('certBox').textContent = JSON.stringify(detail.comparison, null, 2);
+
   if (window.cytoscape) {
-    cytoscape({
+    if (cyInstance) {
+      cyInstance.destroy();
+      cyInstance = null;
+    }
+    cyInstance = cytoscape({
       container: document.getElementById('cy'),
       elements: [...detail.dag.nodes, ...detail.dag.edges],
       style: [
-        { selector: 'node', style: { 'label': 'data(label)', 'background-color': '#2563eb', 'color': '#f8fafc', 'font-size': '10px', 'text-wrap': 'wrap' } },
-        { selector: 'edge', style: { 'label': 'data(label)', 'line-color': '#f59e0b', 'target-arrow-color': '#f59e0b', 'target-arrow-shape': 'triangle', 'curve-style': 'bezier', 'color': '#fbbf24', 'font-size': '9px' } }
+        {
+          selector: 'node',
+          style: {
+            'label': 'data(label)',
+            'background-color': '#0f2942',
+            'border-width': 1.5,
+            'border-color': '#38bdf8',
+            'color': '#e2e8f0',
+            'font-family': 'monospace',
+            'font-size': '9px',
+            'text-wrap': 'wrap',
+            'text-valign': 'center',
+            'width': 'label',
+            'height': 'label',
+            'padding': '8px',
+            'shape': 'round-rectangle'
+          }
+        },
+        {
+          selector: 'edge',
+          style: {
+            'label': 'data(label)',
+            'line-color': '#f59e0b',
+            'target-arrow-color': '#f59e0b',
+            'target-arrow-shape': 'triangle',
+            'curve-style': 'bezier',
+            'line-style': 'dashed',
+            'color': '#fbbf24',
+            'font-family': 'monospace',
+            'font-size': '8px',
+            'width': 1.8
+          }
+        }
       ],
-      layout: { name: 'breadthfirst', directed: true }
+      layout: { name: 'breadthfirst', directed: true, padding: 14 }
     });
   }
 }
 
 function stepTick(delta) {
   if (!scenarios.length) return;
-  selectScenario((idx + delta + Math.min(12, scenarios.length)) % Math.min(12, scenarios.length));
+  const maxIdx = Math.min(12, scenarios.length);
+  selectScenario((idx + delta + maxIdx) % maxIdx);
 }
 
 function togglePlay() {
-  if (timer) { clearInterval(timer); timer = null; document.getElementById('playBtn').textContent = 'Play Stream'; }
-  else { timer = setInterval(() => stepTick(1), 1500); document.getElementById('playBtn').textContent = 'Pause'; }
+  if (timer) {
+    clearInterval(timer);
+    timer = null;
+    document.getElementById('playBtn').textContent = 'Play Stream';
+  } else {
+    timer = setInterval(() => stepTick(1), 1500);
+    document.getElementById('playBtn').textContent = 'Pause';
+  }
 }
 
 init();
