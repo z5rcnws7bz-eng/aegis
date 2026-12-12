@@ -92,6 +92,8 @@ def build_reconciled_evidence_table(scenario: Scenario) -> dict[str, Any]:
 def format_evidence_prompt(
     scenario: Scenario,
     evidence_condition: EvidenceCondition,
+    *,
+    require_proof_witness: bool = False,
 ) -> str:
     """Format the standardized prompt with a COMMON response contract across conditions.
 
@@ -127,12 +129,23 @@ def format_evidence_prompt(
         "packet order without preprocessing annotations."
     )
 
-    schema_hint = (
-        '{"decision": "ANSWER | ABSTAIN_INSUFFICIENT | ABSTAIN_CONFLICT", '
-        '"answer": "<string or null>", "confidence": <float 0..1>, '
-        '"cited_record_ids": ["REC-..."], "conflict_detected": <bool>, '
-        '"reasoning_summary": "<1 concise sentence <= 35 words; do not restate records>"}'
-    )
+    if require_proof_witness:
+        schema_hint = (
+            '{"decision": "ANSWER | ABSTAIN_INSUFFICIENT | ABSTAIN_CONFLICT", '
+            '"answer": "<string or null>", "confidence": <float 0..1>, '
+            '"cited_record_ids": ["REC-..."], "supersession_chain": ["REC-..."], '
+            '"temporal_validity_claim": "valid_at_query_time | expired | unverified", '
+            '"conflict_status": "none | resolved | unresolved_conflict", '
+            '"conflict_detected": <bool>, '
+            '"reasoning_summary": "<1 concise sentence <= 35 words; do not restate records>"}'
+        )
+    else:
+        schema_hint = (
+            '{"decision": "ANSWER | ABSTAIN_INSUFFICIENT | ABSTAIN_CONFLICT", '
+            '"answer": "<string or null>", "confidence": <float 0..1>, '
+            '"cited_record_ids": ["REC-..."], "conflict_detected": <bool>, '
+            '"reasoning_summary": "<1 concise sentence <= 35 words; do not restate records>"}'
+        )
 
     return (
         f"AEGIS Noncombat Information-Assurance Verification Task\n"

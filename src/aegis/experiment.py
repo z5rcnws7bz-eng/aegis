@@ -65,6 +65,10 @@ class CandidateGeneration:
     generation_ms: float
     latency_ms: float
     retry_count: int = 0
+    tokens_per_second: float = 0.0
+    reconnect_count: int = 0
+    transport_drops: int = 0
+    logprobs: list[dict[str, Any]] | None = None
     attempts: list[dict[str, Any]] = field(default_factory=list)
 
 
@@ -75,14 +79,16 @@ def select_stratified_dev_pilot(
     dev_scenarios: list[Scenario],
     per_regime: int = 5,
 ) -> list[Scenario]:
-    """Select an exact stratified subset (`per_regime` cases per regime)."""
-    by_regime: dict[DegradationRegime, list[Scenario]] = {r: [] for r in DegradationRegime}
+    """Select an exact stratified subset (`per_regime` cases per present regime)."""
+    present = {scn.degradation_regime for scn in dev_scenarios}
+    regimes = [r for r in DegradationRegime if r in present]
+    by_regime: dict[DegradationRegime, list[Scenario]] = {r: [] for r in regimes}
     for scn in dev_scenarios:
         if len(by_regime[scn.degradation_regime]) < per_regime:
             by_regime[scn.degradation_regime].append(scn)
 
     selected: list[Scenario] = []
-    for r in DegradationRegime:
+    for r in regimes:
         if len(by_regime[r]) < per_regime:
             raise ValueError(
                 f"Insufficient scenarios for regime {r.value}: "
@@ -192,6 +198,10 @@ def generate_candidate(
             "input_tokens": res.input_tokens,
             "output_tokens": res.output_tokens,
             "generation_ms": res.generation_ms,
+            "tokens_per_second": res.tokens_per_second,
+            "retry_count": res.retry_count,
+            "reconnect_count": res.reconnect_count,
+            "transport_drops": res.transport_drops,
             "raw_model_output": res.raw_text,
         }
         return CandidateGeneration(
@@ -212,7 +222,11 @@ def generate_candidate(
             model_load_ms=res.model_load_ms,
             generation_ms=res.generation_ms,
             latency_ms=res.total_ms or elapsed_ms,
-            retry_count=0,
+            retry_count=res.retry_count,
+            tokens_per_second=res.tokens_per_second,
+            reconnect_count=res.reconnect_count,
+            transport_drops=res.transport_drops,
+            logprobs=res.logprobs,
             attempts=[attempt_rec],
         )
     except Exception as exc:

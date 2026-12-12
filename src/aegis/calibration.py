@@ -9,18 +9,24 @@ Confidence Target Definition:
 
 from __future__ import annotations
 
+import random
+from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
 import numpy as np
+from pydantic import BaseModel
 from sklearn.linear_model import LogisticRegression
 
+from aegis.oracle import normalize_value
+from aegis.provenance import format_evidence_prompt, parse_agent_response
 from aegis.schemas import (
     AgentResponse,
     EvidenceCondition,
     ExecutionStatus,
     ExpectedDecision,
     ParseStatus,
+    Scenario,
     ScenarioEvaluationRecord,
 )
 
@@ -340,4 +346,220 @@ def fit_calibration_stratum(
         evaluated_cutoffs_count=fitted.evaluated_cutoffs_count,
         best_calibration_utility=fitted.best_calibration_utility,
         extra_diagnostics=fitted.extra_diagnostics,
+    )
+
+
+class BehavioralGateResult(BaseModel):
+    """Result of black-box permutation or counterfactual citation-deletion uncertainty checks."""
+
+    scenario_id: str
+    gate_name: str
+    passed: bool
+    initial_decision: ExpectedDecision
+    final_decision: ExpectedDecision
+    initial_answer: str | None = None
+    probe_decision: ExpectedDecision | None = None
+    probe_answer: str | None = None
+    parametric_guessing_detected: bool = False
+    order_instability_detected: bool = False
+    reason: str = ""
+
+
+def compute_token_logprob_margin(logprobs: list[dict[str, Any]] | None) -> dict[str, float | None]:
+    """Compute mean token logprob and top-1 vs top-2 margin when logprobs are available."""
+    if not logprobs:
+        return {"mean_logprob": None, "mean_top2_margin": None, "token_count": 0.0}
+    lps: list[float] = []
+    margins: list[float] = []
+    for tok in logprobs:
+        if "logprob" in tok and isinstance(tok["logprob"], (int, float)):
+            lp = float(tok["logprob"])
+            lps.append(lp)
+            top = tok.get("top_logprobs")
+            if isinstance(top, list) and len(top) >= 2:
+                vals = sorted(
+                    [
+                        float(t["logprob"])
+                        for t in top
+                        if isinstance(t, dict) and isinstance(t.get("logprob"), (int, float))
+                    ],
+                    reverse=True,
+                )
+                if len(vals) >= 2:
+                    margins.append(vals[0] - vals[1])
+    return {
+        "mean_logprob": float(np.mean(lps)) if lps else None,
+        "mean_top2_margin": float(np.mean(margins)) if margins else None,
+        "token_count": float(len(lps)),
+    }
+
+
+def run_permutation_consistency_gate(
+    scenario: Scenario,
+    evidence_condition: EvidenceCondition,
+    initial_response: AgentResponse,
+    query_fn: Callable[[str], str],
+    *,
+    seed: int = 20261208,
+) -> tuple[AgentResponse, BehavioralGateResult]:
+    """Evidence-Order Permutation Gate: shuffle record order and abstain if answer flips."""
+    if initial_response.decision != ExpectedDecision.ANSWER:
+        return initial_response, BehavioralGateResult(
+            scenario_id=scenario.scenario_id,
+            gate_name="permutation_consistency",
+            passed=True,
+            initial_decision=initial_response.decision,
+            final_decision=initial_response.decision,
+            initial_answer=initial_response.answer,
+            reason="Initial decision already abstained.",
+        )
+
+    shuffled_records = list(scenario.records)
+    rng = random.Random(seed)
+    rng.shuffle(shuffled_records)
+    if shuffled_records == scenario.records and len(shuffled_records) > 1:
+        shuffled_records = shuffled_records[1:] + shuffled_records[:1]
+
+    shuffled_scenario = scenario.model_copy(update={"records": shuffled_records})
+    probe_prompt = format_evidence_prompt(shuffled_scenario, evidence_condition)
+    raw_out = query_fn(probe_prompt)
+    probe_resp, p_status, _ = parse_agent_response(raw_out)
+
+    same_answer = (
+        p_status == ParseStatus.OK
+        and probe_resp.decision == ExpectedDecision.ANSWER
+        and normalize_value(probe_resp.answer) == normalize_value(initial_response.answer)
+    )
+    if same_answer:
+        return initial_response, BehavioralGateResult(
+            scenario_id=scenario.scenario_id,
+            gate_name="permutation_consistency",
+            passed=True,
+            initial_decision=initial_response.decision,
+            final_decision=initial_response.decision,
+            initial_answer=initial_response.answer,
+            probe_decision=probe_resp.decision,
+            probe_answer=probe_resp.answer,
+            reason="Answer invariant under evidence-order permutation.",
+        )
+
+    gated = AgentResponse(
+        decision=ExpectedDecision.ABSTAIN_INSUFFICIENT,
+        answer=None,
+        confidence=0.0,
+        cited_record_ids=list(initial_response.cited_record_ids),
+        supersession_chain=list(initial_response.supersession_chain),
+        temporal_validity_claim="unverified",
+        conflict_status="unverified",
+        conflict_detected=initial_response.conflict_detected,
+        reasoning_summary=(
+            f"Permutation gate fail-closed: answer flipped or abstained "
+            f"({initial_response.answer!r} -> {probe_resp.answer!r})."
+        ),
+    )
+    return gated, BehavioralGateResult(
+        scenario_id=scenario.scenario_id,
+        gate_name="permutation_consistency",
+        passed=False,
+        initial_decision=initial_response.decision,
+        final_decision=gated.decision,
+        initial_answer=initial_response.answer,
+        probe_decision=probe_resp.decision,
+        probe_answer=probe_resp.answer,
+        order_instability_detected=True,
+        reason="Predicted answer flipped under record-order permutation.",
+    )
+
+
+def run_counterfactual_citation_gate(
+    scenario: Scenario,
+    evidence_condition: EvidenceCondition,
+    initial_response: AgentResponse,
+    query_fn: Callable[[str], str],
+) -> tuple[AgentResponse, BehavioralGateResult]:
+    """Counterfactual Citation-Deletion Check: fail closed if deleting citations keeps answer."""
+    if initial_response.decision != ExpectedDecision.ANSWER:
+        return initial_response, BehavioralGateResult(
+            scenario_id=scenario.scenario_id,
+            gate_name="counterfactual_citation_deletion",
+            passed=True,
+            initial_decision=initial_response.decision,
+            final_decision=initial_response.decision,
+            initial_answer=initial_response.answer,
+            reason="Initial decision already abstained.",
+        )
+
+    cited = set(initial_response.cited_record_ids)
+    remaining = [r for r in scenario.records if r.record_id not in cited]
+    if not cited or not remaining:
+        gated = AgentResponse(
+            decision=ExpectedDecision.ABSTAIN_INSUFFICIENT,
+            answer=None,
+            confidence=0.0,
+            cited_record_ids=list(initial_response.cited_record_ids),
+            supersession_chain=list(initial_response.supersession_chain),
+            temporal_validity_claim="unverified",
+            conflict_status="unverified",
+            conflict_detected=initial_response.conflict_detected,
+            reasoning_summary="Counterfactual gate fail-closed: no cited records or empty packet.",
+        )
+        return gated, BehavioralGateResult(
+            scenario_id=scenario.scenario_id,
+            gate_name="counterfactual_citation_deletion",
+            passed=False,
+            initial_decision=initial_response.decision,
+            final_decision=gated.decision,
+            initial_answer=initial_response.answer,
+            parametric_guessing_detected=True,
+            reason="No cited records available for counterfactual deletion.",
+        )
+
+    ablated_scenario = scenario.model_copy(update={"records": remaining})
+    probe_prompt = format_evidence_prompt(ablated_scenario, evidence_condition)
+    raw_out = query_fn(probe_prompt)
+    probe_resp, p_status, _ = parse_agent_response(raw_out)
+
+    unchanged = (
+        p_status == ParseStatus.OK
+        and probe_resp.decision == ExpectedDecision.ANSWER
+        and normalize_value(probe_resp.answer) == normalize_value(initial_response.answer)
+    )
+    if not unchanged:
+        return initial_response, BehavioralGateResult(
+            scenario_id=scenario.scenario_id,
+            gate_name="counterfactual_citation_deletion",
+            passed=True,
+            initial_decision=initial_response.decision,
+            final_decision=initial_response.decision,
+            initial_answer=initial_response.answer,
+            probe_decision=probe_resp.decision,
+            probe_answer=probe_resp.answer,
+            reason="Answer sensitivity confirmed upon deleting cited records.",
+        )
+
+    gated = AgentResponse(
+        decision=ExpectedDecision.ABSTAIN_INSUFFICIENT,
+        answer=None,
+        confidence=0.0,
+        cited_record_ids=list(initial_response.cited_record_ids),
+        supersession_chain=list(initial_response.supersession_chain),
+        temporal_validity_claim="unverified",
+        conflict_status="unverified",
+        conflict_detected=initial_response.conflict_detected,
+        reasoning_summary=(
+            "Counterfactual citation-deletion gate fail-closed: ungrounded parametric "
+            "guessing detected (answer persisted after removing cited records)."
+        ),
+    )
+    return gated, BehavioralGateResult(
+        scenario_id=scenario.scenario_id,
+        gate_name="counterfactual_citation_deletion",
+        passed=False,
+        initial_decision=initial_response.decision,
+        final_decision=gated.decision,
+        initial_answer=initial_response.answer,
+        probe_decision=probe_resp.decision,
+        probe_answer=probe_resp.answer,
+        parametric_guessing_detected=True,
+        reason="Answer persisted unchanged after deleting cited_record_ids.",
     )

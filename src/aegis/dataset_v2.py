@@ -387,8 +387,8 @@ def generate_v2_splits(
     """Generate AEGIS v2 disjoint dev, calibration, pilot, and held_out splits."""
     per_regime = scenarios_per_regime or V2_SCENARIOS_PER_REGIME
     rng = random.Random(seed)
-    categories = list(TaskCategory)
-    regimes = list(DegradationRegime)
+    categories = [c for c in TaskCategory if c != TaskCategory.AIRSPACE_DECONFLICTION]
+    regimes = [r for r in DegradationRegime if r != DegradationRegime.ADVERSARIAL_SPOOFED]
 
     splits_data: dict[SplitName, list[Scenario]] = {s: [] for s in SplitName}
     global_idx = 1

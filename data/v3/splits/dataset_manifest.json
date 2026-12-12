@@ -1,0 +1,20 @@
+{
+  "dataset_version": "3.0.0",
+  "splits": {
+    "dev": {
+      "count": 36,
+      "path": "/Users/romano/Aegis/data/v3/splits/dev.jsonl",
+      "answerable": 18
+    },
+    "calibration": {
+      "count": 48,
+      "path": "/Users/romano/Aegis/data/v3/splits/calibration.jsonl",
+      "answerable": 24
+    },
+    "pilot": {
+      "count": 36,
+      "path": "/Users/romano/Aegis/data/v3/splits/pilot.jsonl",
+      "answerable": 18
+    }
+  }
+}

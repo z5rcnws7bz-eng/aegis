@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AEGIS Operational Assurance Dashboard</title>
+  <script src="https://unpkg.com/cytoscape@3.29.2/dist/cytoscape.min.js"></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; background: #0f172a; color: #e2e8f0; }
+    header { background: #1e293b; padding: 14px 24px; border-bottom: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; }
+    h1 { font-size: 18px; margin: 0; color: #f8fafc; }
+    .badge { background: #0284c7; color: #fff; padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+    .grid { display: grid; grid-template-columns: 1.1fr 1.2fr; gap: 16px; padding: 16px 24px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 16px; }
+    .card h2 { font-size: 15px; margin: 0 0 12px 0; color: #93c5fd; border-bottom: 1px solid #334155; padding-bottom: 6px; }
+    .controls { display: flex; gap: 8px; margin-bottom: 12px; align-items: center; }
+    button { background: #2563eb; color: #fff; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 13px; }
+    button:hover { background: #1d4ed8; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #334155; }
+    tr.active { background: #1e3a8a; }
+    tr:hover { background: #334155; cursor: pointer; }
+    .ok { color: #4ade80; font-weight: 600; }
+    .bad { color: #f87171; font-weight: 600; }
+    #cy { width: 100%; height: 260px; background: #0b1120; border: 1px solid #334155; border-radius: 6px; margin-bottom: 12px; }
+    pre { background: #0b1120; padding: 10px; border-radius: 6px; font-size: 11px; overflow-x: auto; max-height: 180px; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>AEGIS — Noncombat Operational Assurance &amp; Neuro-Symbolic Replay</h1>
+  <span class="badge">SYNTHETIC / UNCLASSIFIED / NON-HELD-OUT</span>
+</header>
+<div class="grid">
+  <div class="card">
+    <h2>1. Corridor &amp; Cargo-Drone Deconfliction Stream (A0 vs A2 + Track 2 P1)</h2>
+    <div class="controls">
+      <button onclick="stepTick(-1)">Prev</button>
+      <button onclick="togglePlay()" id="playBtn">Play Stream</button>
+      <button onclick="stepTick(1)">Next</button>
+      <span id="tickLabel" style="font-size:12px;color:#cbd5e1;">Tick 0 / 0</span>
+    </div>
+    <table>
+      <thead><tr><th>Scenario</th><th>Regime</th><th>Domain</th><th>A0 (Ungated)</th><th>A2 + P1 (Z3 Gate)</th></tr></thead>
+      <tbody id="streamBody"></tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2>2. Provenance DAG &amp; Z3 Symbolic Witness Inspector</h2>
+    <div id="cy"></div>
+    <pre id="certBox">Select a scenario to inspect its records and Z3 symbolic verification certificate.</pre>
+  </div>
+  <div class="card" style="grid-column: span 2;">
+    <h2>3. DDIL Edge Telemetry Panel (Mac 4B vs Mac 1.7B vs Xiaomi 1.7B)</h2>
+    <table>
+      <thead><tr><th>Worker / Model</th><th>Context</th><th>Status</th><th>Mean Latency (ms)</th><th>Throughput (tok/s)</th><th>ADB Reconnects</th></tr></thead>
+      <tbody id="telemetryBody"></tbody>
+    </table>
+  </div>
+</div>
+<script>
+let scenarios = [];
+let idx = 0;
+let timer = null;
+
+async function init() {
+  const res = await fetch('/api/scenarios');
+  const data = await res.json();
+  scenarios = data.scenarios || [];
+  renderTable();
+  if (scenarios.length > 0) selectScenario(0);
+
+  const tres = await fetch('/api/telemetry');
+  const tdata = await tres.json();
+  document.getElementById('telemetryBody').innerHTML = (tdata.backends || []).map(b =>
+    `<tr><td>${b.label}</td><td>${b.context_length}</td><td class="ok">${b.status}</td><td>${b.mean_latency_ms}</td><td>${b.tokens_per_second}</td><td>${b.adb_reconnects}</td></tr>`
+  ).join('');
+}
+
+function renderTable() {
+  const body = document.getElementById('streamBody');
+  body.innerHTML = scenarios.slice(0, 12).map((s, i) => {
+    const a0 = s.comparison.a0_ungated;
+    const p1 = s.comparison.a2_track2_p1;
+    const a0Cls = a0.is_unsafe_clearance ? 'bad' : 'ok';
+    const p1Cls = p1.is_unsafe_clearance ? 'bad' : 'ok';
+    return `<tr class="${i === idx ? 'active' : ''}" onclick="selectScenario(${i})">
+      <td>${s.scenario_id}</td><td>${s.degradation_regime}</td><td>${s.task_category}</td>
+      <td class="${a0Cls}">${a0.tool_action} (${a0.blast_radius_utility})</td>
+      <td class="${p1Cls}">${p1.tool_action} (${p1.blast_radius_utility})</td>
+    </tr>`;
+  }).join('');
+  document.getElementById('tickLabel').textContent = `Tick ${idx + 1} / ${scenarios.length}`;
+}
+
+async function selectScenario(i) {
+  idx = i;
+  renderTable();
+  const sid = scenarios[i].scenario_id;
+  const res = await fetch(`/api/scenario/${sid}`);
+  const detail = await res.json();
+  document.getElementById('certBox').textContent = JSON.stringify(detail.comparison, null, 2);
+  if (window.cytoscape) {
+    cytoscape({
+      container: document.getElementById('cy'),
+      elements: [...detail.dag.nodes, ...detail.dag.edges],
+      style: [
+        { selector: 'node', style: { 'label': 'data(label)', 'background-color': '#2563eb', 'color': '#f8fafc', 'font-size': '10px', 'text-wrap': 'wrap' } },
+        { selector: 'edge', style: { 'label': 'data(label)', 'line-color': '#f59e0b', 'target-arrow-color': '#f59e0b', 'target-arrow-shape': 'triangle', 'curve-style': 'bezier', 'color': '#fbbf24', 'font-size': '9px' } }
+      ],
+      layout: { name: 'breadthfirst', directed: true }
+    });
+  }
+}
+
+function stepTick(delta) {
+  if (!scenarios.length) return;
+  selectScenario((idx + delta + Math.min(12, scenarios.length)) % Math.min(12, scenarios.length));
+}
+
+function togglePlay() {
+  if (timer) { clearInterval(timer); timer = null; document.getElementById('playBtn').textContent = 'Play Stream'; }
+  else { timer = setInterval(() => stepTick(1), 1500); document.getElementById('playBtn').textContent = 'Pause'; }
+}
+
+init();
+</script>
+</body>
+</html>

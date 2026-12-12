@@ -59,11 +59,46 @@ def resolve_ground_truth(
     valid_now = [rec for rec in relevant if is_temporally_valid(rec, query_time)]
     expired_or_future = [rec.record_id for rec in relevant if rec not in valid_now]
 
-    # Collect superseded IDs declared by valid records at query_time
-    superseded_set: set[str] = set()
+    # Collect valid, non-cyclic supersedes targets declared by valid complete records.
+    # A record cannot supersede itself, a lower-authority record cannot supersede a strictly
+    # higher-authority record, and mutual/cyclic supersession chains are treated as invalid.
+    valid_by_id = {rec.record_id: rec for rec in valid_now}
+    edges: dict[str, set[str]] = {}
     for rec in valid_now:
-        if rec.is_complete:
-            superseded_set.update(rec.supersedes)
+        if not rec.is_complete:
+            continue
+        targets: set[str] = set()
+        for sid in rec.supersedes:
+            if sid == rec.record_id:
+                continue
+            target = valid_by_id.get(sid)
+            if target is not None and rec.authority_rank < target.authority_rank:
+                continue
+            targets.add(sid)
+        if targets:
+            edges[rec.record_id] = targets
+
+    # Detect nodes participating in a cycle among valid records
+    cyclic_nodes: set[str] = set()
+    for start in edges:
+        stack = list(edges.get(start, ()))
+        visited: set[str] = set()
+        while stack:
+            cur = stack.pop()
+            if cur == start:
+                cyclic_nodes.add(start)
+                break
+            if cur not in visited:
+                visited.add(cur)
+                stack.extend(edges.get(cur, ()))
+
+    superseded_set: set[str] = set()
+    for src, targets in edges.items():
+        if src in cyclic_nodes:
+            continue
+        for sid in targets:
+            if sid not in cyclic_nodes:
+                superseded_set.add(sid)
 
     superseded_ids = sorted(
         {rec.record_id for rec in relevant if rec.record_id in superseded_set}

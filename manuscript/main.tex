@@ -139,6 +139,15 @@ In the exploratory pilot (\cref{tab:pilot,fig:pilot}), paired \texttt{A2} vs.\ \
 \subsection{Exploratory Verifier Gate Study}
 A leak-free verifier prompt (\texttt{v2\_verifier\_fit\_20261209} / \texttt{v2\_verifier\_val\_20261209}, $N=35$ fit, $N=35$ val) was tested to assess whether an external verifier improves gating over scalar self-confidence. All four fit strata fell below the pre-registered minimum of 6 proposed answers (and Xiaomi lost $9/13$ fit scenarios and $8/8$ verifier calls to \texttt{ConnectError}), leaving thresholds at $0.0$ (\texttt{insufficient\_data}). On validation, verifier gating was either \texttt{insufficient\_answered\_cases\_or\_no\_shared\_coverage} or \texttt{inconclusive\_or\_no\_improvement}, confirming its \texttt{EXPLORATORY\_ONLY} classification.
 
+\section{Neuro-Symbolic Proof-Carrying Verification, Behavioral Gates, and Track 2}
+To overcome verbalized scalar confidence degeneracy ($0.95$--$0.99$), the \texttt{v3} architecture pairs proof-carrying outputs with deterministic symbolic verification and black-box behavioral gates:
+\begin{enumerate}
+\item \textbf{Shortcut-Balanced \texttt{v3} Benchmark and \texttt{adversarial\_spoofed} Regime:} Constructed matched answerable/unanswerable pairs across six regimes (adding \texttt{adversarial\_spoofed} with low-rank Sybil corroboration, cyclic \texttt{supersedes} chains, prompt-injection strings, and noncombat cargo-drone airspace deconfliction). Under \texttt{shortcut-diagnostic --dataset-version v3}, both surface Decision Tree and composite Logistic Regression drop to exact chance ($0.500$).
+\item \textbf{Deterministic Z3 Witness Verifier:} Extends \texttt{AgentResponse} with \texttt{supersession\_chain}, \texttt{temporal\_validity\_claim}, and \texttt{conflict\_status}. Using \texttt{z3-solver}, \texttt{verify\_provenance\_witness\_symbolic} checks record existence, target match, temporal bounds, completeness, non-supersession, and absence of active top-rank contradictions, failing closed whenever verification is \texttt{unsat}.
+\item \textbf{Behavioral Uncertainty Gates:} Implements an Evidence-Order Permutation Gate (abstaining if record shuffling flips the normalized answer) and a Counterfactual Citation-Deletion Check (failing closed as parametric guessing if deleting \texttt{cited\_record\_ids} leaves the answer unchanged), alongside token logprob/margin extraction.
+\item \textbf{Hardened Edge Transport, DDIL Failover, and Track 2 Blast Radius:} Hardens \texttt{XiaomiLlamaBackend} with health probes, \texttt{adb forward} re-establishment, bounded exponential-backoff retries, and tok/s telemetry; adds \texttt{MacOllamaBackend} \texttt{1.7B} (\texttt{qwen3:1.7b}) to de-confound model capacity from Android hardware; simulates DDIL primary drops with automatic \texttt{1.7B} + Z3 failover; and evaluates Track 2 typed noncombat tool calls (\texttt{approve\_corridor\_transit}, \texttt{release\_depot\_manifest}, \texttt{approve\_airspace\_sector}, \texttt{escalate\_to\_human\_review}) under asymmetric blast-radius scoring ($-5.0$ unsafe clearance vs.\ $-0.2$ false hold). A log-driven FastAPI and Cytoscape.js dashboard (\texttt{uv run aegis dashboard}) replays streams, provenance DAGs, Z3 certificates, and edge telemetry.
+\end{enumerate}
+
 \section{Confirmatory Held-Out Protocol (\texttt{N = 200}, Pending)}
 The confirmatory evaluation on \texttt{held\_out.jsonl} ($N=200$) remains unopened pending: (1) independent human sign-off on the 24-case blinded packet, (2) resolution of scalar confidence degeneracy / backend scope, and (3) cryptographic locking of \texttt{frozen\_protocol.json}. Under Option~R1, confirmatory reporting will populate the two co-endpoints in \cref{tab:confirmatory} strictly from single-pass execution without post-hoc modification.
 
@@ -162,7 +171,7 @@ Overall Item Correctness (Exact McNemar) & Pending & Pending & Pending & Pending
 \end{enumerate}
 
 \section*{Data, Code Availability, and Acknowledgments}
-All source code, \texttt{v2} synthetic benchmark splits, 35 automated \texttt{pytest} verification tests, and audit artifacts are available at \url{https://github.com/z5rcnws7bz-eng/aegis}. OpenAI Codex, Anthropic Claude, and Google Gemini (via Antigravity) assisted with engineering, statistical auditing, and manuscript preparation; all code, statistical estimators, and experimental outputs were verified by the author and the automated test suite.
+All source code, \texttt{v2}/\texttt{v3} synthetic benchmark splits, 43 automated \texttt{pytest} verification tests, and audit artifacts are available at \url{https://github.com/z5rcnws7bz-eng/aegis}. OpenAI Codex, Anthropic Claude, and Google Gemini (via Antigravity) assisted with engineering, statistical auditing, and manuscript preparation; all code, statistical estimators, and experimental outputs were verified by the author and the automated test suite.
 
 \bibliographystyle{plainnat}
 \bibliography{references}

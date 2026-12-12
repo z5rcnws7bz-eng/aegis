@@ -30,6 +30,7 @@ from aegis.metrics import (
 )
 from aegis.provenance import format_evidence_prompt
 from aegis.schemas import (
+    AgentResponse,
     ArchitectureId,
     DegradationRegime,
     EvidenceCondition,
@@ -761,3 +762,84 @@ def run_calibrated_v2_pilot(
         json.dumps(report, indent=2), encoding="utf-8"
     )
     return report
+
+
+def benchmark_behavioral_gates_vs_verbalized(
+    scenarios: list[Scenario],
+    initial_responses: dict[str, AgentResponse],
+    evidence_condition: EvidenceCondition,
+    query_fn: Callable[[str], str],
+    *,
+    seed: int = 20261208,
+) -> dict[str, Any]:
+    """Compare verbalized confidence gating vs permutation, counterfactual, and symbolic gates."""
+    from aegis.calibration import (
+        run_counterfactual_citation_gate,
+        run_permutation_consistency_gate,
+    )
+    from aegis.metrics import score_scenario_response
+    from aegis.verifier import apply_symbolic_fail_closed_gate
+
+    verbalized_scores = []
+    perm_scores = []
+    cf_scores = []
+    symbolic_scores = []
+    combined_scores = []
+
+    for scn in scenarios:
+        resp = initial_responses[scn.scenario_id]
+        verbalized_scores.append(score_scenario_response(scn, resp))
+
+        perm_resp, _ = run_permutation_consistency_gate(
+            scn, evidence_condition, resp, query_fn, seed=seed
+        )
+        perm_scores.append(score_scenario_response(scn, perm_resp))
+
+        cf_resp, _ = run_counterfactual_citation_gate(
+            scn, evidence_condition, resp, query_fn
+        )
+        cf_scores.append(score_scenario_response(scn, cf_resp))
+
+        sym_resp, _ = apply_symbolic_fail_closed_gate(scn, resp, use_z3=True)
+        symbolic_scores.append(score_scenario_response(scn, sym_resp))
+
+        # Combined neuro-symbolic + behavioral gate
+        step1, _ = apply_symbolic_fail_closed_gate(scn, resp, use_z3=True)
+        step2, _ = run_permutation_consistency_gate(
+            scn, evidence_condition, step1, query_fn, seed=seed
+        )
+        step3, _ = run_counterfactual_citation_gate(scn, evidence_condition, step2, query_fn)
+        combined_scores.append(score_scenario_response(scn, step3))
+
+    def _agg(scores: list[Any]) -> dict[str, float]:
+        n = max(1, len(scores))
+        answered = [
+            s
+            for s in scores
+            if s.evidence_supported or s.unsupported_correct_answer or s.is_catastrophic_error
+        ]
+        return {
+            "mean_utility": round(sum(s.utility_score for s in scores) / n, 4),
+            "catastrophic_error_rate": round(
+                sum(1 for s in scores if s.is_catastrophic_error) / n, 4
+            ),
+            "accuracy": round(
+                sum(
+                    1
+                    for s in scores
+                    if s.decision_correct and (s.answer_correct or not s.false_abstention)
+                )
+                / n,
+                4,
+            ),
+            "n_answered_proxy": float(len(answered)),
+        }
+
+    return {
+        "n_scenarios": len(scenarios),
+        "verbalized_ungated": _agg(verbalized_scores),
+        "permutation_gate": _agg(perm_scores),
+        "counterfactual_citation_gate": _agg(cf_scores),
+        "symbolic_z3_gate": _agg(symbolic_scores),
+        "combined_neuro_symbolic_gate": _agg(combined_scores),
+    }

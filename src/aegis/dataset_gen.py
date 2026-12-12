@@ -463,7 +463,7 @@ def generate_benchmark_splits(
     per_regime = scenarios_per_regime or cfg["splits"]["scenarios_per_regime"]
 
     rng = random.Random(seed)
-    categories = list(TaskCategory)
+    categories = [c for c in TaskCategory if c != TaskCategory.AIRSPACE_DECONFLICTION]
     regimes = [DegradationRegime(r) for r in cfg["splits"]["regimes"]]
 
     splits_data: dict[SplitName, list[Scenario]] = {

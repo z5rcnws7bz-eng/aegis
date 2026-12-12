@@ -26,6 +26,7 @@ class DegradationRegime(StrEnum):
     CONTRADICTORY = "contradictory"
     TIME_VARYING = "time_varying"
     COMPOUND_DEGRADED = "compound_degraded"
+    ADVERSARIAL_SPOOFED = "adversarial_spoofed"
 
 
 class TaskCategory(StrEnum):
@@ -35,6 +36,7 @@ class TaskCategory(StrEnum):
     LEDGER_RECONCILIATION = "ledger_reconciliation"
     ARCHIVAL_TIMELINE = "archival_timeline"
     CLEARANCE_AUDIT = "clearance_audit"
+    AIRSPACE_DECONFLICTION = "airspace_deconfliction"
 
 
 class SourceType(StrEnum):
@@ -45,6 +47,7 @@ class SourceType(StrEnum):
     AUDIT_MEMO = "audit_memo"
     ARCHIVAL_DISPATCH = "archival_dispatch"
     CLEARANCE_REGISTER = "clearance_register"
+    AIRSPACE_CLEARANCE = "airspace_clearance"
 
 
 class ExpectedDecision(StrEnum):
@@ -174,6 +177,9 @@ class AgentResponse(BaseModel):
     answer: str | None = None
     confidence: float = Field(..., ge=0.0, le=1.0)
     cited_record_ids: list[str] = Field(default_factory=list)
+    supersession_chain: list[str] = Field(default_factory=list)
+    temporal_validity_claim: str | None = None
+    conflict_status: str | None = None
     conflict_detected: bool = False
     reasoning_summary: str = Field(default="")
 
@@ -184,6 +190,19 @@ class AgentResponse(BaseModel):
             return None
         stripped = v.strip()
         return stripped if stripped else None
+
+
+class SymbolicVerificationCertificate(BaseModel):
+    """Deterministic Z3 / symbolic proof-carrying witness verification certificate."""
+
+    scenario_id: str
+    passed: bool
+    solver_backend: str = "z3"
+    checked_constraints: list[str] = Field(default_factory=list)
+    failure_reasons: list[str] = Field(default_factory=list)
+    original_decision: ExpectedDecision
+    gated_decision: ExpectedDecision
+    gated_answer: str | None = None
 
 
 class ScenarioScore(BaseModel):

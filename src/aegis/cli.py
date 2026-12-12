@@ -37,6 +37,7 @@ from aegis.dataset_gen import (
     verify_split_isolation,
 )
 from aegis.dataset_v2 import generate_v2_splits, verify_v2_disjointness
+from aegis.dataset_v3 import generate_v3_splits
 from aegis.experiment import (
     compare_backend_worker_runs,
     run_factorial_pilot_dry_run,
@@ -72,9 +73,26 @@ def main() -> None:
     audit_p = sub.add_parser("run-audit", help="Build and verify the 24-case matched-pair audit")
     audit_p.add_argument("--refresh-fixtures", action="store_true")
 
+    dash_p = sub.add_parser(
+        "dashboard",
+        help="Launch the log-driven FastAPI operational assurance dashboard",
+    )
+    dash_p.add_argument("--host", default="127.0.0.1")
+    dash_p.add_argument("--port", type=int, default=8765)
+
     sub.add_parser(
+        "generate-v3",
+        help="Generate shortcut-balanced v3 dev/calibration/pilot splits (never touches held_out)",
+    )
+    sc_p = sub.add_parser(
         "shortcut-diagnostic",
         help="Run development-only regime-lookup and visible shortcut diagnostics (dev -> cal)",
+    )
+    sc_p.add_argument(
+        "--dataset-version",
+        choices=["v2", "v3"],
+        default="v3",
+        help="Dataset split version to audit (default: v3; falls back to v2 if v3 absent).",
     )
 
     ctx_p = sub.add_parser(
@@ -256,9 +274,25 @@ def main() -> None:
         if not report["passed"]:
             raise SystemExit(1)
 
+    elif args.command == "dashboard":
+        import uvicorn
+
+        from aegis.dashboard.app import create_app
+
+        uvicorn.run(create_app(root), host=args.host, port=args.port)
+
+    elif args.command == "generate-v3":
+        summary = generate_v3_splits(root / "data" / "v3" / "splits")
+        print(json.dumps(summary, indent=2))
+
     elif args.command == "shortcut-diagnostic":
-        dev_scns = load_split_jsonl(root / "data" / "splits" / "dev.jsonl")
-        cal_scns = load_split_jsonl(root / "data" / "splits" / "calibration.jsonl")
+        v3_dev = root / "data" / "v3" / "splits" / "dev.jsonl"
+        if args.dataset_version == "v3" and v3_dev.exists():
+            dev_scns = load_split_jsonl(v3_dev)
+            cal_scns = load_split_jsonl(root / "data" / "v3" / "splits" / "calibration.jsonl")
+        else:
+            dev_scns = load_split_jsonl(root / "data" / "v2" / "splits" / "dev.jsonl")
+            cal_scns = load_split_jsonl(root / "data" / "v2" / "splits" / "calibration.jsonl")
         report = run_shortcut_cue_diagnostic(dev_scns, cal_scns)
         print(json.dumps(report, indent=2))
 
