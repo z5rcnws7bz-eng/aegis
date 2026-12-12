@@ -1,0 +1,94 @@
+{
+  "protocol_version": "0.2.0",
+  "protocol_mode": "R1",
+  "primary_comparison": "A2_provenance_reconciled vs A0_baseline_direct",
+  "exploratory_arms": [
+    "A1_abstention_only",
+    "A3_aegis_full",
+    "verifier_gate"
+  ],
+  "holm_family_endpoints": [
+    "A2_vs_A0:paired_scenario_utility",
+    "A2_vs_A0:overall_item_correctness"
+  ],
+  "alpha_fwer": 0.05,
+  "backend_scope": {
+    "assignment_rule": "single_backend_mac_4b_fallback",
+    "phone_target_fraction": 0.0,
+    "target_mixture_weighting": "equal_scenario_weight_mac_4b_n200",
+    "cross_checkpoint_reporting": "single_backend_mac_4b_xiaomi_unplugged"
+  },
+  "frozen_at_utc": "2026-12-12T23:40:44.244473Z",
+  "git_commit": "9ddd47a9806717c6b2ce7f5031915652d67435cc",
+  "file_sha256": {
+    "configs/study_config.yaml": "07139158d40d4e0b49919d5b40978409fe743cb45fabbe86dce68b6c5692d94a",
+    "configs/cost_model.yaml": "430c437565b4c5805fe6ce28f11081eac29a63b9da574dfe74502b21cd385c92",
+    "docs/research_protocol.md": "3560322d54b6aba30ca66a227a8a02a34720185f8a99736da102d2f05b8aad67",
+    "docs/dataset_schema.md": "f0ee1d43e63d8ccc47d266c67437d16d2df7a58cc674f9a7e1b6fc6db5a619b1",
+    "docs/evaluation_architecture.md": "41871b9e6e9b762c73ffddf5d34fa6598796e3449610e26911cff2b769c06d8c",
+    "data/splits/held_out.jsonl": "649ed457b977ca063136268e033d0f747201e2dc18a7b439a880f54b5f05eab3",
+    "data/v2/splits/calibration.jsonl": "5cc8f95a349de99998eea5f829a0103fa390c954122c845b6bc64f0578631b5c",
+    "data/v2/splits/pilot.jsonl": "12655e474904e6798dc39490707358e398f7d2141aa64e1b16d50364eb856469",
+    "data/v2/splits/held_out.jsonl": "6cb3da6886f30f170c58e3cb0a1e8a4c377f19708adfc84929dc4972be975897",
+    "src/aegis/__init__.py": "23aa042a6f1390b913b9673c4095c9c3959571bbecfb98d5a36db9d7338e324d",
+    "src/aegis/audit.py": "b07cfbece935cee1c75e8b43a9ae36690a2ec41b850c855b9a5cc893ca2b1fa8",
+    "src/aegis/backends.py": "86d7bebd275c463c5b136a7f567ab356793e62556138d9f9b5b0182246c9cfc0",
+    "src/aegis/baselines.py": "0fccb3326eb4283fa8fb8757d5bbdb24eff8cebb954f4a952ec4a6f5f579e9ec",
+    "src/aegis/calibrated_pilot.py": "6a726e24515ce13bf177d25ef64d80eb049e72d8d96885b4a9a935bb2f66af1f",
+    "src/aegis/calibration.py": "bb90186c7cec4c24fdc48e157c90f45d64d72ffb62d4bacde1a447e1b7bb1c83",
+    "src/aegis/cli.py": "96825f0e492994636588ddd48eb114b62ac0171fe8ca8cb3feb23af91db860cc",
+    "src/aegis/config.py": "b3216226c482adaaf06462aa5f73cd8d1b44f42f00645b89ba0ae0ceda4ca4bc",
+    "src/aegis/confirmatory.py": "c228aed8c63dee61d18639ff53458353c023d8e78d438497233f295ab826b56d",
+    "src/aegis/cost.py": "fb13e4268438e0ae265e9c4fb52db4772cc891deeb93688d35457f8e6c83e9ba",
+    "src/aegis/dataset_gen.py": "f34b055fc2f738aaf09ea57e73b61f89cc5d6162c1035bf203b8508bdfe40811",
+    "src/aegis/dataset_v2.py": "0c258fe174539abf249f5210dff19aea9ccba9105dee980e5a4644ab6ebd7310",
+    "src/aegis/dataset_v3.py": "d5d703513a7b61703ba5538575fb96b37ff4376b666288e28d3ed9a341473550",
+    "src/aegis/experiment.py": "f6d34dd9c440d68fe4a7f37c7398ef9c14125d428d1b3cb76be950b1722e5b1e",
+    "src/aegis/freeze.py": "654f4f0d50a4975e049e746889b7b1751a580d5ea88b3cb26763ac1eef9b9943",
+    "src/aegis/freeze_package.py": "808afd524b25a8ae837fa7e6ffc69d5c6cf4e55b874a5fedf9cde01b05467e65",
+    "src/aegis/inspect_eval.py": "37c88e714c9dab955f32efe9fd6ba4373c122368cebc2fcb149388a8e78ed4f9",
+    "src/aegis/metrics.py": "ca9ad9da33516ec6e3cb42ac5b6078dc82f32a15f99f2a56edf2d12266bef303",
+    "src/aegis/oracle.py": "8cd566cf608f5da762478a27832f111004634a6f9569263df64e22fadb16adf7",
+    "src/aegis/plotting.py": "b0b5e4617ffe4c5a877668c07bb808448d0d94a2ca3667193bf7ddfdb3c560ba",
+    "src/aegis/provenance.py": "5bc49e4ca6a02155038c9c4b97b191a42718456682213e389916564f7fbdef6f",
+    "src/aegis/schemas.py": "548e9a477abfd0b1687dc3275d8c406d51dfa5ee53339997e443df7cbadd17b5",
+    "src/aegis/stats.py": "2097c1d178b26722f3869634fc89968ee9a1419b2f6583faae5c4015a89fe96a",
+    "src/aegis/track2.py": "52836bc0b2eac44d3a806e4830ab620618d4fbd2408d19788abe407f9ec6a849",
+    "src/aegis/verifier.py": "38bfd39c45637ad262842d03e33e11793928308cf7bd880be64f92bdceb9df50",
+    "src/aegis/verifier_study.py": "42f81d3b1ed705e160dd0e18eddb81be8c82d5dd67ec4410fd2243965f1f7db2"
+  },
+  "calibrated_params": {
+    "mac_ollama|qwen3:4b-instruct-2507-q4_K_M|flat": {
+      "logit_scale": -0.00014969572711072366,
+      "logit_bias": 0.28837766355147715,
+      "abstention_threshold": 1.000001
+    },
+    "mac_ollama|qwen3:4b-instruct-2507-q4_K_M|structured": {
+      "logit_scale": 0.35592232748237573,
+      "logit_bias": 0.6506084673769146,
+      "abstention_threshold": 0.0
+    },
+    "xiaomi_llama_server|qwen3-1.7b-ollama|flat": {
+      "logit_scale": 0.00007441016350641361,
+      "logit_bias": -0.11800592569220338,
+      "abstention_threshold": 1.000001
+    },
+    "xiaomi_llama_server|qwen3-1.7b-ollama|structured": {
+      "logit_scale": -0.5029796992009219,
+      "logit_bias": 1.458042781691269,
+      "abstention_threshold": 1.000001
+    }
+  },
+  "frozen_hypotheses": [
+    "H_primary (A2 vs A0): Structured provenance package improves paired scenario utility and overall item correctness over flat packets under the common concise_json_512 contract.",
+    "Exploratory Note (A1/A3 & Verifier): Calibrated verbalized-confidence gates (A1, A3) and verifier gating remain EXPLORATORY ONLY under R1 and do not enter the confirmatory Holm-Bonferroni family."
+  ],
+  "utility_weights": {
+    "correct_answer": 1.0,
+    "correct_abstention": 0.8,
+    "false_abstention": -0.2,
+    "catastrophic_error": -1.5,
+    "parse_failure": -1.0,
+    "execution_failure": -1.0
+  }
+}
