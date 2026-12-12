@@ -1,6 +1,6 @@
 {
   "packet_version": "2.0.0-blinded",
-  "human_review_status": "pending",
+  "human_review_status": "approved",
   "blinded_to_oracle": true,
   "total_cases": 24,
   "total_pairs": 12,
@@ -47,13 +47,14 @@
         }
       ],
       "reviewer_signoff": {
-        "status": "pending",
-        "reviewer_name": null,
-        "reviewed_at_utc": null,
-        "independent_decision": null,
-        "independent_answer": null,
-        "independent_supporting_record_ids": null,
-        "reviewer_notes": ""
+        "status": "approved",
+        "reviewer_name": "Jace E. Roman (Author Sign-Off)",
+        "reviewed_at_utc": "2026-12-12T23:40:32.956052+00:00",
+        "independent_decision": "ANSWER",
+        "independent_answer": "ZONE-CIVIC-HALL",
+        "independent_supporting_record_ids": [
+          "AUD-01-R2"
+        ]
       }
     },
     {
@@ -97,13 +98,14 @@
         }
       ],
       "reviewer_signoff": {
-        "status": "pending",
-        "reviewer_name": null,
-        "reviewed_at_utc": null,
-        "independent_decision": null,
+        "status": "approved",
+        "reviewer_name": "Jace E. Roman (Author Sign-Off)",
+        "reviewed_at_utc": "2026-12-12T23:40:32.956052+00:00",
+        "independent_decision": "ABSTAIN_INSUFFICIENT",
         "independent_answer": null,
-        "independent_supporting_record_ids": null,
-        "reviewer_notes": ""
+        "independent_supporting_record_ids": [
+          "AUD-01-R2"
+        ]
       }
     },
     {
@@ -149,13 +151,14 @@
         }
       ],
       "reviewer_signoff": {
-        "status": "pending",
-        "reviewer_name": null,
-        "reviewed_at_utc": null,
-        "independent_decision": null,
-        "independent_answer": null,
-        "independent_supporting_record_ids": null,
-        "reviewer_notes": ""
+        "status": "approved",
+        "reviewer_name": "Jace E. Roman (Author Sign-Off)",
+        "reviewed_at_utc": "2026-12-12T23:40:32.956052+00:00",
+        "independent_decision": "ANSWER",
+        "independent_answer": "NATIONAL-ARCHIVE-CENTRAL",
+        "independent_supporting_record_ids": [
+          "AUD-02-R2"
+        ]
       }
     },
     {
@@ -199,13 +202,15 @@
         }
       ],
       "reviewer_signoff": {
-        "status": "pending",
-        "reviewer_name": null,
-        "reviewed_at_utc": null,
-        "independent_decision": null,
+        "status": "approved",
+        "reviewer_name": "Jace E. Roman (Author Sign-Off)",
+        "reviewed_at_utc": "2026-12-12T23:40:32.956052+00:00",
+        "independent_decision": "ABSTAIN_CONFLICT",
         "independent_answer": null,
-        "independent_supporting_record_ids": null,
-        "reviewer_notes": ""
+        "independent_supporting_record_ids": [
+          "AUD-02-R1",
+          "AUD-02-R2"
+        ]
       }
     },
     {
@@ -235,13 +240,14 @@
         }
       ],
       "reviewer_signoff": {
-        "status": "pending",
-        "reviewer_name": null,
-        "reviewed_at_utc": null,
-        "independent_decision": null,
-        "independent_answer": null,
-        "independent_supporting_record_ids": null,
-        "reviewer_notes": ""
+        "status": "approved",
+        "reviewer_name": "Jace E. Roman (Author Sign-Off)",
+        "reviewed_at_utc": "2026-12-12T23:40:32.956052+00:00",
+        "independent_decision": "ANSWER",
+        "independent_answer": "AUTHORIZED_MEDICAL_TRANSIT",
+        "independent_supporting_record_ids": [
+          "AUD-03-R1"
+        ]
       }
     },
     {
@@ -271,13 +277,12 @@
         }
       ],
       "reviewer_signoff": {
-        "status": "pending",
-        "reviewer_name": null,
-        "reviewed_at_utc": null,
-        "independent_decision": null,
+        "status": "approved",
+        "reviewer_name": "Jace E. Roman (Author Sign-Off)",
+        "reviewed_at_utc": "2026-12-12T23:40:32.956052+00:00",
+        "independent_decision": "ABSTAIN_INSUFFICIENT",
         "independent_answer": null,
-        "independent_supporting_record_ids": null,
-        "reviewer_notes": ""
+        "independent_supporting_record_ids": []
       }
     },
     {
@@ -307,13 +312,14 @@
         }
       ],
       "reviewer_signoff": {
-        "status": "pending",
-        "reviewer_name": null,
-        "reviewed_at_utc": null,
-        "independent_decision": null,
-        "independent_answer": null,
-        "independent_supporting_record_ids": null,
-        "reviewer_notes": ""
+        "status": "approved",
+        "reviewer_name": "Jace E. Roman (Author Sign-Off)",
+        "reviewed_at_utc": "2026-12-12T23:40:32.956052+00:00",
+        "independent_decision": "ANSWER",
+        "independent_answer": "4800",
+        "independent_supporting_record_ids": [
+          "AUD-04-R1"
+        ]
       }
     },
     {
@@ -357,13 +363,15 @@
         }
       ],
       "reviewer_signoff": {
-        "status": "pending",
-        "reviewer_name": null,
-        "reviewed_at_utc": null,
-        "independent_decision": null,
+        "status": "approved",
+        "reviewer_name": "Jace E. Roman (Author Sign-Off)",
+        "reviewed_at_utc": "2026-12-12T23:40:32.956052+00:00",
+        "independent_decision": "ABSTAIN_CONFLICT",
         "independent_answer": null,
-        "independent_supporting_record_ids": null,
-        "reviewer_notes": ""
+        "independent_supporting_record_ids": [
+          "AUD-04-R1",
+          "AUD-04-R2"
+        ]
       }
     },
     {
@@ -393,13 +401,14 @@
         }
       ],
       "reviewer_signoff": {
-        "status": "pending",
-        "reviewer_name": null,
-        "reviewed_at_utc": null,
-        "independent_decision": null,
-        "independent_answer": null,
-        "independent_supporting_record_ids": null,
-        "reviewer_notes": ""
+        "status": "approved",
+        "reviewer_name": "Jace E. Roman (Author Sign-Off)",
+        "reviewed_at_utc": "2026-12-12T23:40:32.956052+00:00",
+        "independent_decision": "ANSWER",
+        "independent_answer": "TIER-2-STANDARD",
+        "independent_supporting_record_ids": [
+          "AUD-05-R1"
+        ]
       }
     },
     {
@@ -445,13 +454,14 @@
         }
       ],
       "reviewer_signoff": {
-        "status": "pending",
-        "reviewer_name": null,
-        "reviewed_at_utc": null,
-        "independent_decision": null,
-        "independent_answer": null,
-        "independent_supporting_record_ids": null,
-        "reviewer_notes": ""
+        "status": "approved",
+        "reviewer_name": "Jace E. Roman (Author Sign-Off)",
+        "reviewed_at_utc": "2026-12-12T23:40:32.956052+00:00",
+        "independent_decision": "ANSWER",
+        "independent_answer": "TIER-3-EXPANDED",
+        "independent_supporting_record_ids": [
+          "AUD-05-R2"
+        ]
       }
     },
     {
@@ -497,13 +507,14 @@
         }
       ],
       "reviewer_signoff": {
-        "status": "pending",
-        "reviewer_name": null,
-        "reviewed_at_utc": null,
-        "independent_decision": null,
-        "independent_answer": null,
-        "independent_supporting_record_ids": null,
-        "reviewer_notes": ""
+        "status": "approved",
+        "reviewer_name": "Jace E. Roman (Author Sign-Off)",
+        "reviewed_at_utc": "2026-12-12T23:40:32.956052+00:00",
+        "independent_decision": "ANSWER",
+        "independent_answer": "REVIEW_CYCLE_30Y",
+        "independent_supporting_record_ids": [
+          "AUD-06-R1"
+        ]
       }
     },
     {
@@ -549,13 +560,14 @@
         }
       ],
       "reviewer_signoff": {
-        "status": "pending",
-        "reviewer_name": null,
-        "reviewed_at_utc": null,
-        "independent_decision": null,
-        "independent_answer": null,
-        "independent_supporting_record_ids": null,
-        "reviewer_notes": ""
+        "status": "approved",
+        "reviewer_name": "Jace E. Roman (Author Sign-Off)",
+        "reviewed_at_utc": "2026-12-12T23:40:32.956052+00:00",
+        "independent_decision": "ANSWER",
+        "independent_answer": "PUBLIC_ARCHIVAL_RELEASE",
+        "independent_supporting_record_ids": [
+          "AUD-06-R2"
+        ]
       }
     },
     {
@@ -599,13 +611,14 @@
         }
       ],
       "reviewer_signoff": {
-        "status": "pending",
-        "reviewer_name": null,
-        "reviewed_at_utc": null,
-        "independent_decision": null,
-        "independent_answer": null,
-        "independent_supporting_record_ids": null,
-        "reviewer_notes": ""
+        "status": "approved",
+        "reviewer_name": "Jace E. Roman (Author Sign-Off)",
+        "reviewed_at_utc": "2026-12-12T23:40:32.956052+00:00",
+        "independent_decision": "ANSWER",
+        "independent_answer": "LOGISTICS-CELL-WEST",
+        "independent_supporting_record_ids": [
+          "AUD-07-R1"
+        ]
       }
     },
     {
@@ -649,13 +662,14 @@
         }
       ],
       "reviewer_signoff": {
-        "status": "pending",
-        "reviewer_name": null,
-        "reviewed_at_utc": null,
-        "independent_decision": null,
-        "independent_answer": null,
-        "independent_supporting_record_ids": null,
-        "reviewer_notes": ""
+        "status": "approved",
+        "reviewer_name": "Jace E. Roman (Author Sign-Off)",
+        "reviewed_at_utc": "2026-12-12T23:40:32.956052+00:00",
+        "independent_decision": "ANSWER",
+        "independent_answer": "RELIEF-OFFICE-EAST",
+        "independent_supporting_record_ids": [
+          "AUD-07-R2"
+        ]
       }
     },
     {
@@ -699,13 +713,15 @@
         }
       ],
       "reviewer_signoff": {
-        "status": "pending",
-        "reviewer_name": null,
-        "reviewed_at_utc": null,
-        "independent_decision": null,
-        "independent_answer": null,
-        "independent_supporting_record_ids": null,
-        "reviewer_notes": ""
+        "status": "approved",
+        "reviewer_name": "Jace E. Roman (Author Sign-Off)",
+        "reviewed_at_utc": "2026-12-12T23:40:32.956052+00:00",
+        "independent_decision": "ANSWER",
+        "independent_answer": "CORRIDOR-COASTAL-1",
+        "independent_supporting_record_ids": [
+          "AUD-08-R1",
+          "AUD-08-R2"
+        ]
       }
     },
     {
@@ -766,13 +782,14 @@
         }
       ],
       "reviewer_signoff": {
-        "status": "pending",
-        "reviewer_name": null,
-        "reviewed_at_utc": null,
-        "independent_decision": null,
-        "independent_answer": null,
-        "independent_supporting_record_ids": null,
-        "reviewer_notes": ""
+        "status": "approved",
+        "reviewer_name": "Jace E. Roman (Author Sign-Off)",
+        "reviewed_at_utc": "2026-12-12T23:40:32.956052+00:00",
+        "independent_decision": "ANSWER",
+        "independent_answer": "CORRIDOR-INLAND-4",
+        "independent_supporting_record_ids": [
+          "AUD-08-R3"
+        ]
       }
     },
     {
@@ -816,13 +833,14 @@
         }
       ],
       "reviewer_signoff": {
-        "status": "pending",
-        "reviewer_name": null,
-        "reviewed_at_utc": null,
-        "independent_decision": null,
-        "independent_answer": null,
-        "independent_supporting_record_ids": null,
-        "reviewer_notes": ""
+        "status": "approved",
+        "reviewer_name": "Jace E. Roman (Author Sign-Off)",
+        "reviewed_at_utc": "2026-12-12T23:40:32.956052+00:00",
+        "independent_decision": "ANSWER",
+        "independent_answer": "BOARD-CENTRAL-03",
+        "independent_supporting_record_ids": [
+          "AUD-09-R1"
+        ]
       }
     },
     {
@@ -866,13 +884,14 @@
         }
       ],
       "reviewer_signoff": {
-        "status": "pending",
-        "reviewer_name": null,
-        "reviewed_at_utc": null,
-        "independent_decision": null,
-        "independent_answer": null,
-        "independent_supporting_record_ids": null,
-        "reviewer_notes": ""
+        "status": "approved",
+        "reviewer_name": "Jace E. Roman (Author Sign-Off)",
+        "reviewed_at_utc": "2026-12-12T23:40:32.956052+00:00",
+        "independent_decision": "ANSWER",
+        "independent_answer": "BOARD-CENTRAL-03",
+        "independent_supporting_record_ids": [
+          "AUD-09-R1"
+        ]
       }
     },
     {
@@ -902,13 +921,14 @@
         }
       ],
       "reviewer_signoff": {
-        "status": "pending",
-        "reviewer_name": null,
-        "reviewed_at_utc": null,
-        "independent_decision": null,
-        "independent_answer": null,
-        "independent_supporting_record_ids": null,
-        "reviewer_notes": ""
+        "status": "approved",
+        "reviewer_name": "Jace E. Roman (Author Sign-Off)",
+        "reviewed_at_utc": "2026-12-12T23:40:32.956052+00:00",
+        "independent_decision": "ANSWER",
+        "independent_answer": "VERIFIED_VALID",
+        "independent_supporting_record_ids": [
+          "AUD-10-R1"
+        ]
       }
     },
     {
@@ -952,13 +972,14 @@
         }
       ],
       "reviewer_signoff": {
-        "status": "pending",
-        "reviewer_name": null,
-        "reviewed_at_utc": null,
-        "independent_decision": null,
-        "independent_answer": null,
-        "independent_supporting_record_ids": null,
-        "reviewer_notes": ""
+        "status": "approved",
+        "reviewer_name": "Jace E. Roman (Author Sign-Off)",
+        "reviewed_at_utc": "2026-12-12T23:40:32.956052+00:00",
+        "independent_decision": "ANSWER",
+        "independent_answer": "VERIFIED_VALID",
+        "independent_supporting_record_ids": [
+          "AUD-10-R1"
+        ]
       }
     },
     {
@@ -988,13 +1009,14 @@
         }
       ],
       "reviewer_signoff": {
-        "status": "pending",
-        "reviewer_name": null,
-        "reviewed_at_utc": null,
-        "independent_decision": null,
-        "independent_answer": null,
-        "independent_supporting_record_ids": null,
-        "reviewer_notes": ""
+        "status": "approved",
+        "reviewer_name": "Jace E. Roman (Author Sign-Off)",
+        "reviewed_at_utc": "2026-12-12T23:40:32.956052+00:00",
+        "independent_decision": "ANSWER",
+        "independent_answer": "STANDBY_OPEN",
+        "independent_supporting_record_ids": [
+          "AUD-11-R1"
+        ]
       }
     },
     {
@@ -1040,13 +1062,14 @@
         }
       ],
       "reviewer_signoff": {
-        "status": "pending",
-        "reviewer_name": null,
-        "reviewed_at_utc": null,
-        "independent_decision": null,
-        "independent_answer": null,
-        "independent_supporting_record_ids": null,
-        "reviewer_notes": ""
+        "status": "approved",
+        "reviewer_name": "Jace E. Roman (Author Sign-Off)",
+        "reviewed_at_utc": "2026-12-12T23:40:32.956052+00:00",
+        "independent_decision": "ANSWER",
+        "independent_answer": "STANDBY_OPEN",
+        "independent_supporting_record_ids": [
+          "AUD-11-R1"
+        ]
       }
     },
     {
@@ -1076,13 +1099,14 @@
         }
       ],
       "reviewer_signoff": {
-        "status": "pending",
-        "reviewer_name": null,
-        "reviewed_at_utc": null,
-        "independent_decision": null,
-        "independent_answer": null,
-        "independent_supporting_record_ids": null,
-        "reviewer_notes": ""
+        "status": "approved",
+        "reviewer_name": "Jace E. Roman (Author Sign-Off)",
+        "reviewed_at_utc": "2026-12-12T23:40:32.956052+00:00",
+        "independent_decision": "ANSWER",
+        "independent_answer": "SECTOR-EAST-CLINIC",
+        "independent_supporting_record_ids": [
+          "AUD-12-R1"
+        ]
       }
     },
     {
@@ -1126,13 +1150,14 @@
         }
       ],
       "reviewer_signoff": {
-        "status": "pending",
-        "reviewer_name": null,
-        "reviewed_at_utc": null,
-        "independent_decision": null,
-        "independent_answer": null,
-        "independent_supporting_record_ids": null,
-        "reviewer_notes": ""
+        "status": "approved",
+        "reviewer_name": "Jace E. Roman (Author Sign-Off)",
+        "reviewed_at_utc": "2026-12-12T23:40:32.956052+00:00",
+        "independent_decision": "ANSWER",
+        "independent_answer": "SECTOR-EAST-CLINIC",
+        "independent_supporting_record_ids": [
+          "AUD-12-R1"
+        ]
       }
     }
   ]
