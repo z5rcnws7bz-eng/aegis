@@ -1,10 +1,14 @@
 # AEGIS — Adaptive Evidence-Grounded Intelligence Systems
 
-**Research Initiative:** `qevora.defense`  
-**Formal Research Title:** Wartime Reliability and Assurance of Autonomous AI Agents Under Incomplete, Contradictory, and Time-Varying Operational Data  
-**Approved Primary Research Question:** To what extent can provenance-aware reasoning, calibrated abstention and policy-constrained autonomy improve the reliability of AI agents operating under degraded information conditions characteristic of wartime national defense environments?
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB.svg)](pyproject.toml)
+[![Verification](https://github.com/z5rcnws7bz-eng/aegis/actions/workflows/ci.yml/badge.svg)](https://github.com/z5rcnws7bz-eng/aegis/actions/workflows/ci.yml)
 
-> **Domain & Safety Scope:** AEGIS is strictly restricted to **synthetic, unclassified, noncombat national-defense assurance environments** involving fictional administrative records, historical documentation, and civilian-protection assurance scenarios. It never connects to live military intelligence, targeting, combat planning, weapons control, or operational military systems.
+**Author:** Jace E. Roman (Temple University, Philadelphia, PA) — `jace@qevora.dev`, `jace.roman@temple.edu`  
+**Formal Research Title:** *Wartime Reliability and Assurance of Autonomous AI Agents Under Incomplete, Contradictory, and Time-Varying Operational Data*  
+**Pre-Freeze Manuscript:** [`manuscript/manuscript.pdf`](manuscript/manuscript.pdf) ([`manuscript/main.tex`](manuscript/main.tex))
+
+> **Domain & Safety Scope:** AEGIS is strictly restricted to **synthetic, unclassified, noncombat national-defense information-assurance environments** (fictional depot ledgers, documentation timelines, civilian-protection corridors, and non-lethal cargo-drone airspace deconfliction). It never connects to live military intelligence, targeting, combat planning, weapons control, or operational defense systems.
 
 ---
 
@@ -110,3 +114,10 @@ Aegis/
     ├── figures/                   # Verified publication figures only
     └── manifests/                 # Protocol freeze SHA-256 manifests
 ```
+
+---
+
+## Citation & License
+
+- **Citation:** See [`CITATION.cff`](CITATION.cff).
+- **License:** Released under the [MIT License](LICENSE).
