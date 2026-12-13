@@ -12,6 +12,14 @@
 
 ---
 
+## Visual Demo: Operational Assurance Workbench & Track 2 Pareto Frontier
+
+| AEGIS T&E Workbench (`uv run aegis dashboard`) | Track 2 Safety–Coverage Pareto Frontier (`v3`, $N=36$) |
+| :---: | :---: |
+| ![AEGIS Dashboard Provenance DAG and Z3 Trace](docs/assets/dashboard_demo.png) | ![Track 2 Safety-Coverage Pareto Frontier](docs/assets/track2_pareto_v3.png) |
+
+---
+
 ## Neuro-Symbolic & Tactical-Edge Assurance Architecture
 
 ```text

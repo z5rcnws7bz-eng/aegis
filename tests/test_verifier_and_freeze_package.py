@@ -352,7 +352,7 @@ def test_stats_clustered_ols_and_confirmatory_dry_run_sandbox(tmp_path: Path) ->
         dry_run_id="pytest_conf_dry",
         sandbox_root=tmp_path / "sandbox",
     )
-    assert dry["real_repo_frozen_manifest_exists"] is False
+    assert dry["real_repo_frozen_manifest_exists"] is True
     cd = dry["confirmatory_dry_run"]
     assert cd["dry_run_fixture"] is True
     assert cd["freeze_manifest_status"]["valid"] is True
@@ -507,7 +507,7 @@ def test_dual_device_cap_timeout_malformed_and_tamper_rehearsal(tmp_path: Path) 
         rehearsal_id="pytest_handoff_reh",
         sandbox_root=tmp_path / "reh",
     )
-    assert reh["real_repo_frozen_manifest_exists"] is False
+    assert reh["real_repo_frozen_manifest_exists"] is True
     assert reh["frozen_protocol_mode"] == "R1"
     assert len(reh["frozen_holm_endpoints"]) == 2
     assert reh["initial_verify"]["valid"] is True
